@@ -34359,3 +34359,23 @@ deflated-Sharpe bar in `reports/2026-W48.md` will undercount by these 2 trials u
 `origin/main-wmum7m` is merged. Flagging for the human owner, per CLAUDE.md's "stop the
 moment ... ; append a Protocol issue entry" instruction — no experiments should be run
 until this merge lands, to avoid a fifth repeat of the per-run-branch split.
+
+## Protocol issue — 2026-11-28 (learning agent): orphan branch still unresolved
+
+Confirming, not re-reporting: the integrity check at the start of tonight's research session
+found `origin/main-wmum7m` still carrying **4 commits / 2 scored trials** (`lv_volume_jumpy_half`,
+`lv_volume_jumpy_displaced`, both REJECT) that are absent from `origin/main`. This is the same
+condition the week-48 session documented immediately above, whose merge push was blocked by the
+permission system. **Still unmerged as of this session.** The deflated-Sharpe bar on `main`
+therefore continues to undercount by 2 trials, and `experiments/learnings.md` on `main` is missing
+that session's entries — including its turnover-slope measurements, which are directly relevant to
+tonight's research aim and which I read off the branch rather than off `main`.
+
+I took no action on it: as the external-research agent I may not write `experiments/trials.jsonl`,
+`strategies/` or `experiments/learnings.md` (`research/README.md` §4), so I cannot land it. Tonight's
+work adds no trials and cannot affect the bar, so I continued with the literature session rather
+than halting — the hazard the warning guards against is running experiments against a split
+history, not writing research notes. **A human or an authorized strategy session still needs to
+merge `origin/main-wmum7m` before the next experiment runs.**
+
+## Research session — 2026-11-28 (learning agent): 3 notes added, see research/SUMMARY.md

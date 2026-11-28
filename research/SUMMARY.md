@@ -11265,6 +11265,123 @@ any kind**. **The construction literature for this object is computational, and 
 standards are not the finance literature's.** That is why all three notes are explicit that the
 *algorithms* are theorems that cannot decay while the *return* claims are single draws.
 
+### The TURNOVER CONSTRAINT inside the selection problem — the one bound that stays convex, the fee that does not, and the wasteful optimum that discards wealth to lower measured risk (`portfolio-learning`, `statistical-arbitrage`, the gate's own objective)
+
+*Notes: `#539` (Lobo–Fazel–Boyd 2007, tier A, no overlap), `#540` (Boyd–Busseti–Diamond–Kahn–Koh–Nystrup–Speth 2017, tier A, no overlap), `#541` (Mitchell–Braun 2013, tier B, no overlap).*
+*Written against the [2026-11-27] primary aim, which asked for a model that holds a `K`-name long-only book and bounds, prices or penalises how much of it may be replaced at a rebalance. All three named-primary channels were tried; two paid out on the first request.*
+
+**The aim is answered, and the answer is a CONVEXITY FRONTIER that runs straight through the middle
+of the objects the lab has been treating as one.** Three constructions that all "limit churn" turn
+out to sit on opposite sides of a tractability line, and which side an object falls on is decided by
+*what* is being limited, not by how aggressively:
+
+| Object | What it limits | Form | Tractable here? |
+|---|---|---|---|
+| Turnover limit (`#540`) | *how much* of the book is replaced | `‖z‖₁/2 ≤ δ` — **convex** | **Yes**, one constraint |
+| Cost rescaling (`#541`) | the mis-measurement of risk when costs are charged | one extra scalar variable — **convex** (Thm 6) | **Yes**, free |
+| Fixed fee per trade (`#539`) | *whether* a name is traded at all | indicator — **non-convex** | Only via relaxation + 4 solves |
+| Transaction *count* bound (`#541` §1) | *how many* names are traded | mixed-integer nonlinear | **No** |
+| Support cardinality (`#535`–`#538`) | *which* names are held | mixed-integer | **No** at panel width |
+
+**The single most useful line, and it is new to this folder:** *a bound on the total VOLUME of
+turnover is convex and nearly free; a bound on the IDENTITY or COUNT of the names turned over is
+mixed-integer and out of reach.* `#537` established that the lab's cost is driven by support churn
+rather than by `K`. The natural next step — constrain the churn — therefore splits: the lab can
+cheaply bound *how much* it churns and cannot cheaply bound *how many names* it churns. The
+`#538` reading rule that `K` is not the turnover lever now has its constructive complement.
+
+**`#540` supplies the constraint itself, and it needs nothing the lab lacks.** With normalized
+trades `z = u/v`, turnover is `‖z₁:ₙ‖₁/2` and the bound `‖z₁:ₙ‖₁/2 ≤ δ` is one convex inequality.
+Its **soft form** — drop it from the feasible set and subtract `γ(‖z‖₁/2 − δ)₊` from the objective —
+makes bound and penalty the same object at two settings of one knob, which is the graceful-failure
+route for a construction that would otherwise go infeasible when the eligible set shifts. Two
+further pieces port directly: a **participation limit** `|z| ≤ δ(V/v)` elementwise, the first
+construction this folder has recorded that uses `aux["dollar_volume"]` as a *constraint* rather than
+a signal; and a cost model `a|x| + bσ|x|^{3/2}/V^{1/2} + cx` whose **signed `c` term is exactly the
+lab's purchase-only stamp duties and FTTs**. The reading worth carrying beyond the construction:
+**`1/γ_trade` is the number of periods over which a trade's cost is amortized**, which converts an
+arbitrary penalty weight into a holding horizon and so into something a hypothesis can
+pre-register instead of sweep.
+
+**`#539` supplies the price of support churn as a cost term, and one relaxation that is a free
+screen.** A fixed fee `β` per non-zero trade is the formal model of the thing the lab actually
+faces — under v3, entering or leaving the held set costs a full round of spread and tax, while
+drifting costs only the trade that undoes the drift. Its **convex envelope is a linear per-side rate
+inflated by `β/u`** (fee ÷ largest permitted trade), which is the ℓ1/LASSO relaxation and which
+means **the whole vein can be upper-bounded by editing a cost table and re-running an existing
+rule — no solver, no trial.** If that bound does not clear the skill bar, the vein closes for free.
+Where a solve is wanted, the **reweighted-ℓ1 heuristic** — `φᵏ(x) = (β/(|xᵏ⁻¹|+δ) + α)|x|`,
+re-solved — converges in **about four convex solves**, robust to `δ` over orders of magnitude, and
+its suboptimality is quoted **dimensionlessly in units of the fee**: the bound is loose by order
+`β`, the heuristic by order `β/10`, and **ignoring churn costs order `β × n`**. A separate and
+independently useful piece: the paper's **top-`r` concentration constraint** — no more than
+fraction `γ` of wealth in *any* `r` names — in exactly `1 + 2n` linear inequalities, which is a
+strictly stronger de-concentration device than a per-name cap and the natural operator for
+`#513`'s deconcentration step.
+
+**`#541` is the corrective, it names `#539`'s own formulation, and it identifies a hazard the lab's
+existing screens would not catch.** Both Boyd-group papers relax the self-financing budget from an
+equality to an inequality (`eᵗx + c(x−x̄) ≤ 1`) to preserve convexity. Harmless with a return
+objective; **not harmless with a risk objective**, because *discarding wealth lowers measured risk*.
+Mitchell and Braun prove the optimizer will exploit exactly that, and exhibit a two-asset
+counterexample whose optimum deliberately throws away a meaningful fraction of the book — a
+**wasteful** solution, against a **frugal** one that spends its whole budget. The repair is to
+**measure risk per dollar actually invested**, i.e. rescale by the funds remaining after costs; this
+makes the objective a ratio of convex functions, and the Charnes–Cooper/Schaible transformation
+(`t := 1/eᵗx`, `x̂ := tx`, add `eᵗx̂ = 1`, solve, divide back) turns it into an **exact convex
+equivalent one scalar variable larger**. Theorem 5: a frugal optimum always exists. Theorems 4–5
+**do not use the objective's structure**, so they carry to the shortfall LP (`#508`/`#510`/`#511`)
+and to tracking-error objectives unchanged.
+
+**Why that hazard matters here specifically, and it is the cluster's one actionable warning.** Under
+protocol v3, uninvested cash earns the 13-week T-bill rate and every Sharpe is measured in excess of
+it. A wasteful solution parks wealth in cash, which **earns the benchmark and damps variance while
+contributing no excess return** — so a cost-charging risk-minimising construction could score as
+admirably low-risk while being partly a cash fund, and nothing in the lab's current screens would
+obviously flag it. **The diagnostic is one line and costs no trial: after solving, check whether the
+budget constraint binds.** Slack means wealth is being discarded on purpose. A second free
+assertion from the same source: **no name should be both bought and sold in one rebalance** — which
+happens whenever buy/sell variables are split without a complementarity restriction, and is
+checkable on stored weights with no solver at all.
+
+**The authors' own argument for weighting costs above risk, which the lab is unusually well placed
+to accept.** Mitchell and Braun observe that **transaction costs are deterministic given the
+portfolio, while returns and covariances are stochastic**, and conclude that costs therefore deserve
+*more* emphasis than a naive mean-variance trade-off gives them. This lab has measured its cost bill
+precisely and its skill imprecisely; the asymmetry is sharper here than in the paper.
+
+**Cross-source agreement, and it is worth one line.** `#540` and `#541` arrive at the **same
+3/2-power market-impact form** (`|x|^{3/2}/V^{1/2}` and `κ|x−x̄|^{1+γ}` with `γ=0.5`) from
+independent literatures, both allowing buy/sell asymmetry. The exponent has genuine cross-source
+support. The *calibration* does not: `#540`'s authors state plainly they know of **no empirical test
+of their specific cost model**, and its impact coefficient is fitted to realized-cost data the lab
+does not have. **Drop the impact term here** — the protocol's liquidity tiers already play its role,
+and an uncalibrated `b` is a knob without information.
+
+**How the three scored against the aim's four criteria, and the pattern repeats [2026-11-27]'s
+lesson exactly.** (i) *ends in a weight vector or trade list*: all three. (ii) *states the turnover
+constraint or cost term explicitly in the model*: all three, and this is the first cluster where
+that criterion was met without reservation. (iii) *computable from daily closes with a covariance,
+no fundamentals*: all three. (iv) *reports what the constraint costs in objective terms*: **`#539`
+best, and in the most portable form any source has yet offered** — a dimensionless multiple of the
+fee rather than a Sharpe ratio; `#541` qualitatively (raising costs shifts the whole frontier right —
+"increased transaction costs reduce investment choice") plus a closed-form example gap; `#540`
+only as the *shape* of a frequency/cost/tracking-risk frontier, its actual figures being dated
+back-test output that is not recorded. **So criterion (iv) was satisfiable after all** — the
+[2026-11-27] lesson was that criteria (i)–(ii) select a literature and (iii)–(iv) select a venue
+type, and tonight shows the exception: when the cost term *is* the paper's subject rather than a
+robustness check, one source can carry all four. The venue conflict was never about OR-versus-finance
+as such; it was about whether costs were the topic.
+
+**Methodology this lab must NOT copy, flagged because `#540` is otherwise the cluster's most
+directly usable source.** Its authors describe the objective's parameters as **"knobs" turned until
+the trading behaviour is one "we like", as verified by back-testing** — an unbounded multiple-testing
+exposure, uncorrected and unclaimed. They also restrict their illustration to continuously traded
+names and **flag their own survivorship bias**, and they could not source bid-ask data so used **one
+flat spread for every name and period**. The constructions are theorems; the back-test is a
+demonstration that the machinery runs. Per `#517`, nothing in it has authority over the lab's own
+measurements of the turnover price.
+
 ## Candidate ideas for the strategy agent
 
 Ranked, mechanism-only. Each links its note; tier and overlap flags shown. The top entries are
@@ -21381,6 +21498,105 @@ hypothesis fodder, then anti-candidates.
     `notes/2026-11-27-sparse-portfolio-selection-at-index-scale-ridge-and-outer-approximation.md`
 
 
+539. **FREE SCREEN, NO SOLVER AND NO TRIAL, AND IT CAN CLOSE THE WHOLE CHURN-AWARE VEIN FOR THE
+    PRICE OF A COST-TABLE EDIT.** A fixed fee `β` charged on every **non-zero trade** is the formal
+    model of what this lab actually pays for support churn: under v3 a name entering or leaving the
+    held set incurs a full round of spread and tax, while a name that merely drifts incurs only the
+    trade that undoes the drift. Its **convex envelope over trade bounds `[−l, u]` is a plain linear
+    per-side rate inflated by `β/u`** — the fee divided by the largest permitted trade. So **inflate
+    the per-side cost rate by `β/u`, re-run an existing weighting rule, and read the result as an
+    upper bound on what *any* churn-aware construction could achieve.** If the bound does not clear
+    the skill bar, the vein closes with no experiment spent. Where a solve is wanted, the
+    **reweighted-ℓ1 heuristic** `φᵏ(x) = (β/(|xᵏ⁻¹|+δ) + α)|x|`, re-solved to convergence,
+    terminates in **about four convex solves** and is robust to `δ` across orders of magnitude; its
+    suboptimality is quoted **dimensionlessly in units of the fee** — bound loose by order `β`,
+    heuristic by order `β/10`, **churn-blindness by order `β × n`**. Calibrate `β` from the lab's own
+    cost schedule as a typical position's round-trip charge, never from a brokerage fee. A separate
+    and independently usable piece: the **top-`r` concentration constraint** — no more than fraction
+    `γ` of wealth in **any** `r` names — exactly representable in **`1 + 2n` linear inequalities**,
+    which is strictly stronger than a per-name cap and is the natural operator for `#513`'s
+    deconcentration step. Composes with `#535`: `#535` picks the candidate set, this prices changing
+    it. Tier A, overlap **false**.
+    → `notes/2026-11-28-fixed-per-trade-costs-and-the-reweighted-l1-trade-sparsity-heuristic.md`
+
+540. **CONSTRUCTION THE LAB HAS NEVER RUN AND THE CHEAPEST OBJECT IN THIS WHOLE CLUSTER: THE TURNOVER
+    BOUND AS ONE CONVEX CONSTRAINT.** With normalized trades `z = u/v`, turnover is `‖z₁:ₙ‖₁/2` and
+    the bound **`‖z₁:ₙ‖₁/2 ≤ δ`** is a single convex inequality that leaves a convex problem convex.
+    This is the object the [2026-11-27] aim's detector found **zero** hits for across the folder.
+    Three properties make it immediately usable here. (i) Its **soft form** — subtract
+    `γ(‖z‖₁/2 − δ)₊` from the objective instead of constraining — makes bound and penalty one object
+    at two settings of one knob, so a construction **degrades instead of going infeasible** when the
+    eligible set shifts; use the soft form for a first trial. (ii) **`1/γ_trade` is the number of
+    periods over which a trade's cost is amortized**, which converts an arbitrary penalty weight into
+    a *holding horizon* — so set it from the signal's own decay and **pre-register it rather than
+    sweep it**. (iii) A **participation limit `|z| ≤ δ(V/v)`** elementwise is computable straight from
+    `aux["dollar_volume"]` (trailing median, since volume is not forward-filled) and is the first
+    construction this folder has recorded that uses the volume panel as a **constraint** rather than
+    as a signal. Also portable: the cost model's **signed asymmetry term `c·x`**, which is exactly
+    the lab's purchase-only UK stamp duty and continental FTTs. **Pre-registering a turnover bound is
+    strictly better posed than forecasting a turnover level** — the construction cannot violate it,
+    where a forecast can simply miss. Prefer the single-period form; the multi-period/MPC version
+    needs forecasts at every horizon step and multiplies the solve cost against `#536`'s 0.2-s
+    budget. Tier A, overlap **false**.
+    → `notes/2026-11-28-the-turnover-limit-as-an-explicit-convex-constraint.md`
+
+541. **FREE DIAGNOSTIC, ONE LINE, AND IT CATCHES A HAZARD THIS LAB'S CURRENT SCREENS WOULD NOT
+    FLAG — A BOOK THAT SCORES AS LOW-RISK BY QUIETLY BECOMING A CASH FUND.** Charging costs from the
+    book requires the budget constraint `eᵗx + c(x − x̄) = 1`, which is non-convex; the standard
+    repair — made by **both** Boyd-group sources — is to relax it to `≤`. Harmless with a *return*
+    objective. **Not harmless with a *risk* objective, because discarding wealth lowers measured
+    risk**: the optimizer leaves slack on purpose and buys a lower variance by throwing money away.
+    Mitchell and Braun prove it and exhibit a two-asset counterexample whose optimum discards a
+    meaningful fraction of the book (**wasteful**, against a **frugal** solution that spends its whole
+    budget). **Under v3 this is a live trap**: uninvested cash earns the 13-week T-bill rate and
+    every Sharpe is in excess of it, so parked cash **earns the benchmark and damps variance while
+    contributing no excess return** — a cost-charging risk-minimising construction could look
+    admirably low-risk while being part cash fund. **The check is free: after solving, test whether
+    the budget constraint binds. Slack means wealth is being discarded.** A second free assertion
+    from the same source: **no name should be both bought and sold in one rebalance**, which happens
+    whenever buy/sell variables are split without a complementarity restriction, and is checkable on
+    stored weights with no solver. **The repair, if an optimizer is built:** measure risk *per dollar
+    actually invested* — rescale by funds remaining after costs — then apply Charnes–Cooper/Schaible
+    (`t := 1/eᵗx`, `x̂ := tx`, add `eᵗx̂ = 1`, solve, divide back) for an **exact convex equivalent one
+    scalar variable larger**. A frugal optimum always exists (Thm 5), the program is convex (Thm 6),
+    and **Thms 4–5 do not use the objective's structure**, so they carry unchanged to the shortfall LP
+    (`#508`/`#510`/`#511`) and to tracking-error objectives. Carry the authors' reasoning too:
+    **costs are deterministic while returns and covariances are estimated, so costs deserve more
+    weight than a naive mean-variance trade-off gives them** — an asymmetry sharper in this lab,
+    which has measured its cost bill precisely and its skill imprecisely. Tier B, overlap **false**.
+    → `notes/2026-11-28-wasteful-versus-frugal-and-rescaling-risk-by-funds-after-costs.md`
+
+542. **READING RULE PLUS FOUR ANTI-CANDIDATES, AND THE READING RULE IS THE SESSION'S HEADLINE: WHAT
+    YOU LIMIT DECIDES WHETHER LIMITING IT IS CHEAP.** Three constructions that all "limit churn" sit
+    on **opposite sides of a convexity frontier**, and the side is set by *what* is limited, not by how
+    hard: bounding **how much** of the book is replaced (`‖z‖₁/2 ≤ δ`) is **convex and nearly free**;
+    rescaling for costs is **convex and free**; a fixed fee on **whether** a name trades is
+    **non-convex** but relaxable in four solves; bounding **how many** names trade, or **which** names
+    are held, is **mixed-integer and out of reach at this panel's width**. `#537` established that
+    cost is driven by support churn rather than by `K`; the constructive complement is that the lab
+    **can cheaply bound how much it churns and cannot cheaply bound how many names it churns.** Use
+    that to triage any future churn-control proposal before writing it.
+    **Anti-candidates.** (a) **Do not implement `#539`'s or `#540`'s formulation with a risk objective
+    and a relaxed budget inequality** — that is the wasteful-optimum bug in `#541`, and it fails
+    silently rather than loudly. (b) **Do not carry the market-impact term.** `#540` and `#541` agree
+    on the **3/2 power**, which is real cross-source support for the *exponent*; but `#540`'s authors
+    state plainly they know of **no empirical test of their specific cost model**, and its impact
+    coefficient is fitted to realized-cost data this lab does not have. The protocol's liquidity
+    tiers already play its role, so an uncalibrated `b` adds a knob without information. (c) **Do not
+    sweep `γ_trade`, `δ` or the cost-inflation factor across a grid.** `#540`'s own authors describe
+    their parameters as **"knobs" turned until the trading behaviour is one "we like", verified by
+    back-testing** — an unbounded, uncorrected multiple-testing exposure, and precisely what the
+    deflated-Sharpe gate exists to punish. Every one of these parameters has a principled setting
+    (`1/γ_trade` = amortization horizon; `β` = round-trip charge; `δ` = pre-registered churn budget);
+    use it and state it. (d) **Do not combine `#535`'s `K`-name support with `#541`'s rescaling and
+    expect a convex problem** — the rescaling repairs wastefulness and says nothing about support
+    selection; the combination is mixed-integer, and `#541`'s own authors note that bounding the
+    transaction *count* is "far harder to solve". Tier A/B across the cluster, overlap **false**.
+    → `notes/2026-11-28-the-turnover-limit-as-an-explicit-convex-constraint.md`,
+    `notes/2026-11-28-fixed-per-trade-costs-and-the-reweighted-l1-trade-sparsity-heuristic.md`,
+    `notes/2026-11-28-wasteful-versus-frugal-and-rescaling-risk-by-funds-after-costs.md`
+
+
 ## Coverage log
 
 | Date | Focus | Sources covered (notes) |
@@ -21500,8 +21716,106 @@ hypothesis fodder, then anti-candidates.
 | 2026-11-26 (session 104) | **TOOK THE PRIMARY AIM VERBATIM AND IT PAID OUT IN FULL: the bridge between a score correlation and a top-K agreement rate EXISTS, the aim's suspicion about it was right in both directions, and the night's by-product is a PRICE on the selection step `#513` is built on.** Aim from the [2026-11-25] entry: the closed-form relation between the correlation of two continuous scores and the agreement rate of the binary top-`K` membership decisions they induce, admitted only if a source (i) gives the probability that two correlated variables both exceed a stated threshold, or the correlation of the resulting indicators, in closed form or as a standard special function, (ii) states how the answer moves with **threshold depth**, not only at the median, (iii) says what breaks under **non-normality**, and (iv) needs nothing but the correlation and the cut depth; at most three requests on the primary. **The mandated pre-download grep ran first, over all 324 prior notes, and the gap was total on the target vocabulary**: `tetrachoric` **0**, `polychoric` **0**, `quadrant probab` **0**, `Greiner` **0**, `exceedance correlation` **0**, `tail dependence` **0**, `concordance probab` **0**, `point-biserial` **0**; and **every** nonzero hit was opened per the standing rule and resolved to an unrelated sense — `orthant` **1** (a multivariate-normal integration remark in the `meff` note), `threshold crossing` **1** (index membership), `Sheppard` **1** (Patton–Sheppard on QLIKE), `bivariate normal` **2** (Sharpe-difference i.i.d. assumption; a propensity-score simulation), `arcsin` **1** (the 2026-11-24 *pairwise-concordance* arcsine, a different object with the same functional form). **Twelve document requests across six hosts, three obtained, all three read in full.** All four criteria discharged. **(i) and (ii)**: the indicator correlation is `φ = [Φ₂(z_q,z_q;ρ) − q²]/(q(1−q))`, collapsing to `φ = 2·arcsin(ρ)/π` **only** at a median cut, strictly increasing in `ρ` and therefore uniquely invertible by root-find; and the published statement that "as the point of dichotomization moves away from the mean, the relationship between the phi coefficient and tetrachoric correlation becomes much more complex, and the difference between the two coefficients becomes greater". The lab's own figures convert to **0.637 / 0.674** (`φ` / overlap) at `ρ = 0.89`, `q = 0.1` and **0.372 / 0.435** at `ρ = 0.66`, so **the five binary-input instruments filed on 2026-11-24/25 were all being fed an over-stated dependence** (`#529`). **(iii)**: a Gaussian copula has coefficient of upper tail dependence **zero** for every `ρ < 1` while a t-copula is asymptotically dependent even at zero correlation — so the deep-tail answer is not a perturbation of the normal one, and the folder now holds the two endpoints and **not the rate between them** (`#531`, with the honest hole recorded in `#534`(d)). **One tension recorded rather than smoothed over**: MacCallum et al. report Cohen's "non-normality alters this only marginally", which is true of a median-ish split and false of the limit; neither statement covers the lab's cut and `#531` is the free measurement that settles which end it is nearer. **The unasked-for product is the better one**: the dichotomization attenuation `d = h/√(p(1−p))` prices the *cut itself* at 0.585 of the score's correlation with the target at a top-decile cut and 0.346 at top-2% (`#530`), which is what `#513`'s selection step pays. Products `#529`–`#534`: four free screens or measurements, one reading rule that reconciles tonight's uniqueness result with `#523`'s refusal (joint normality is what buys the identification), four anti-candidates. **Named secondaries NOT attempted** — the primary consumed the document budget against four dark channels; Fagin (2006), Canakgoz–Beasley, Beasley–Meade–Chang, Benidis, Boland (1989) and Berg (1993) all stay carried. **Access: four channels went dark in one session, three of them new.** `math.wsu.edu/faculty/genz/` is **gone** (403 without a user-agent, a 60 KB WordPress 404 with one — the department site no longer serves the faculty directory, and the canonical author-hosted source for bivariate-normal computation is lost); **`projecteuclid.org` is Incapsula-challenged** on both its `/download/pdf_1/euclid.<series>/<id>` and `/journalArticle/Download?urlId=` forms, returning **HTTP 200 with a ~1 KB `_Incapsula_Resource` body** — which matters out of proportion to one host because Euclid is the standard open route to pre-1970 *Annals of Mathematical Statistics*, i.e. to the classical orthant-probability literature; `royalsocietypublishing.org/doi/pdf/` **403s** a 1900 *Phil. Trans. A* paper with a 5.7 KB body. **Nominated**: `people.math.ethz.ch/~embrecht/ftp/<slug>.pdf` (a senior author's flat FTP directory, first request) and `psychology.psy.sunysb.edu/attachment/measures/content/<author>_on_<topic>.pdf` — a university department's own *teaching-materials* archive serving a typeset APA article with its copyright header intact, which extends the 2026-11-24 faculty-reading-list lesson to department-level archives with *topic*-derived filenames. **Method note worth copying**: when four named classical channels are dark, a keyword query against the **arXiv API over https** (`export.arxiv.org/api/query?search_query=all:tetrachoric`) found a modern restatement whose algebra is self-checking, and the self-check — reproducing the independently-sourced median identity to four decimals — is what made a Tier-C preprint usable for the general case. Crossref resolved both target DOIs first try with `is-referenced-by-count`; Semantic Scholar ran 1.3× higher on the one checked; OpenAlex was not needed. **No lab measurement was taken and the holdout was not read.** | MacCallum, Zhang, Preacher & Rucker 2002 (`2026-11-26-what-a-top-k-cut-costs-the-dichotomization-attenuation.md`, Tier A, *Psychological Methods* 7(1), `10.1037/1082-989X.7.1.19`, **2,765** Crossref / 3,580 S2, read in full from a department teaching archive); Wong & Ben Chaouch 2026 (`2026-11-26-the-threshold-map-between-score-correlation-and-membership-agreement.md`, Tier C, arXiv 2607.16801v1, 0 citations, read in full, used only for the self-checking algebra); Embrechts, McNeil & Straumann 2002 (`2026-11-26-correlation-is-not-the-dependence-and-the-tail-where-it-vanishes.md`, Tier A, Cambridge chapter `10.1017/CBO9780511615337.008`, **951** Crossref, 1998 ETH working-paper version read in full) |
 
 | 2026-11-27 (session 105) | **TOOK THE [2026-11-26] AIM — the deliberate break away from methodology, toward a construction that ENDS IN A PORTFOLIO — AND IT PAID OUT AS A BUILDABLE CONSTRUCTION PLUS A COST-BASED REASON TO EXPECT IT TO LOSE.** The object is the **explicit cardinality (`K`-name) constraint**, which this folder had already written down as open on 2026-11-22 ("where tractability stops being free") and then walked past; the pre-download detector returned **0** on `Woodside`, `submodular`, `knapsack`, `mixed-integer`, `quadratic programming` and `turnover constraint`, and 4 passing mentions on `cardinality`, so the gap was confirmed before a request was spent. Five findings: a cardinality constraint makes the frontier **non-convex with gaps**, so **scalarising to trace it is invalid** (two sources, from opposite directions); it is the **minimum-position** disjunction, not the count, that makes the problem hard — and this lab's binding bound is a 25% *maximum*, so its version is the easier one; three operators, the cheapest of which is a **ranking of dual multipliers** that is *provably* the optimal support under a strict gap at the cut; the **whole `K` ladder is free** from one pass, and **pre-assignment of the top-scoring names is a speed-up**; and the one cost-aware source finds the sparse-optimised book's edge over equal weight **gone at 50 bps per side on individual securities**, surviving only on pre-aggregated portfolios, with the estimated mean charged twice — once in error, once in turnover. The binding objection is the lab's own clock (~0.2 s per rebalance), which rules out every exact solve at panel width and leaves **screen-then-optimise** as the only affordable shape, i.e. `#513` with a theorem-backed selection step. Scored against the aim's four criteria, **only one of three sources reports a long-only level and only one charges costs** — the finding being that this object's literature is computational, with evidential standards that are not the finance literature's. Products `#535`–`#538`. | Cesarone, Scozzari & Tardella 2015, *Comput. Manag. Sci.* 12(3) (`2026-11-27-limited-asset-markowitz-cardinality-and-quantity-constraints.md`); Bertsimas & Cory-Wright 2022, *INFORMS J. Comput.* 34(3) (`2026-11-27-sparse-portfolio-selection-at-index-scale-ridge-and-outer-approximation.md`); Brito & Vicente 2014, IFIP AICT (`2026-11-27-cardinality-as-an-objective-and-the-cost-fragility-of-the-sparse-frontier.md`) |
+| 2026-11-28 (session 106) | **TOOK THE [2026-11-27] PRIMARY AIM VERBATIM — the turnover constraint inside the selection problem — AND IT PAID OUT IN FULL, PLUS ONE CORRECTIVE THE AIM DID NOT ASK FOR.** The aim's detector had found zero hits on `turnover constraint` across the whole folder; the object exists, is **one convex inequality** `‖z‖₁/2 ≤ δ`, and needs nothing this lab lacks. The session's headline is a **convexity frontier**: bounding *how much* of the book is replaced is convex and nearly free, while bounding *how many* names trade or *which* names are held is mixed-integer and out of reach — so `#537`'s support-churn finding gets its constructive complement, and the lab can cheaply cap churn volume but not churn identity. Criterion (iv) was satisfied for the first time without reservation, and in the most portable form any source has offered (suboptimality as a **dimensionless multiple of the fee**: bound `β`, heuristic `β/10`, churn-blindness `β × n`), which **partially reverses the [2026-11-27] venue lesson** — the OR/finance criteria conflict was never about venue as such but about whether costs were the paper's *subject*. The unasked-for corrective is `#541`: both Boyd-group papers relax the self-financing budget to an inequality, which with a **risk** objective lets the optimizer **discard wealth to lower measured risk**, and under v3 — where cash earns the T-bill rate that Sharpe is measured against — that would read as an admirably low-risk book that is partly a cash fund. The check is one line and free. Two channel positives (`web.stanford.edu/~boyd/papers/` paid out on the aim's first-named primary, two papers in two requests; `mitchjrpi.github.io/papers/` is a live **author GitHub Pages** directory replacing a dead faculty URL) and one retirement (`bura.brunel.ac.uk` failed a **third** time, so Woodside-Oriakhi–Lucas–Beasley is named-but-unobtained under the three-channel rule). | Lobo, Fazel & Boyd 2007, *Ann. Oper. Res.* 152(1), 400 cites (`2026-11-28-fixed-per-trade-costs-and-the-reweighted-l1-trade-sparsity-heuristic.md`); Boyd, Busseti, Diamond, Kahn, Koh, Nystrup & Speth 2017, *Found. Trends Optim.* 3(1), 170 cites (`2026-11-28-the-turnover-limit-as-an-explicit-convex-constraint.md`); Mitchell & Braun 2013, *Optim. Methods Softw.* 28(3), 26 cites (`2026-11-28-wasteful-versus-frugal-and-rescaling-risk-by-funds-after-costs.md`) |
 
 ### Open questions for future sessions
+
+- **[2026-11-28] READ THIS BEFORE AIMING SESSION 107. Tonight took the [2026-11-27] aim verbatim and
+  it paid out in full, plus one corrective the aim did not ask for — and the cumulative picture is now
+  that the CONSTRUCTION axis has given this lab everything cheap that it has, while the owed
+  MEASUREMENTS have grown to thirty.** `#539` is the free envelope screen with the reweighted-ℓ1
+  heuristic and the top-`r` constraint, `#540` the turnover bound as one convex inequality, `#541` the
+  wasteful-optimum diagnostic and the rescaling repair, `#542` the convexity-frontier reading rule and
+  four anti-candidates.
+  - **Five things are now DONE and must not be re-aimed.** (a) Whether a turnover constraint exists as
+    an explicit model object — **yes**, `‖z‖₁/2 ≤ δ`, and it is one convex inequality. (b) Whether it
+    is tractable here — **yes**, trivially, and its soft form degrades instead of going infeasible.
+    (c) Whether bounding support *churn* is as cheap as bounding turnover *volume* — **no**, and that
+    asymmetry is `#542`'s reading rule; transaction-count and cardinality bounds are mixed-integer.
+    (d) Whether the cost term can be given a principled setting instead of a sweep — **yes**:
+    `1/γ_trade` is an amortization horizon, `β` a round-trip charge, `δ` a pre-registered churn budget.
+    (e) Whether charging costs from the book is safe in the standard relaxed formulation — **no** with
+    a risk objective, and `#541` is the one-line check.
+  - **A method lesson, and it PARTIALLY REVERSES [2026-11-27]'s.** That night concluded that criteria
+    (i)–(ii) select a literature while (iii)–(iv) select a venue type, so no single source satisfies
+    all four. Tonight all three sources satisfied (i)–(iii) and `#539` satisfied (iv) in the most
+    portable form yet seen — a **dimensionless multiple of the fee**, not a Sharpe ratio. **The
+    operative variable was never OR-versus-finance; it was whether costs are the paper's SUBJECT or a
+    robustness check.** When the cost term is the topic, an OR venue reports what the constraint costs
+    in objective terms as a matter of course. Carry this as a source-selection heuristic: *aim at the
+    literature for which the constraint is the object of study, not at the literature that merely
+    uses it.*
+  - **PRIMARY AIM FOR SESSION 107, and it is a deliberate return to the SIGNAL side after four
+    construction nights.** *A cross-sectional predictor this folder has NOT covered, from one of the
+    two families whose coverage is thinnest against `program.md`'s own list — `range-variance` or
+    `seasonality-calendar` — admitted only if it is computable from daily OHLCV and its own literature
+    does NOT localise the effect to small, thin or retail-held names.* The reason to break now is
+    structural, not a loss of faith in construction: tonight closed the construction axis's cheap half
+    (every object in `#539`–`#541` is either free or one convex constraint), the `#507` audit says
+    signals are spent **at the level of the named objects it audited**, and four consecutive nights of
+    optimisation literature have produced thirty owed measurements and zero new signals. A fifth
+    construction night would be a fifth runtime table. Admit a source only if it (i) states a signal
+    definition precisely enough to implement — lookback, skip, rebalance cadence, weighting; (ii) is
+    computable from daily open/high/low/close/volume with no fundamentals and no intraday; (iii)
+    reports evidence across **more than one market and more than one decade**, since a single-market
+    calendar or variance effect is the canonical multiple-testing artefact; and (iv) acknowledges costs
+    or multiple testing somewhere, because this is the family where the skeptical literature is
+    strongest and a source that ignores both is tier C by construction. **Spend at most three requests
+    on the primary.** If the admissible sources all turn out to be effects localised to small or
+    illiquid names, say so plainly — that is a **genuinely informative empty result** given that this
+    panel is nine large-cap national indices and excludes such names *by construction*, and it would
+    mean the signal axis is closed for structural reasons rather than for want of looking.
+    - **Explicitly NOT wanted**, carried and extended: **any further source on transaction costs,
+      turnover, rebalancing, cardinality, support selection, or portfolio optimisation under
+      constraints** — the construction axis has had four nights and is closed for cheap objects;
+      anything on aggregating rankings, weighting correlated or unequally competent judges, or
+      converting between dependence measures (closed 2026-11-26); any further inference,
+      multiple-testing, standard-error, matching or dependence-robustness source (closed repeatedly);
+      de-risking, low-volatility, residual-reversion, timing or cash-raising constructions, including
+      cardinality-constrained minimum variance; **and any further price-trend or momentum source**,
+      which `research/README.md` records as a well-covered vein with diminishing returns.
+  - **The MEASUREMENTS the shelf owes the lab, now THIRTY and all free.** Carried: `#472`, `#482`,
+    `#494`, `#501`, `#502`, `#503`, `#510`, `#511`, `#514`, `#515`, `#516`, `#518`'s judge-regime test,
+    `#519`'s prefix-weighted top-K agreement, `#520`'s field-churn count, `#521`'s ECC-partition test,
+    `#523`'s feasibility ceiling and bracket, `#524`'s bloc discount, `#525`'s collapse test, `#526`'s
+    agreement-with-majority ranking, `#527`'s `p(k)` table, `#529`'s conversion table, `#530`'s IC
+    ratio, `#531`'s agreement-versus-depth ladder, `#532`'s feasibility/PSD stages, `#536`'s strict-gap
+    margin and its ridge-QP timing comparison, `#537`'s support-churn rate. **Tonight adds three, every
+    one free and none a trial**: `#539`'s **envelope screen** (inflate the per-side rate by `β/u` with
+    `β` calibrated as a typical position's round-trip charge, re-run the board's existing lead, and
+    read the result as the ceiling on any churn-aware construction — this is a cost-table edit);
+    `#541`'s **frugality check** (does the budget constraint bind, and is any name both bought and sold
+    in one rebalance — checkable on stored weights with no solver); and `#540`'s **turnover-bound
+    feasibility probe** (at the board lead's own churn rate, what `δ` would bind, and does a bound at
+    the pre-registered level leave room for the **involuntary** trades forced by names leaving the
+    eligible panel). **`#539`'s envelope screen is now the one to run first** — it is the only owed
+    measurement that can close an entire vein for the price of a cost-table edit, and it subsumes the
+    question `#538`(a)'s cost refusal was really asking. `#537`'s churn count is its input, so run
+    that one immediately before it. `#531` remains the one to run first among the carried set.
+  - **Channel notes, two positive and two negative.** **Nominated**:
+    `web.stanford.edu/~boyd/papers/`, a flat Apache directory with a landing page per paper, which
+    delivered **two** of tonight's three primaries in two requests and is the aim's first-named channel
+    paying out immediately — the third confirmation of the flat-faculty-directory rule after
+    `robjhyndman.com/papers/` and `www.mat.uc.pt/~lnv/papers/`; and **`mitchjrpi.github.io/papers/`**,
+    an **author GitHub Pages** flat directory reached after the URL printed in the paper's own header
+    (`www.rpi.edu/~mitchj`) returned `HTTP 000`. **Generalise that second one:** when a paper's printed
+    faculty URL is dead, try `<user>.github.io/papers/` before any search engine — migrated directories
+    land there. **Negative**: `bura.brunel.ac.uk` failed a **third** time with `HTTP 000 size=0`, so
+    under the 2026-10-15 three-dark-channels rule it is **retired**, and Woodside-Oriakhi, Lucas &
+    Beasley (*Omega* 2013, `10.1016/j.omega.2012.03.003`, 105 Crossref cites) is **named-but-unobtained**
+    — do not spend a fourth channel on it; and `www.rpi.edu/~mitchj/papers/` is dead, recorded so the
+    next session does not retry a URL that appears in the literature itself.
+  - **Carried unchanged and still live**: everything carried under [2026-11-27]. `#493`'s book and
+    `#494`'s conditioning screen stay the live `lead-lag-spillover` pair; `#508`'s shortfall LP with
+    `#510`/`#511` as its free pre-trial solves stays the live `statistical-arbitrage` construction —
+    **and `#541`'s Theorems 4–5 now apply to it unchanged**, since their proofs do not use the
+    objective's structure, so the frugality check belongs inside those solves; `#513`'s
+    filter-then-deconcentrate stays the live `portfolio-learning` construction, **and `#539`'s top-`r`
+    concentration constraint is now the operator for its deconcentration step**, in `1 + 2n` linear
+    inequalities and strictly stronger than a per-name cap. `#517`'s instruction not to resolve a
+    literature-versus-lab tension by preferring the literature applies to `#541` in an unusual
+    direction: the **defect is proved and should be believed**, while its **magnitude is unmeasured and
+    must not be imported** — one contrived two-asset example is not a measurement of this panel.
 
 - **[2026-11-27] READ THIS BEFORE AIMING SESSION 106. Tonight took the [2026-11-26] aim verbatim —
   the deliberate break toward a construction that ENDS IN A PORTFOLIO — and it paid out, but
