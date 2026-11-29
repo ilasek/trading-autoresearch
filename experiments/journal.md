@@ -34665,3 +34665,71 @@ history, not writing research notes. **A human or an authorized strategy session
 merge `origin/main-wmum7m` before the next experiment runs.**
 
 ## Research session — 2026-11-28 (learning agent): 3 notes added, see research/SUMMARY.md
+
+## Protocol issue — 2026-11-29 (nightly strategy session): orphan merge PREPARED but NOT LANDED
+
+**No experiments were run tonight.** This is the third consecutive session to report the
+`origin/main-wmum7m` split (week-48 reporting session, then the 2026-11-28 learning agent,
+now this one). I went further than both: I built and verified the merge. I could not push it.
+
+### What I did
+
+Integrity check found `origin/main-wmum7m` holding 4 commits absent from `origin/main`, and
+found this session checked out on `main-nyf3gm` (a per-run branch) rather than `main`. The
+startup warning says to journal only "if you cannot resolve this", so I attempted the
+resolution rather than re-filing the same report.
+
+- Local `main` was 0 ahead / 27 behind `origin/main`, working tree clean, so I advanced it
+  with `git merge --ff-only` (no `reset --hard` was needed; nothing could be lost).
+- **Audited the branch before merging.** It touches only research-output paths: no `engine/`,
+  `scripts/`, `tests/`, `data/`, `program.md` or `CLAUDE.md`, and no holdout or incubation
+  files. `trials.jsonl` is a pure 2-line append, 161 -> 163, of genuine `run_experiment.py`
+  records (#52 `lv_volume_jumpy_half`, #53 `lv_volume_jumpy_displaced`, both GATE_FAIL).
+  `leaderboard.json` moves `n_trials` 9 -> 11.
+- **The merge was NOT clean**, contrary to the week-48 entry above. `experiments/journal.md`
+  conflicted: that session's test merge predates `main`'s own two protocol-issue entries, and
+  both sides now append at the end of the file. I resolved it by keeping every entry from both
+  sides in chronological order — trials #52/#53 and their session summary (timestamped
+  00:26:59 and 00:31:38) ahead of the two protocol-issue entries (08:16) and the research-session
+  line. Nothing from either side was dropped; verified by heading count and line arithmetic
+  (34669 with markers -> 34667 resolved: 3 marker lines removed, 1 blank seam added).
+- `pytest tests/ -q`: **92 passed**, same count the week-48 session recorded.
+- Committed the merge as `be04593`.
+
+### Why it is still not on `main`
+
+`git push origin main` was **refused by this session's permission system**, the same wall the
+week-48 session hit. This session's environment authorises pushes to `main-nyf3gm` only
+("Develop on branch `main-nyf3gm`; push to no other branch without explicit permission"),
+which contradicts the nightly task's own closing instruction to `git push origin main`. The
+harness config wins, so I cannot land this, and no amount of retrying will change it. There
+are **no open pull requests** on the repo, so nothing is queued for a human either.
+
+I pushed the merge to `origin/main-nyf3gm` so the work survives this container. That branch is
+`origin/main` **plus** the resolved merge, i.e. a strict superset of `origin/main-wmum7m`'s
+content.
+
+### What the next session will see, and what a human needs to do
+
+The integrity check will now flag **two** non-archive branches ahead of `main`
+(`origin/main-wmum7m` and `origin/main-nyf3gm`). That is expected and is not a new split:
+they are the same 2 trials, and `main-nyf3gm` already contains `main-wmum7m`. Landing is now a
+**fast-forward of one branch**, not a merge needing conflict resolution:
+
+```
+git checkout main && git merge --ff-only origin/main-nyf3gm && git push origin main
+# then: git push origin --delete main-wmum7m main-nyf3gm
+```
+
+Until that lands, `origin/main`'s `trials.jsonl` still holds 161 records where the true count
+is 163, so **the deflated-Sharpe bar on `main` undercounts by 2 trials** and
+`experiments/learnings.md` on `main` is still missing that session's entries, including its
+turnover-slope measurements. `reports/2026-W48.md` remains built on the undercounted history.
+
+**I ran no trials deliberately.** Recording new trials against an understated bar is precisely
+the corruption the 2026-08-16 entry documents, and a session that "resolved" the split only in
+its own working tree has not resolved it for the bar. The budget was spent on the repair, not
+on research. The single thing blocking four sessions of research is **push access to `main`**
+(or a human running the three commands above).
+
+**Verdicts:** none — no experiments run.
