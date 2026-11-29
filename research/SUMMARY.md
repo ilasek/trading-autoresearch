@@ -11382,6 +11382,170 @@ flat spread for every name and period**. The constructions are theorems; the bac
 demonstration that the machinery runs. Per `#517`, nothing in it has authority over the lab's own
 measurements of the turnover price.
 
+### Splitting beta by the SIGNS of the two returns — the first `range-variance` object that is neither a level nor a width functional, the exact identity behind it, the coarse-sampling bias that makes it look like an already-closed object, and the multi-market refutation of its parent (`range-variance`, `statistical-arbitrage`, the panel itself)
+
+**Why this section exists.** It is the [2026-11-28] primary aim for session 107 — *a cross-sectional
+predictor this folder has NOT covered, from `range-variance` or `seasonality-calendar`, computable
+from daily OHLCV, whose literature does not localise the effect to small, thin or retail-held
+names* — taken verbatim, and it is the deliberate return to the **signal** side after four
+construction nights.
+
+**The aim's two families were searched before anything was downloaded, and one of them is empty.**
+Two extended searches on the `seasonality-calendar` cross-section returned only objects the folder
+already holds: Heston–Sadka (filed), Keloharju–Linnainmaa–Nyberg (filed), Birru's day-of-week
+cross-section (filed), the Harvey–Liu–Zhu hurdle (filed). **The `seasonality-calendar` family's
+cross-sectional half is spent, and this is now a second independent confirmation of the `#507`
+audit's verdict rather than a suspicion** — the audit found the family's one unfiled object
+(`holiday windows`) inadmissible as a timing construction, and tonight found nothing the audit
+missed. A session should not aim at this family again without a named object and a reason.
+
+**`range-variance` was not empty, and the detector found the gap with six independent zero-hit
+terms.** `semibeta` **0**, `semibetas` **0**, `semicovariance` **0**, `semicovariation` **0**,
+`Quaedvlieg` **0**, `signed jump` **0**, `good volatility` / `bad volatility` **0**,
+`Barndorff` **0**, `co-moment` **0**, `realized beta` **0** — against `Bollerslev` **6** and
+`Patton` **7**, both of which were **opened** per the 2026-11-21 standing amendment and resolved
+entirely to other senses (Patton–Weller on investability, Patton–Timmermann on monotonicity,
+Patton–Sheppard on scoring functions, Bollerslev–Hood–Huss–Pedersen on panel vol models). The vein
+is genuinely unfiled.
+
+**What the object is.** Market beta is one number because it is one sum. Split each sub-period
+return into positive and negative parts and the sum splits four ways, exactly:
+
+> `β = β^N + β^P − β^M⁺ − β^M⁻`, with
+> `β^N = Σ r⁻f⁻/Σf²`, `β^P = Σ r⁺f⁺/Σf²`, `β^M⁻ = −Σ r⁺f⁻/Σf²`, `β^M⁺ = −Σ r⁻f⁺/Σf²`.
+
+This is an identity at **every** sampling frequency, not an approximation and not a regression.
+`β^N` is the name falling with a falling market; `β^M⁻` is the name *rising* while the market
+falls, i.e. a hedge. The downside-CAPM literature groups `N` with `M⁻` into one "downside beta" —
+which, if the two carry premiums of opposite sign, is an average of a thing and its opposite.
+
+**Why this is the family's first non-width, non-level object, and why the lab's own closure may not
+reach it.** `learnings.md`'s 2026-08-31 verdict on `range-variance` is that "the level *is* the
+survivorship artifact; remove the level and nothing is left", and the `#507` audit closed `vol-of-vol`
+as a second moment of a second moment whose first-moment form is the refuted low-volatility anomaly.
+Every one of the nine mechanisms the lab has screened in this family is a functional of the **width**
+of the daily return distribution; `MAX` was the first to use the **upper tail**. The semibetas are
+the first to use the **joint sign pattern** of two series, and the source's monthly cross-sectional
+regressions carry conventional beta, size, book-to-market, momentum, short-term reversal, realized
+variance, **idiosyncratic volatility**, Amihud illiquidity and `R²` **simultaneously**, with the two
+priced semibetas keeping their signs and significance. That is the reason to think the family's
+closure does not automatically reach this object — and it is a reason, not a measurement.
+
+**The empirical claim, in signs only (no magnitudes are recorded anywhere in tonight's notes).**
+`β^N` carries a significantly **positive** premium; `β^M⁻` a significantly **negative** one; the two
+components attached to **positive** market returns are **not priced**. In a joint regression the four
+semibetas **subsume** downside beta: a test that the semibeta premiums are zero is rejected, the
+reverse test is not. Tier A, *Journal of Financial Economics*, **83** Crossref citations, CRSP
+1963–2019, `validation_overlap: true`.
+→ `notes/2026-11-29-realized-semibetas-signed-covariation-in-the-cross-section.md`
+
+**The aim's criterion (v) is satisfied directly, which is unusual on this shelf.** The portfolio
+evidence is run on **S&P 500 constituents only**, and the authors say why: "thus explicitly
+excluding small, and potentially difficult to short micro-cap stocks." The regression sample drops
+sub-five-dollar prices. This is the first `range-variance` signal this folder has graded whose own
+evidence is on a large-cap index-member panel — i.e. on *this lab's kind of universe* rather than on
+a thinner relative of it. The one localisation that does appear is different and narrower: the
+**asymmetry** between the `β^N` and `β^M⁻` premiums is concentrated in high-IVOL and high-turnover
+names, which this panel compresses, so a candidate leaning on the *wedge* rather than on the *level*
+is leaning on the part the source itself localises.
+
+**The source models costs, and reports the answer against itself.** With a round-trip charge fixed
+at an upper-bound level for S&P 500 names, the **daily-rebalanced** book's alphas turn
+**significantly negative**. What rescues it is monthly rebalancing plus **partial adjustment** of
+the weights, `ω_t = λω_{t−1} + (1−λ)ω_t^target` with **λ = 0.95** set by fiat and explicitly not
+optimised. **The second-order finding there is the more useful one: partial adjustment improves the
+book even with no costs charged at all**, which the authors attribute to reduced noise in the
+semibeta estimate. That is the paper telling you in its own robustness section that a one-month
+semibeta is noise-dominated — and it sits beside a signal whose monthly first-order autocorrelation
+is **around 0.7**, still **above 0.4 at the twelfth lag**. A slow signal measured noisily is
+exactly the case a weight EWMA is for.
+
+**The measurement theory is where the risk is, and it is a theorem rather than a worry.** The
+companion *Econometrica* paper (Tier A, **70** Crossref citations, `validation_overlap: false`)
+proves three things this lab needs. **(1)** In a continuous diffusive setting with no jumps,
+`plim P̂ = plim N̂ = ψ(ρ)` with `ψ(ρ) = (2π)⁻¹[ρ·arccos(−ρ) + √(1−ρ²)]` — so the `P`-versus-`N`
+split, which is exactly what a semibeta sort trades, is **first-order empty** without jumps, while
+the concordant-versus-mixed split is just a monotone read on correlation. **(2)** What separates
+them at first order is **directional co-jumps**: jointly negative large moves load on `N` only.
+**(3)** What separates them at second order is a pair of **biases** — `Δn^(−1/2)(P̂−P, N̂−N)' →
+(B,−B)' + (L,−L)' + martingale noise — where `B` is, in the authors' words, "proportional to the
+average spot 'Sharpe ratio' of the two assets" and larger when the pair drifts the same way. These
+biases **cancel in the aggregated realized covariance** and therefore in ordinary beta; they survive
+only in the semibetas. The decomposition does not add information for free — **it un-cancels a
+bias.** The authors also state, in their own conclusion, that building monthly semicovariances from
+**daily** returns "introduces a wedge between the infill asymptotic theory and the empirical
+measures, thereby blurring the impact of co-jumps, short-lived co-drifts, and/or leverage effects"
+— the caveat this lab needs, supplied by the source.
+→ `notes/2026-11-29-realized-semicovariances-and-the-coarse-sampling-drift-bias.md`
+
+**One arithmetic surprise, and it is good news that should be stated plainly because the reflex is
+wrong.** The bias terms scale as `√Δn`. A month of `m ≈ 21` daily bars gives `√Δn ≈ 0.22`; the
+source's own preferred intraday construction, a day of `m ≈ 26` fifteen-minute bars, gives
+`≈ 0.20`. **These are the same to within a tenth, so the lab's daily-data constraint does not put
+it at a worse place on this axis than the paper's own best case.** What *is* worse is the horizon:
+`B` is proportional to the pair's average spot Sharpe over the accumulation window, and a Sharpe
+scales like `√(calendar length)`, so the bias is materially larger over a month than over a day —
+**flagged as a derivation from the stated form of `B`, not as something the authors test, and
+therefore a hypothesis to screen rather than a magnitude to import** (`#517`, in the
+[2026-11-28] reading: believe the proved defect, not the unmeasured size).
+
+**The confound that follows is with an object this lab has already closed, and that is the single
+most decision-relevant line in the cluster.** `B` enters `N̂` with a **minus**. So a high measured
+`β^N` is mechanically tilted toward names whose own trailing Sharpe over the formation month was
+**low** — toward recent losers. A daily-frequency `β^N` sort may be a **one-month reversal sort in
+costume**, and short-horizon reversal is on the lab's standing excluded list. The source controls
+for the past month's **raw return** (`REV`) and `β^N` survives; it does **not** control for that
+return **divided by its volatility**, which is what the theorem points at. So this is not something
+its robustness tables have already run.
+
+**And the multi-market evidence, which the aim required and which comes back with the wrong sign.**
+The semibeta paper is **US-only**. Its three out-of-sample tests are single-country (Australia,
+*Applied Economics* 2024, **1** Crossref citation; Korea; Mexico, *JIMF*, where only two of the four
+semibetas price), they do not agree with each other on signs, and **none was obtained tonight** —
+they are pointers, with the tension flagged rather than smoothed. What *is* available is the
+**parent** object tested properly: Atilgan, Bali, Demirtas & Gunaydin, *Journal of Portfolio
+Management* 2018 (**23** Crossref, read in full from the authors' EFMA 2017 conference version),
+51 countries, >170 million daily return observations, 1988–2014, firm-level, value-weighted
+quintiles, local market index, 250-day window. **Downside beta's premium is absent in the global
+pool, absent with the US removed, absent in developed markets, absent in G10 and absent in G7;
+country by country the alpha spread is negative in all but one of the 24 developed markets and
+significantly negative in a majority at the 10% level; it is robust to dropping illiquid names and
+to dropping volatile names.** In the contemporaneous specification the relation is significantly
+positive **in the US subsample only**, and the authors call the US "an exception". `validation_overlap:
+false`.
+→ `notes/2026-11-29-downside-beta-around-the-world-and-the-us-exception.md`
+
+**How to hold the two results together without smoothing the tension, which `#517` forbids.** They
+are not logically opposed. If the semibeta claim is right — that `N` and `M⁻` carry premiums of
+opposite sign and their sum is a bad average — then **an international null on the average is what
+the semibeta story predicts**. That reading is coherent and it is also unfalsifiable from this pair
+of papers alone. What makes it testable is that the two make *different* predictions **on this
+panel, from the same daily bars, in a single candidate**, because downside beta is a linear
+combination of the semibetas: either `β^N`/`β^M⁻` price while their sum does not (semibeta story),
+or none of the three prices (US artefact), or all of them price (in which case the panel, not the
+papers, is the problem). That three-way pattern with a built-in refusal branch is `#545`.
+
+**A methodological point worth carrying out of this section.** For a **null** result, an unmodelled
+transaction cost is **not** a gap in the rubric's "cost-aware" sense: charging costs cannot turn an
+insignificant gross spread into a significant one, so a refutation is if anything understated by
+ignoring them. The rubric's cost criterion is asymmetric in the direction of the claim, and this
+folder should grade refutations accordingly rather than discounting them for the same omission that
+disqualifies a discovery.
+
+**Channel results, two positive and one new refusal mode.** `public.econ.duke.edu/~ap172/` is
+**nominated as a standing channel** — it delivered both Tier-A primaries in two requests, and the
+route in is **not** the index page but the nav frame: `list3.html` → `research_v2.html`, an 868 KB
+listing from which every PDF link reads directly (the folder has used this host twice before without
+recording the route). **`efmaefm.org` is nominated and is a channel class this folder has never
+used**: the European Financial Management Association publishes its annual-meeting **full papers** at
+`efmaefm.org/0EFMAMEETINGS/EFMA ANNUAL MEETINGS/<year>-<city>/papers/EFMA<year>_<id>_fullpaper.pdf`,
+unauthenticated, and it served in full a paper whose journal version sits behind the dark
+`pm-research.com` — generalise it as *conference-proceedings archives are a route to papers that
+later closed*. **Negative: `research.sabanciuniv.edu` returns HTTP 401 with a 381-byte body on both
+eprint ids OpenAlex lists as holding the file** — a record that is public while its bitstream is
+staff-only. That is a **new "looks like a location" mode**: a 401 is neither a bot challenge nor an
+HTML shell, and **OpenAlex listing a `pdf_url` is not evidence the file is fetchable.**
+
 ## Candidate ideas for the strategy agent
 
 Ranked, mechanism-only. Each links its note; tier and overlap flags shown. The top entries are
@@ -21597,6 +21761,95 @@ hypothesis fodder, then anti-candidates.
     `notes/2026-11-28-wasteful-versus-frugal-and-rescaling-risk-by-funds-after-costs.md`
 
 
+543. **FREE SCREEN, AN ARGSORT AND A `corr`, AND IT CAN CLOSE TONIGHT'S WHOLE VEIN BEFORE A TRIAL
+    IS SPENT: are the four semibetas actually independent of beta on THIS panel?** The source
+    states the restriction itself — **under joint Normality the four semibetas carry no information
+    beyond the conventional market beta**, and in a continuous no-jump diffusion `plim P̂ = plim N̂
+    = ψ(ρ)` with `ψ(ρ) = (2π)⁻¹[ρ·arccos(−ρ) + √(1−ρ²)]`, i.e. all of them collapse to fixed
+    functions of the realized correlation. So the signal exists only to the extent the eligible
+    panel's joint asset–market behaviour departs from Gaussian dependence. **Two measurements, both
+    on the train split only, both free.** (a) Per rebalance date, the cross-sectional correlations
+    of `β` with each of `β^N`, `β^P`, `β^M⁺`, `β^M⁻`: the source reports these "far below unity" in
+    its sample; if on this panel the four are nearly affine in `β`, there is no independent signal
+    and the vein is closed. (b) Rank-correlate `β^N − β^P` against the realized correlation `ρ`
+    over the same window: if `ρ` explains it, there is no co-jump content and what is left is bias
+    plus noise — **and the residual from that fit is a strictly better sorting variable than the
+    raw semibeta**, because `ψ(ρ)` is a nuisance rather than a signal. Tier A (the restriction is a
+    theorem), overlap false for the theory.
+    → `notes/2026-11-29-realized-semibetas-signed-covariation-in-the-cross-section.md`,
+    `notes/2026-11-29-realized-semicovariances-and-the-coarse-sampling-drift-bias.md`
+
+544. **FREE SCREEN, AND IT IS THE ONE TO RUN FIRST IN THIS VEIN, BECAUSE IT TESTS WHETHER THE
+    SIGNAL IS AN ALREADY-CLOSED OBJECT WEARING A COSTUME.** *Theorem 2* of the *Econometrica*
+    companion gives the second-order bias of the concordant semicovariances as `(+B, −B)` scaled by
+    `√Δn`, with `B` "proportional to the average spot 'Sharpe ratio' of the two assets" and larger
+    when they drift the same way. `B` enters `N̂` with a **minus**, so a high measured `β^N` is
+    mechanically tilted toward names whose **own trailing Sharpe over the formation month was low**
+    — toward recent losers. **A daily-frequency `β^N` sort may therefore be a one-month reversal
+    sort, and short-horizon reversal is on this lab's standing excluded list.** The screen, on the
+    train split: compute the monthly `β^N` and the name's own trailing one-month Sharpe (that
+    month's return divided by that month's daily return standard deviation), then report (a) their
+    cross-sectional rank correlation per rebalance date and (b) the `β^N` quintile spread after
+    double-sorting on, or residualising against, that Sharpe. If (a) is large and (b) collapses,
+    the vein is closed and a trial is saved. **The source's own control set includes the past
+    month's RAW return and not the volatility-scaled one, so its robustness tables have not already
+    run this.** An argsort, a division and a groupby; no solver, no trial, no holdout. Tier A for
+    the bias (a theorem); the *magnitude* on this panel is unmeasured and must not be imported
+    (`#517`).
+    → `notes/2026-11-29-realized-semicovariances-and-the-coarse-sampling-drift-bias.md`
+
+545. **CONSTRUCTION THE LAB HAS NEVER RUN, AND IT IS A THREE-WAY PRE-REGISTERED TEST WITH A
+    BUILT-IN REFUSAL BRANCH THAT COSTS ONE CANDIDATE RATHER THAN THREE.** Because
+    `β = β^N + β^P − β^M⁺ − β^M⁻` is an exact identity, one `generate_weights` can compute the four
+    semibetas, their sum (ordinary beta) and the `N`+`M⁻` grouping (downside beta) from the same
+    panel of daily returns. The two source literatures then make **different** predictions on a
+    panel of nine developed large-cap indices: (i) if the semibeta story holds, `β^N` prices
+    positively and `β^M⁻` negatively **while downside beta prices at zero**, reproducing the
+    51-market developed/G10/G7 nulls; (ii) if the downside-risk premium is a US artefact, all three
+    price at zero; (iii) if the semibeta spread prices **and** downside beta also prices, the panel
+    rather than either paper is the problem. **Recipe, fully specified by the sources:** one month
+    of daily returns per formation window (`m ≈ 21`), excess of the T-bill; four signed sums each
+    over `Σf²`; sign-flip the two mixed terms; monthly rebalance; long the top `β^N` quintile; the
+    "bet against `β^M⁻`" half collapses under long-only to **excluding** high-`β^M⁻` names rather
+    than shorting them (`2026-11-03-attainable-underweight-and-the-long-only-constraint.md`); apply
+    the source's own weight EWMA `ω_t = λω_{t−1} + (1−λ)ω_t^target` with **λ = 0.95**, which it
+    reports improves the book *even before costs* by denoising the estimate. **Run it on the scout
+    track**: the scout skips the champion comparison, so the three-way ordering can be reported
+    without the holdout becoming reachable. **Three design choices must be stated, not defaulted.**
+    The market proxy is not in the contract — a broad-market **ETF** (ETF ids pass the hindsight
+    guard), or the **equal-weighted eligible-pool return**, which has the specific virtue of being
+    the exact series v3 grades skill against; the signed split is at **zero** in the semibeta
+    literature and at the **market's own trailing 250-day mean** in the downside-beta literature,
+    and the two are not the same day set on a drifting USD panel; and the formation horizon trades
+    the drift bias of `#544` against estimation noise. Tier A on both sources, `validation_overlap`
+    **true** for the semibeta evidence, **false** for the refutation.
+    → all three of tonight's notes.
+
+546. **ANTI-CANDIDATES AND READING RULES FROM TONIGHT'S VEIN, FIVE, AND THE FIRST TWO ARE REFUSALS
+    OF THINGS A SESSION WOULD OTHERWISE DO FIRST.** (a) **Do not rebalance a semibeta book daily.**
+    The source does exactly that for its headline statistics and reports that, once a round-trip
+    charge is applied, the alphas turn **significantly negative**; under v3's per-name liquidity
+    tiers plus UK/HK stamp duty and the three FTTs, a daily-rebalanced global book is strictly worse
+    than the paper's S&P-500-only setting. (b) **Do not lean on the `β^N`-versus-`β^M⁻` wedge.** The
+    source localises that *asymmetry* to high-IVOL and high-turnover names, which a nine-large-cap-
+    index panel compresses by construction; the **level** result is what the S&P 500 evidence
+    supports. (c) **Do not use a single global market proxy on same-dated bars.** The informative
+    first-order channel is **directional co-jumps**, and a market-wide co-jump is recorded on
+    *different dated bars* for Tokyo, Hong Kong, Europe and the US — so the one channel the theory
+    says carries information is the channel most damaged by ~15-hour non-synchronicity, and the
+    damage moves mass between concordant and discordant components **region-dependently**, the worst
+    structure for a cross-sectional sort whose content is exactly that split. v3's next-real-close
+    fill rule fixes the **execution** side of the time-zone problem and does nothing for the
+    **signal** side. Use a region-matched proxy or a session-aligned lag, and say which. (d) **Do
+    not build a t-test on a semibeta from the asymptotics.** The companion paper's authors state
+    that Theorem 2 "is not directly suitable for the construction of confidence intervals" because
+    of the bias terms. (e) **A reading rule for the rubric itself, generalisable beyond this vein:
+    for a NULL result, unmodelled transaction costs are not a gap** — charging costs cannot turn an
+    insignificant gross spread into a significant one, so a refutation is understated rather than
+    overstated by ignoring them. Grade refutations on venue, sample breadth and robustness axes, and
+    stop discounting them for the omission that disqualifies a discovery.
+    → all three of tonight's notes.
+
 ## Coverage log
 
 | Date | Focus | Sources covered (notes) |
@@ -21717,8 +21970,107 @@ hypothesis fodder, then anti-candidates.
 
 | 2026-11-27 (session 105) | **TOOK THE [2026-11-26] AIM — the deliberate break away from methodology, toward a construction that ENDS IN A PORTFOLIO — AND IT PAID OUT AS A BUILDABLE CONSTRUCTION PLUS A COST-BASED REASON TO EXPECT IT TO LOSE.** The object is the **explicit cardinality (`K`-name) constraint**, which this folder had already written down as open on 2026-11-22 ("where tractability stops being free") and then walked past; the pre-download detector returned **0** on `Woodside`, `submodular`, `knapsack`, `mixed-integer`, `quadratic programming` and `turnover constraint`, and 4 passing mentions on `cardinality`, so the gap was confirmed before a request was spent. Five findings: a cardinality constraint makes the frontier **non-convex with gaps**, so **scalarising to trace it is invalid** (two sources, from opposite directions); it is the **minimum-position** disjunction, not the count, that makes the problem hard — and this lab's binding bound is a 25% *maximum*, so its version is the easier one; three operators, the cheapest of which is a **ranking of dual multipliers** that is *provably* the optimal support under a strict gap at the cut; the **whole `K` ladder is free** from one pass, and **pre-assignment of the top-scoring names is a speed-up**; and the one cost-aware source finds the sparse-optimised book's edge over equal weight **gone at 50 bps per side on individual securities**, surviving only on pre-aggregated portfolios, with the estimated mean charged twice — once in error, once in turnover. The binding objection is the lab's own clock (~0.2 s per rebalance), which rules out every exact solve at panel width and leaves **screen-then-optimise** as the only affordable shape, i.e. `#513` with a theorem-backed selection step. Scored against the aim's four criteria, **only one of three sources reports a long-only level and only one charges costs** — the finding being that this object's literature is computational, with evidential standards that are not the finance literature's. Products `#535`–`#538`. | Cesarone, Scozzari & Tardella 2015, *Comput. Manag. Sci.* 12(3) (`2026-11-27-limited-asset-markowitz-cardinality-and-quantity-constraints.md`); Bertsimas & Cory-Wright 2022, *INFORMS J. Comput.* 34(3) (`2026-11-27-sparse-portfolio-selection-at-index-scale-ridge-and-outer-approximation.md`); Brito & Vicente 2014, IFIP AICT (`2026-11-27-cardinality-as-an-objective-and-the-cost-fragility-of-the-sparse-frontier.md`) |
 | 2026-11-28 (session 106) | **TOOK THE [2026-11-27] PRIMARY AIM VERBATIM — the turnover constraint inside the selection problem — AND IT PAID OUT IN FULL, PLUS ONE CORRECTIVE THE AIM DID NOT ASK FOR.** The aim's detector had found zero hits on `turnover constraint` across the whole folder; the object exists, is **one convex inequality** `‖z‖₁/2 ≤ δ`, and needs nothing this lab lacks. The session's headline is a **convexity frontier**: bounding *how much* of the book is replaced is convex and nearly free, while bounding *how many* names trade or *which* names are held is mixed-integer and out of reach — so `#537`'s support-churn finding gets its constructive complement, and the lab can cheaply cap churn volume but not churn identity. Criterion (iv) was satisfied for the first time without reservation, and in the most portable form any source has offered (suboptimality as a **dimensionless multiple of the fee**: bound `β`, heuristic `β/10`, churn-blindness `β × n`), which **partially reverses the [2026-11-27] venue lesson** — the OR/finance criteria conflict was never about venue as such but about whether costs were the paper's *subject*. The unasked-for corrective is `#541`: both Boyd-group papers relax the self-financing budget to an inequality, which with a **risk** objective lets the optimizer **discard wealth to lower measured risk**, and under v3 — where cash earns the T-bill rate that Sharpe is measured against — that would read as an admirably low-risk book that is partly a cash fund. The check is one line and free. Two channel positives (`web.stanford.edu/~boyd/papers/` paid out on the aim's first-named primary, two papers in two requests; `mitchjrpi.github.io/papers/` is a live **author GitHub Pages** directory replacing a dead faculty URL) and one retirement (`bura.brunel.ac.uk` failed a **third** time, so Woodside-Oriakhi–Lucas–Beasley is named-but-unobtained under the three-channel rule). | Lobo, Fazel & Boyd 2007, *Ann. Oper. Res.* 152(1), 400 cites (`2026-11-28-fixed-per-trade-costs-and-the-reweighted-l1-trade-sparsity-heuristic.md`); Boyd, Busseti, Diamond, Kahn, Koh, Nystrup & Speth 2017, *Found. Trends Optim.* 3(1), 170 cites (`2026-11-28-the-turnover-limit-as-an-explicit-convex-constraint.md`); Mitchell & Braun 2013, *Optim. Methods Softw.* 28(3), 26 cites (`2026-11-28-wasteful-versus-frugal-and-rescaling-risk-by-funds-after-costs.md`) |
+| 2026-11-29 (session 107) | **TOOK THE [2026-11-28] PRIMARY AIM VERBATIM — the deliberate return to the SIGNAL side after four construction nights — and it split: one of the aim's two families is EMPTY and the other yielded the first `range-variance` object that is neither a level nor a width functional.** `seasonality-calendar`'s cross-sectional half returned only filed objects on two extended searches (Heston–Sadka, Keloharju–Linnainmaa–Nyberg, Birru, Harvey–Liu–Zhu), which is a **second independent confirmation of the `#507` audit** rather than a suspicion — do not aim there again without a named object. `range-variance` was open, and the pre-download detector found it with ten independent zero-hit terms (`semibeta`, `semibetas`, `semicovariance`, `semicovariation`, `Quaedvlieg`, `signed jump`, `good volatility`, `bad volatility`, `Barndorff`, `realized beta` all **0**) against `Bollerslev` **6** and `Patton` **7**, both **opened** per the standing amendment and both resolving entirely to other senses. The object is the **exact four-way split of beta by the SIGNS of the two returns**, `β = β^N + β^P − β^M⁺ − β^M⁻`; only the two negative-market components price, with **opposite signs**, and in a joint regression the four **subsume** downside beta. Criterion (v) is satisfied directly and unusually — the portfolio evidence is run on **S&P 500 constituents only**, deliberately, so for once the source's universe is this lab's kind of universe. Costs are modelled and the honest answer reported: the **daily-rebalanced** book's alphas turn significantly negative, rescued by monthly rebalancing plus a **λ = 0.95 weight EWMA** that the authors report helps **even before costs**, beside a signal whose monthly autocorrelation is ~0.7. **The session's transferable instrument is a theorem-backed confound**: in a no-jump diffusion `plim P̂ = plim N̂ = ψ(ρ)`, so the `P`-vs-`N` split is **first-order empty**, and what separates them at coarse sampling is a bias **proportional to the pair's trailing Sharpe ratio**, entering `N̂` with a minus — so a daily-frequency `β^N` sort may be a **one-month reversal sort in costume**, an object this lab has closed, and the source's controls include the raw past return but **not** the volatility-scaled one. Two free screens (`#543`, `#544`) decide the vein before a trial. The aim's multi-market requirement is met by the **parent** object and comes back refuted: 51 countries, >170m daily observations, premium absent in developed, G10 and G7, negative in all but one of 24 developed markets, with the US called “an exception” — held against the semibeta claim without smoothing, because `#545` turns the tension into one pre-registered three-way scout trial. Channels: `public.econ.duke.edu/~ap172/` **nominated**, with the route recorded (`list3.html` → `research_v2.html`, not the index); **`efmaefm.org` nominated as a channel CLASS this folder has never used** — EFMA annual-meeting full papers, unauthenticated, serving in full a paper whose journal version sits behind the dark `pm-research.com`; **negative: `research.sabanciuniv.edu` returns HTTP 401 on both eprint ids OpenAlex lists**, a new “looks like a location” mode and a reminder that an OpenAlex `pdf_url` is not evidence of fetchability. **No lab measurement was taken and the holdout was not read.** | Bollerslev, Patton & Quaedvlieg 2022, *JFE* 144(1), **83** Crossref / 55 S2 (`2026-11-29-realized-semibetas-signed-covariation-in-the-cross-section.md`, read in full); Bollerslev, Li, Patton & Quaedvlieg 2020, *Econometrica* 88(4), **70** Crossref / 28 S2 (`2026-11-29-realized-semicovariances-and-the-coarse-sampling-drift-bias.md`, read in full); Atilgan, Bali, Demirtas & Gunaydin 2018, *JPM* 44(7), **23** Crossref / 23 S2 (`2026-11-29-downside-beta-around-the-world-and-the-us-exception.md`, read in full from the authors' EFMA 2017 conference version) |
 
 ### Open questions for future sessions
+
+- **[2026-11-29] READ THIS BEFORE AIMING SESSION 108. Tonight took the [2026-11-28] aim verbatim —
+  the return to the signal side — and it half-paid: `seasonality-calendar`'s cross-sectional half is
+  CONFIRMED EMPTY, `range-variance` gave up a genuinely new object, and the object came with a
+  theorem that says it may be a CLOSED object in costume.** `#543` is the joint-Normality /
+  affinity screen, `#544` the trailing-Sharpe confound screen and the one to run first, `#545` the
+  three-way pre-registered scout trial, `#546` five anti-candidates including one reading rule about
+  the rubric itself.
+  - **Six things are now DONE and must not be re-aimed.** (a) Whether `seasonality-calendar` holds
+    an unfiled cross-sectional predictor — **no**, and this is the second independent confirmation
+    after the `#507` audit; two extended searches returned only filed objects. **Do not aim at this
+    family again without naming an object and saying why it is not one of the thirty-five.**
+    (b) Whether `range-variance` holds an unfiled cross-sectional predictor — **yes**, the signed
+    four-way beta split, found with ten zero-hit detector terms. (c) Whether it is computable here —
+    **yes**, from daily closes alone, four signed sums per name per month. (d) Whether its own
+    literature localises it to small or thin names — **no**, and unusually: the portfolio evidence
+    is deliberately restricted to S&P 500 constituents. (e) Whether it is the closed
+    volatility-level anomaly in disguise — **no on the obvious test**: it survives simultaneous
+    controls for realized variance, idiosyncratic volatility, Amihud illiquidity, size,
+    book-to-market, momentum and short-term reversal. (f) Whether it is cost-aware — **yes, and the
+    answer is adverse at daily rebalancing**, with a stated fix (monthly plus a λ = 0.95 weight
+    EWMA that helps even before costs).
+  - **A method lesson, and it is about the RUBRIC rather than about a venue.** This folder has been
+    discounting refutations for the same omission that disqualifies discoveries. **For a null
+    result, unmodelled transaction costs are not a gap** — charging costs cannot turn an
+    insignificant gross spread into a significant one, so a refutation is understated by ignoring
+    them. The rubric's "cost-aware" criterion is **asymmetric in the direction of the claim**, and
+    tonight's third source (51 markets, no cost model, a null) should be graded on venue, sample
+    breadth and robustness axes rather than marked down. Carry this: *grade a refutation on breadth
+    and robustness; grade a discovery on costs and multiple testing.*
+  - **A second method lesson, narrower and operational.** The [2026-11-28] aim demanded (iii)
+    evidence across more than one market. Tonight's primary is US-only and its three
+    out-of-sample tests are single-country and mutually inconsistent, so criterion (iii) could only
+    be met by testing the **parent** object — which fails. **When a refinement's own evidence is
+    single-market, the multi-market criterion is satisfiable only on the object the refinement
+    coarsens, and the answer then prices the refinement rather than confirming it.** That is a
+    usable move, and it is why tonight's cluster is three notes rather than two.
+  - **PRIMARY AIM FOR SESSION 108, and it is deliberately NOT another signal.** *Run nothing new
+    until `#544` and `#543` have been measured on the train split, and if a source is wanted
+    tonight, aim at the one gap tonight's cluster opened and could not close: the NON-SYNCHRONOUS
+    CLOSE as it affects a SIGNED or CONDITIONAL cross-sectional statistic.* The folder holds
+    non-synchronous trading as eleven passing mentions and no dedicated note, and tonight's
+    `#546`(c) raised it from a measurement worry to a statement about the candidate's **main
+    ingredient**: the informative first-order channel is directional co-jumps, and a market-wide
+    co-jump lands on different dated bars in Tokyo, Hong Kong, Europe and the US. Admit a source
+    only if it (i) concerns a statistic computed from **same-dated** closes across markets in
+    different sessions, (ii) states the resulting bias's **direction or structure**, not merely its
+    existence, (iii) offers a correction computable from **daily closes alone** — a lead/lag
+    adjustment, a session-aligned proxy, or an estimator in the Scholes–Williams / Dimson family —
+    and (iv) reports evidence across more than one region. **Spend at most three requests on the
+    primary.** Candidate named primaries, in order: the Scholes–Williams and Dimson corrections and
+    whatever modern treatment of them covers conditional or signed moments; the international index
+    fair-value-pricing literature; Lo–MacKinlay on non-synchronous trading and spurious
+    autocorrelation. **If the only admissible sources correct an unconditional covariance and say
+    nothing about a signed or conditional one, say so plainly** — that is an informative empty
+    result and it would mean `#546`(c) has to be settled by the lab's own measurement (compute the
+    semibetas against a session-lagged proxy and against a same-dated one, and compare the
+    concordant/discordant shares by region) rather than from the literature.
+    - **Explicitly NOT wanted**, carried and extended: **any further source on semibetas,
+      semicovariances, downside beta, upside beta, coskewness or signed co-moments** — three
+      tonight is enough and the fourth would be another single-country replication; **any further
+      `seasonality-calendar` source** unless it names an object and says why it is not one of the
+      thirty-five; any further source on transaction costs, turnover, rebalancing, cardinality,
+      support selection or portfolio optimisation under constraints (the construction axis is
+      closed for cheap objects); anything on aggregating rankings, weighting correlated or
+      unequally competent judges, or converting between dependence measures; any further inference,
+      multiple-testing, standard-error, matching or dependence-robustness source; de-risking,
+      low-volatility, residual-reversion, timing or cash-raising constructions; **and any further
+      price-trend or momentum source.**
+  - **The MEASUREMENTS the shelf owes the lab, now THIRTY-THREE and all free.** Carried: `#472`,
+    `#482`, `#494`, `#501`, `#502`, `#503`, `#510`, `#511`, `#514`, `#515`, `#516`, `#518`'s
+    judge-regime test, `#519`'s prefix-weighted top-K agreement, `#520`'s field-churn count,
+    `#521`'s ECC-partition test, `#523`'s feasibility ceiling and bracket, `#524`'s bloc discount,
+    `#525`'s collapse test, `#526`'s agreement-with-majority ranking, `#527`'s `p(k)` table,
+    `#529`'s conversion table, `#530`'s IC ratio, `#531`'s agreement-versus-depth ladder, `#532`'s
+    feasibility/PSD stages, `#536`'s strict-gap margin and ridge-QP timing comparison, `#537`'s
+    support-churn rate, `#539`'s envelope screen, `#540`'s turnover-bound feasibility probe,
+    `#541`'s frugality check. **Tonight adds three, every one an argsort or a groupby and none a
+    trial**: `#544`'s **trailing-Sharpe confound test** (rank correlation of monthly `β^N` with the
+    name's own one-month Sharpe, and the `β^N` spread after residualising against it); `#543`'s
+    **affinity screen** (cross-sectional correlation of `β` with each of the four semibetas, plus
+    `β^N − β^P` against realized `ρ`); and the **region split of the concordant share** (for each
+    region, the share of monthly realized covariance carried by the concordant components against a
+    same-dated global proxy versus a session-lagged one — the direct measurement of `#546`(c)).
+    **`#544` is now the one to run first in the whole owed set** — it is two lines, and it decides
+    whether tonight's object is new or is one-month reversal relabelled, which is the difference
+    between a candidate and a wasted trial. `#539`'s envelope screen remains the one to run first
+    among the construction-side carried set, and `#531` among the aggregation-side set.
+  - **Carried unchanged and still live**: everything carried under [2026-11-28]. `#493`'s book and
+    `#494`'s conditioning screen stay the live `lead-lag-spillover` pair — **and tonight's
+    `#546`(c) is the same physical fact from the other side**, so the session-alignment question is
+    now shared between that pair and this one; `#508`'s shortfall LP with `#510`/`#511` as its free
+    pre-trial solves, plus `#541`'s frugality check inside those solves, stays the live
+    `statistical-arbitrage` construction; `#513`'s filter-then-deconcentrate with `#539`'s top-`r`
+    constraint as its deconcentration operator stays the live `portfolio-learning` construction.
+    `#517` applies to tonight in the same unusual direction as to `#541`: the **co-drift bias is
+    proved and should be believed, while its magnitude on this panel is unmeasured and must not be
+    imported** — one asymptotic expansion is not a measurement of 1,400 large-cap names.
 
 - **[2026-11-28] READ THIS BEFORE AIMING SESSION 107. Tonight took the [2026-11-27] aim verbatim and
   it paid out in full, plus one corrective the aim did not ask for — and the cumulative picture is now
