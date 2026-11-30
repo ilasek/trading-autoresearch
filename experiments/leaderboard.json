@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T00:33:58+00:00",
+  "generated_at": "2026-11-30T00:30:31+00:00",
   "protocol_version": 3,
   "champion": null,
   "families": {
@@ -79,7 +79,7 @@
         0.199
       ],
       "train_skill": -0.057,
-      "mechanism": 4
+      "mechanism": 5
     },
     "liquidity-volume": {
       "name": "lv_volume_shock_gkm_band",
@@ -108,30 +108,30 @@
       "mechanism": 1
     },
     "range-variance": {
-      "name": "rv_clv_momneutral_overlap6",
-      "candidate": "strategies/candidates/rv_clv_momneutral_overlap6.py",
+      "name": "rv_semibeta_wedge_volquota",
+      "candidate": "strategies/candidates/rv_semibeta_wedge_volquota.py",
       "track": "scout",
       "verdict": "GATE_FAIL",
-      "ts": "2026-11-05T23:33:26+00:00",
-      "n_trials": 12,
+      "ts": "2026-11-30T00:28:54+00:00",
+      "n_trials": 13,
       "rho_to_champion": null,
       "validation": {
-        "sharpe": 0.349,
-        "ann_return": 0.0669,
-        "max_drawdown": -0.4613,
-        "ann_turnover": 1.95,
-        "avg_positions": 168.15,
-        "skill": 0.012,
-        "skill_cost2x": 0.001,
-        "skill_delist30": 0.012
+        "sharpe": 0.361,
+        "ann_return": 0.0794,
+        "max_drawdown": -0.4736,
+        "ann_turnover": 6.31,
+        "avg_positions": 99.99,
+        "skill": 0.024,
+        "skill_cost2x": -0.012,
+        "skill_delist30": 0.024
       },
-      "train_sharpe": 0.531,
+      "train_sharpe": 0.444,
       "skill_ci90": [
-        -0.216,
-        0.295
+        -0.2,
+        0.237
       ],
-      "train_skill": 0.007,
-      "mechanism": 1
+      "train_skill": -0.08,
+      "mechanism": 3
     },
     "seasonality-calendar": {
       "name": "sc_overnight_return_control",
@@ -157,7 +157,7 @@
         0.18
       ],
       "train_skill": 0.025,
-      "mechanism": 3
+      "mechanism": 4
     },
     "statistical-arbitrage": {
       "name": "sa_resid_rev63_band",
@@ -209,9 +209,9 @@
         -0.185
       ],
       "train_skill": 0.008,
-      "mechanism": 5
+      "mechanism": 6
     }
   },
-  "distinct_mechanisms": 5,
+  "distinct_mechanisms": 6,
   "mechanism_rho": 0.5
 }
