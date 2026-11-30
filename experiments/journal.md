@@ -34997,3 +34997,5 @@ the semibeta primary was treated as a novelty discount, and every number above i
 measurement. F1, F2 and F4 are arithmetic on this lab's 52-53 records and owe the folder nothing.
 
 **Verdicts:** GATE_FAIL `rv_semibeta_wedge_volquota`; GATE_FAIL `rv_downside_beta_volquota`.
+
+## Research session — 2026-11-30 (learning agent): 3 notes added, see research/SUMMARY.md

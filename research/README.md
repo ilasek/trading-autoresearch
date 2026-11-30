@@ -496,6 +496,48 @@ snippets. Three practical limits to plan around:
   no bitstream, no `.pdf` href, and no abstract in the body. OpenAlex had listed it as a location
   for the work, so **a `locations[]` entry is evidence of a record, not of a file** in both
   directions: 2026-10-10 found a file where the OA flags denied one, and this is the converse.
+- **An extract can be garbled at the FRONT and clean in the BODY, and that is a trap in the
+  opposite direction from every mode above** (added 2026-11-30). An NBER working paper of 2000
+  vintage (`w7913`) extracted 216 KB in which the **cover and title pages are control-character
+  soup** — a subset font with no ToUnicode map — while the body from the introduction onward is
+  clean prose with **684** instances of `" the "`. Every check this file prescribes is passed
+  (HTTP 200, non-zero size, valid PDF, sensible page count) and the one check it prescribes
+  *first* — read the title line before anything else — is the one that **fails on an intact
+  document**. The two rules are therefore in tension and the resolution is an order: **check the
+  `" the "` count BEFORE discarding a file whose head is garbage, and when the count is high find
+  the title by grepping the body.** Beware also that the pre-1995 NBER scans are a different
+  problem entirely and have *no* text layer (`w2960`: 39 characters from 39 pages); the
+  render-to-PNG-with-`pymupdf`-and-read workaround for those is recorded in
+  `notes/2026-09-08-nonsynchronous-trading-econometrics.md`.
+- **Three channels confirmed on the first request, all of the flat-directory shape this file keeps
+  rediscovering** (added 2026-11-30). **`depot.som.yale.edu/icf/papers/fileuploads/<id>/original/<wp>.pdf`**
+  — the Yale ICF working-paper depot, which served the complete working version of a closed *JFQA*
+  article (93 KB of clean text); the `<id>` comes straight out of a web search result.
+  **`business.columbia.edu/sites/default/files-efs/pubfiles/<id>/<slug>.pdf`** — a business
+  school's *own* faculty publication store, not a faculty page, serving the full text of a
+  1,200-citation *JFE* article (181 KB); this extends the 2026-09-18 faculty-page lesson from the
+  author's page to the **school's** file store, where the slug is short (`corr.pdf`) rather than
+  title-derived. **`research-collection.ethz.ch/server/api/core/bitstreams/<uuid>/content`** — the
+  modern DSpace form at ETH Zurich, which served the working-paper version of a *Journal of Risk*
+  article; note that the Research Collection **prepends its own cover page**, so the real title
+  line sits a dozen lines into the extract.
+- **A paper can be unreachable because nobody holds its ABSTRACT either, and that is worth
+  recording as a distinct outcome** (added 2026-11-30). A 190-citation *Journal of Banking &
+  Finance* article was pursued across five channels and none held usable text: ScienceDirect
+  closed to an automated client; **`ideas.repec.org` printed "No abstract is available for this
+  item"**; **Crossref's record has a null `abstract` field**; the **Lancaster research portal
+  302s to its own homepage** with the path discarded (`research.lancaster-university.uk/?en/publications/...`
+  — the `?` swallows the rest, so the redirect is not followable); and **`eprints.lancs.ac.uk`
+  returned HTTP 503**, while its own record states no full text is held. The lesson is the
+  *reporting* one: this folder's usual fallback — "abstract obtained, body unobtained" — was not
+  available, so the honest outcome is **neither obtained**, and the right move was to spend the
+  remaining budget on a different source for the same mechanism (the 2026-10-15 rule) rather than
+  on a sixth channel.
+- **`dspace.mit.edu/bitstream/...` rate-limits with HTTP 429 and a 1,515-byte HTML body** (added
+  2026-11-30). Not a bot challenge and not a block: a retry later in the same session got the
+  same 429, so it wants a cooling-off period rather than a different path. Worth one retry a
+  session, per the 2026-10-12 rule.
+
 
 ## Anti-lookahead policy (hard rules)
 
