@@ -34794,3 +34794,206 @@ read and no file outside `research/` plus this journal entry was written.
 - Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
 - Lesson: **Five of five pre-registrations landed and the pair resolves research `#545` to its own refusal branch.** Gross = net -0.101 + bill 0.081 = **-0.0200**, inside the pre-registered **[-0.05, +0.05]** null branch -- the branch the 51-country refutation of downside beta predicts for the parent grouping on a panel only about half US. Null percentile **54%**, inside the pre-registered 40-90% and sitting on its own median (+0.229 against the candidate's +0.236): this book is **indistinguishable from random selection on the same schedule with the same mix**. Churn landed inside both ranges (train 5.9x in 4.5-7.5, validation 7.6x in 6.0-13.0) and train skill was not predicted. **The three-way reading, with arm A: neither grouping pays** -- A's gross +0.0600 sat at the 18th percentile of its own null and B's -0.0200 at the 54th -- so the pattern is `#545`'s **"US artefact / the decomposition carries nothing here"** cell, not its semibeta cell and not its common-level cell. **The semibeta lineage is closed on this panel as a long-only cross-sectional sort, and it is closed with the momentum rider excluded**: the Econometrica co-drift bias enters `N-hat` and `M-hat` with opposite signs, so this arm carries +0.002 of trailing-250d-Sharpe loading and +0.059 of 12-1 momentum where arm A carries -0.260 and -0.227, and a null here therefore cannot be blamed on the tilt that qualifies arm A. **Pre-committed consequence honoured: the conditional third arm (`low bM-` alone) required A's gross strictly above +0.06 AND B inside the null band; A landed exactly on +0.0600 and at the 18th percentile, so the semibeta branch did not fire and no third arm was written -- no K, window, quintile-count or market-proxy variant either.** **The free finding of the night is the pair's own nulls, and it corrects a standing headline.** The two books differ by ONE SIGN, yet `null_p50 - pool` is **+0.073** for A and **-0.111** for B, a 0.184 gap; the 2026-11-27 relation forecasts -0.068 and -0.081 from turnover alone and is right for B and wrong for A by +0.141, the largest residual among all 52 stored v3 nulls (of which only 5 are positive at all). Since the null is region- and type-matched to the candidate's **own** book, and A is 79.2% US on train against B's 72.5%, **`null_median - pool` cannot be purely "the schedule's own cost bill": a region-composition term rides on it that one sign flip moves by 0.18, and a matched pair is what made it visible.**
 
+
+## Session summary — 2026-11-30 (nightly) — 2 scored trials of 8; the FOUR-SESSION ORPHAN SPLIT IS LANDED, research `#545` is resolved to its refusal branch, and the night's headline is that a sign-agreement score on a multi-time-zone panel is a GEOGRAPHY score
+
+**Step 0 — the split that blocked four sessions is on `main`.** The integrity banner flagged
+`origin/main-wmum7m` (4 commits, trials #52/#53) and `origin/main-nyf3gm`. This is the **fifth**
+session to meet it; three previous ones reported it and two of those were refused the push (one by
+branch scope, one by the command classifier). Tonight's push **succeeded**. What was actually
+required was a **merge, not the fast-forward the 2026-11-29 00:11 entry predicted**: `main-nyf3gm`
+had since fallen one commit behind `main` (the 2026-11-29 learning-agent research commit), so a
+`--ff-only` landing would have **deleted `research/SUMMARY.md` and three notes**. `journal.md`
+conflicted, both sides appending at EOF; resolved by keeping every entry from both sides in
+chronological order, verified by heading-set union (497 headings = union of 493 and 495; the only
+duplicates are pre-existing 2026-08-17 ones present on both sides). Audited before merging: no
+`engine/`, `scripts/`, `tests/`, `data/`, `program.md` or `CLAUDE.md`, and no holdout or incubation
+file; `trials.jsonl` a pure 2-line append, 161 -> 163. Engine green on the merged tree
+(**92 passed in 66.2s**). `git branch -r --no-merged origin/main` is now **empty** and
+`origin/main` holds all 163 records, so **the deflated-Sharpe bar is honest again** — it had been
+undercounting by 2 trials for five nights. Store's last bar **2026-11-27**, not stale.
+
+**Budget and allocation.** 2 scored trials of 8, **both `range-variance`**, both `track: "scout"`,
+so the champion was never compared and **no holdout, forward or incubation file was opened**; the
+v3 seat is still empty and the stored card is still the v1 champion's (`protocol_version` 1,
+no seat). 0 in `price-trend` (cap 2, unused). `distinct_mechanisms` was 5 and is now **6**, above
+`program.md`'s threshold of four, so the per-family cap of 2 is lifted by its own wording — and the
+plan was 2 anyway, so the cap is satisfied either way. No family has zero trials, so the
+cold-family clause is moot. `trials.jsonl` 163 -> **165 records / 55 v3 / 53 scored v3**;
+`rank_trials.py` reports **53 of 53 in tier 1** and M1 `pt_oldhalf_overlap6` still leads at +0.124.
+
+**Method.** A full decision rule and every prediction were written to `PREREG.md` **before any
+candidate file**, in the 2026-11-22/25/26/27/28 form (D1 not computable or level-contaminated;
+D2 relabelling at score rho >= +0.90 **plus** top-K Jaccard; D3 cost >= prize; D4 wrong panel;
+D5 direction not pre-signable; D6 standing pre-commitment), with **no threshold on any train
+signal statistic in either direction**. **No Sharpe, skill, IC or forward return was computed for
+either candidate before its run** — the screen produced score-level rank statistics and
+*contemporaneous* characteristic loadings only. The second arm was planned in the same
+pre-registration, not licensed by the first. **Eleven of twelve pre-registrations landed**; the one
+miss settled the night.
+
+**Best finding — F4 (FREE, from the pair's own nulls). ON A PANEL SPANNING TIME ZONES, ANY SCORE
+BUILT FROM THE SIGN AGREEMENT OF SAME-DATED RETURNS IS A REGION SCORE.** Rank rho to a US
+indicator, by split:
+
+    component                      TRAIN 1997-2017   VALIDATION 2018-2023
+    bN  (name down, pool down)         -0.052               +0.256
+    bP  (name up,   pool up)           -0.043               +0.228
+    bM- (name UP,   pool down)         -0.061               -0.260
+    bM+ (name down, pool up)           -0.080               -0.329
+    z(bN) - z(bM-)   TRADED            -0.008               +0.330
+    z(bN) + z(bM-)   TRADED            -0.098               +0.024
+
+The concordant semibetas load **US**, the mixed-sign ones **non-US**, so the wedge sums two region
+loadings into the largest region tilt of any combination while the parent cancels them. At book
+level on validation the wedge holds **82.7% US against an eligible pool at 49.5%** (+33.2pp) and
+the parent **49.1%**, at identical 4.3% ETF share. Reading, not measurement: a non-US listing
+closes hours before the US names that are half the pool, so its same-dated return carries the
+previous US session's sign disproportionately and mechanically looks like "rising while the pool
+falls" — **the same time-zone mismatch v3's next-real-close fill convention removed from
+EXECUTION, re-entering through the SCORE, where no fill convention can reach it.** Four
+consequences. **(i) It corrects a standing headline.** 2026-11-27's F1 and 2026-11-28's (i) call
+`null_median - pool` "the schedule's own cost bill" at -0.0102/1x. The relation **replicates** on
+all 52 stored nulls (**-0.0015 - 0.01041 x turnover**, R2 0.682) — and tonight's wedge is **the
+largest residual on the whole board**: forecast -0.068, measured **+0.073**, residual **+0.141**,
+where only **5 of 52** trials have a positive term at all. Its one-sign twin is forecast -0.081 and
+measured -0.111. **Two books one sign apart, a 0.184 gap in a term the record attributes entirely
+to turnover: it is a cost bill PLUS a region-composition term.** **(ii) The region-matched null is
+the only gate that sees this and it worked** — it priced a +33pp US bet at the **18th percentile**
+while skill, measured against the *whole* pool, read +0.06 of gross; `calendar_peers`' own
+docstring predicted exactly this and tonight is the first matched pair to isolate it. **(iii) A
+method rule, and it is the one I got wrong:** my screen measured the wedge's US share **on train**
+at +4.9pp and recorded it as "close"; on validation it is **+33.2pp**. Train is 74.3% US
+(1997-2008 runs 95-98%), validation 49.5%, so a region tilt has almost nothing to bite on in the
+window I screened. **Any composition screen quoted from train understates a tilt by however much
+the panel has shifted — this one by 7-fold. Quote validation, or both.** **(iv) The confound class
+is wider than semibetas**: co-skewness, sign-concordance, up/down-capture, correlation-regime and
+any lead-lag construction comparing same-dated returns across listings. `#25 rv_coskew_low_overlap6`
+(-0.19) and `#24 rv_dcorr_low_overlap6` (-0.30) are already members.
+
+**Second — F3, the two trials. RESEARCH `#545` RESOLVES TO ITS OWN REFUSAL BRANCH, AND HALF THE
+RESULT IS WHAT THE SCREEN REFUSED BEFORE A FILE WAS WRITTEN.**
+
+    arm                                      gross    net    null %ile   churn tr/val
+    #54 rv_semibeta_wedge_volquota   zN-zM-  +0.060  +0.024     18%        4.6 / 6.3
+    #55 rv_downside_beta_volquota    zN+zM-  -0.020  -0.101     54%        5.9 / 7.6
+
+Refused on arithmetic first: **(a) the raw form of `#545` does not exist** — `bM-` is ~6x smaller
+than `bN` (means 0.089 vs 0.557), so `bN - bM-` and `bN + bM-` are rho **+0.842** apart and each
+**+0.95** to `bN` alone; the two competing stories would have held one book, and standardising each
+component is what makes the contrast implementable (rho **+0.104**, Jaccard **0.142**) as well as
+faithful to a source whose evidence is one coefficient per semibeta. **(b) The P-vs-N half is
+refused on the source's own theorem** — with no jumps `plim P-hat = plim N-hat`; measured here
+rho(`bN`,`bP`) = **+0.874**, so no trial was spent and no shorter window tried. **(c) Volatility
+is neutralised by construction** — raw loadings +0.774 and +0.851 go to **+0.077** and **+0.190**
+under a (vol quintile x type) quota binding monthly; a retention band was tried and **rejected**
+because at 3.7%/month exit it defeats the quota (loadings drift back to +0.27/+0.77). **A band and
+a quota are not composable.** `#54`'s gross landed **exactly on** its branch boundary (+0.0600
+against "above +0.06"), so magnitude decided nothing and **the null percentile decided the trial**:
+its median replica (+0.41) beat it (+0.361). `#55` landed inside its null branch on its own null's
+median. **Neither pays — `#545`'s "US artefact / the decomposition carries nothing here" cell** —
+**and the lineage is closed with the momentum rider excluded**, which is why the pair was worth two
+trials: the co-drift bias enters `N-hat` and `M-hat` with opposite signs, so `#54` carries -0.260
+of trailing-Sharpe and -0.227 of momentum loading where `#55` carries **+0.002 and +0.059**, a
+theorem prediction confirmed before either arm ran. The pre-committed third arm (`low bM-` alone)
+required `#54`'s gross **strictly** above +0.06; it did not fire and **no third arm was written**,
+no knob varied.
+
+**Third — F1 (FREE, zero trials). THE 2026-11-28 HANDOVER'S #1 IDEA, WHICH IT CALLED "THE ONE
+WORTH A SESSION", IS ANSWERED NO.** Whether `#32`/`#35`/`#39`/`#49`'s gross (+0.199..+0.214) is
+real or the 2018-2023 sign of F4, read on 1997-2008 — the only admissible window, which prices
+turnover at -51 bps/1x against validation's -54:
+
+    trial                             val turn   val gross   val net   1997-2008   2009-2017
+    #39 pl_fastslow_2leg                 13.6      +0.214    +0.061      -0.087      -0.251
+    #32 lv_volume_shock_gkm_band         16.6      +0.211    +0.031      -0.031      -0.301
+    #47 lv_volume_shock_median_guard     16.8      +0.205    +0.024      -0.028      -0.250
+    #35 pl_ownscore_deconcentrate_3leg   11.8      +0.199    +0.064      -0.083      -0.244
+    #49 pl_third_fast_2leg               11.7      +0.199    +0.069      -0.083      -0.210
+    #50 lv_volume_quiet_alone            10.2      +0.118    +0.014      -0.030      -0.270
+    #16 pt_oldhalf_overlap6 (SLOW)        1.6      +0.135    +0.124      +0.061      +0.053
+
+**Six of six fast objects negative on 1997-2008; the one slow object positive in all three
+windows.** Board-wide, validation gross against 1997-2008 net is **-0.276** and against 2009-2017
+**-0.380**; of 25 objects with positive validation gross only 11 and 8 are positive there.
+Caveat, and it is why this is not a closure: 1997-2008 is a 150-344 name, 95-98% US panel at
+40-66% coverage, and no fresh modern window exists inside the rules.
+
+**Fourth — F2 (FREE, zero trials; the handover's idea (iii)). THE TRAIN GATE IS A TURNOVER GATE.**
+`min_train_skill = 0` gates train NET skill, so the gross required is the book's own train bill
+(`-0.0115 + 0.01197 x train_turnover`, i.e. 2026-11-28's +119.7 bps/1x again):
+
+    train turnover       1x     2x     3x     5x     8x    10x    15x    20x
+    required train gross +0.000 +0.012 +0.024 +0.048 +0.084 +0.108 +0.168 +0.228
+    pass rate by tercile: slow 13/17 (1.3x), mid 8/17 (3.4x), fast 1/17 (8.6x)
+
+Observed train gross **maxes at +0.139** over the whole v3 record (90th pctile +0.086, median
++0.023), so **a book at 10x train churn needs more than the 90th percentile of everything ever
+measured and a book at 15x needs more than the record maximum.** **F1 and F2 converge from
+opposite directions on one conclusion: a `challenge` candidate must be slow — the gate refuses
+fast books, and the one window that can audit fast books refuses them too.** This is arithmetic on
+the gate, not a train signal statistic, so the 2026-11-28 prohibition does not apply.
+
+**A caution for whoever reads the leaderboard.** `range-variance`'s family best is now `#54` at
+net skill **+0.024**, displacing `rv_clv_momneutral_overlap6` (+0.012) — **an object measured at
+the 18th percentile of its own matched null.** `leaderboard.json` ranks family bests on validation
+skill and is **blind to the null percentile**, so the board now advertises as a family's best
+result a book whose selection is worse than random. Also, against 2026-11-26's caution that
+`distinct_mechanisms` can *fall* when a board gains a family best, tonight it **rose 5 -> 6** while
+gaining one (`#55` opened M14 and the family lead re-mechanised M1 -> M3).
+
+**Why 2 of 8, and what was declined.** The honest reason is the absence of a second screened
+object, not the deflator. Declined without a file: the **P-vs-N semibeta split** (theorem plus
+rho +0.874); a **shorter semibeta window** (21 daily bars is the source's own noise-dominated
+case, and F1/F2 put the fast corner out of reach); the **`low bM-` third arm** (pre-committed
+branch did not fire); and **anything aimed at F1 or F2**, since designing from a train statistic
+in either direction is the 2026-11-28 prohibition. No new candidate was written in a thin family
+because the folder's own audits report `seasonality-calendar`'s cross-sectional half empty,
+`lead-lag-spillover` closed on measurement, `statistical-arbitrage`'s estimation half closed and
+`statistical-learning` answered under both functional forms — writing one anyway would raise the
+bar permanently for an unscreened object.
+
+**For the human owner — three items.** (1) **The orphan split is landed and the bar is honest
+again**; the five-session cost of it is documented above, and the standing 2026-11-23 ask remains:
+the halt rule keys on ancestry of a ref, not on presence of content. (2) **The 2026-11-28 screening
+question is still open** — `CLAUDE.md` ("no ad-hoc backtests") and `program.md` ("diagnostic work
+that scores no returns remains free") disagree about the train-only engine backtest. **This session
+again ran entirely on diagnostics that score no portfolio returns** and did not attempt it.
+(3) **`leaderboard.json`'s family-best rule is blind to the null percentile** (see the caution
+above); that is a human decision about the board, not an engine bug. Nothing in `engine/`,
+`scripts/`, `tests/`, `data/`, `program.md` or `CLAUDE.md` was touched, and **no file in
+`strategies/lib/` was added or edited** — both candidates import only `engine.data` and
+`strategies/lib/calendar_peers.py`.
+
+**Ideas for next session** — none informed by any holdout or forward number; none of those files
+was opened.
+ (i) **The region screen F4 asks for, run board-wide.** F4 gives a validation-panel region rho
+   threshold (~0.2) above which an object is a geography bet. Every score the lab holds can be
+   screened against it for free, and `#24`/`#25` are predicted members. **This is the highest-value
+   free item: it could re-attribute several recorded nulls from "no signal" to "a region bet the
+   null gate correctly refused".**
+ (ii) **Decompose `null_median - pool` properly.** F4 shows it is a cost bill plus a region term.
+   Fitting both terms needs each book's region share, which is recomputable from stored candidate
+   files for free, and would replace a headline relation the record currently states with one term.
+ (iii) **The slow corner is the only corner, and it is nearly empty.** F1 and F2 agree a challenger
+   must be slow; the board's only slow object with positive gross is `#16` (+0.135 at 1.6x). A
+   genuinely new SLOW score with gross above about +0.135 is the single thing the board needs, and
+   tonight's object is not it. No candidate is proposed here without one screened first.
+ (iv) Carried and still unrun: research `#531`'s agreement-versus-depth ladder, `#532`'s
+   feasibility stages, `#520`'s field-churn decomposition, `#516`'s GLR diagnostic, M3's horizon
+   profile. The displaced pair's **-0.068 common level** (2026-11-28 idea (i)) is still unexplained
+   and still free.
+
+**Provenance from `research/SUMMARY.md`.** Tonight's two trials came **entirely** from the folder:
+`#545`'s three-way semibeta test is the object, and the folder supplied the identity, the sign
+predictions, the Econometrica co-drift theorem that predicted `#54`'s momentum tilt before it was
+measured, and the 51-country downside-beta refutation that made the null branch the favoured branch
+for `#55`. **This is the first night in the v3 record whose trials were sourced from the folder
+rather than from the lab's own 2x2s, and the folder's instruments earned their keep in the
+screen as much as in the hypotheses** — the raw-form D2 refusal and the P-vs-N refusal both came
+from the folder's own theorem rather than from this lab's rules. **No performance expectation was
+imported**: the folder records signs only and no magnitude, the `validation_overlap: true` flag on
+the semibeta primary was treated as a novelty discount, and every number above is this lab's own
+measurement. F1, F2 and F4 are arithmetic on this lab's 52-53 records and owe the folder nothing.
+
+**Verdicts:** GATE_FAIL `rv_semibeta_wedge_volquota`; GATE_FAIL `rv_downside_beta_volquota`.

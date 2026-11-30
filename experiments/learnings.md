@@ -9776,3 +9776,165 @@ across experiments; prune entries that later evidence contradicts.
   written. Generally: **when checking the operator's precondition, measure rho(score, score shifted
   by the holding period), never the score's own phi** — #50 would have passed on phi (+0.627) and
   fails on rho.
+
+- **[Measured 2026-11-30, nightly — FREE, zero trials; ANSWERS THE 2026-11-28 HANDOVER'S #1 IDEA,
+  WHICH IT CALLED "THE ONE WORTH A SESSION"] THE BOARD'S FIVE HIGH-GROSS FAST OBJECTS ARE ALL
+  NEGATIVE ON 1997-2008, THE ONE WINDOW THEY WERE NOT SELECTED ON THAT PRICES TURNOVER AS
+  VALIDATION DOES; THE SLOW BOARD LEAD IS THE ONLY OBJECT POSITIVE IN ALL THREE WINDOWS.** The
+  handover asked whether `#32`/`#35`/`#39`/`#49`'s gross skill (+0.199 to +0.214, the only
+  readings above the slow corner's ceiling) is real or the 2018-2023 sign of its own F4, and
+  observed that the stored sub-period skills make the test free. They do. 1997-2008 is the only
+  admissible window: F1 of 2026-11-28 prices turnover there at -51 bps/1x against validation's
+  -54, so net skill is comparable on cost-of-speed terms, where 2009-2017's -435 is not.
+
+      trial                             val turn   val gross   val net   1997-2008   2009-2017
+      #39 pl_fastslow_2leg                 13.6      +0.214    +0.061      -0.087      -0.251
+      #32 lv_volume_shock_gkm_band         16.6      +0.211    +0.031      -0.031      -0.301
+      #47 lv_volume_shock_median_guard     16.8      +0.205    +0.024      -0.028      -0.250
+      #35 pl_ownscore_deconcentrate_3leg   11.8      +0.199    +0.064      -0.083      -0.244
+      #49 pl_third_fast_2leg               11.7      +0.199    +0.069      -0.083      -0.210
+      #50 lv_volume_quiet_alone            10.2      +0.118    +0.014      -0.030      -0.270
+      #16 pt_oldhalf_overlap6 (SLOW)        1.6      +0.135    +0.124      +0.061      +0.053
+
+  **Six of six fast objects negative on 1997-2008; the one slow object positive in all three.**
+  Board-wide the same statement holds as a correlation: validation GROSS skill against
+  1997-2008 net skill is **-0.276** (spearman -0.222) and against 2009-2017 **-0.380**
+  (spearman -0.407), and of the 25 objects with positive validation gross only **11/25** and
+  **8/25** are positive on the two sub-periods (means -0.010 and -0.121). **So the 2026-11-28
+  handover's idea (ii) — "two objects already on the board clear the corrected bar on gross,
+  which the old arithmetic said was impossible" — is answered NO: their gross does not survive
+  the one window that prices speed the way the objective does.** Honest caveat, and it is why
+  this is not a closure: 1997-2008 is a 150-344 name, 95-98% US panel at 40-66% Yahoo coverage,
+  so "does not replicate there" is weaker than "does not replicate on a fresh modern panel",
+  and no such window exists inside the rules. **Operative consequence: the fast corner is not a
+  route to a board lead, and a fast candidate should not be written on the strength of a gross
+  reading alone.**
+
+- **[Measured 2026-11-30, nightly — FREE, zero trials; the sibling of 2026-11-18's
+  bar-versus-power entry and the handover's idea (iii)] THE TRAIN GATE IS A TURNOVER GATE: AT
+  10x TRAIN CHURN IT DEMANDS MORE TRAIN GROSS SKILL THAN ANY BOOK IN THE v3 RECORD HAS EVER
+  PRODUCED.** `min_train_skill = 0.0` is a gate on train NET skill, so the gross a book must
+  produce to clear it is exactly its own train bill. Fitted on the 52 v3 trials,
+  `train bill = -0.0115 + 0.01197 x train_turnover` (2026-11-28's F1 at +119.7 bps/1x, here
+  +119.7 again on one more trial):
+
+      train turnover       1x     2x     3x     5x     8x    10x    15x    20x
+      required train gross +0.000 +0.012 +0.024 +0.048 +0.084 +0.108 +0.168 +0.228
+
+  Against an observed train gross whose **maximum over the whole v3 record is +0.139**
+  (`pl_decade_invvol_floored`), 90th percentile +0.086, median +0.023. **So a book at 10x train
+  churn needs +0.108 — above the 90th percentile of everything ever measured — and a book at 15x
+  needs more than the record maximum.** Realised pass rates by train-turnover tercile:
+
+      tercile   n   mean train turnover   passed min_train_skill   mean train gross   required
+      slow     17          1.3x                 13/17                   +0.040         +0.005
+      mid      17          3.4x                  8/17                   +0.013         +0.029
+      fast     17          8.6x                  1/17                   -0.016         +0.091
+
+  **This is the mechanical form of 2026-11-16's census (44 of 47 trials fail that gate) and it
+  converges with the entry above from the other side: the gate refuses fast books, and the one
+  window that can audit fast books refuses them too.** Two independent arguments, one conclusion
+  — **a `challenge` candidate must be slow, because a fast one cannot pass the train gate at
+  all.** Quote a prospective candidate's train-churn-and-required-gross pair against this table
+  before writing it; this is arithmetic on the gate, not a train signal statistic, so the
+  2026-11-28 prohibition does not apply.
+
+- **[Measured 2026-11-30, nightly — trials #54/#55, A ONE-SIGN MATCHED PAIR; RESEARCH `#545`
+  RESOLVED TO ITS OWN REFUSAL BRANCH] THE REALIZED-SEMIBETA DECOMPOSITION CARRIES NO SELECTION
+  ON THIS PANEL IN EITHER GROUPING, AND HALF THE RESULT IS WHAT THE FREE SCREEN REFUSED BEFORE
+  A FILE WAS WRITTEN.** The identity `beta = bN + bP - bM+ - bM-` is exact at every sampling
+  frequency; the folder's `#545` reports `bN` positively priced, `bM-` negatively, and the
+  downside-CAPM literature's "downside beta" as their sum. Three things were refused on
+  arithmetic first:
+  **(a) The raw form of `#545` does not exist.** `bM-` is ~6x smaller than `bN` here
+  (cross-sectional means 0.089 vs 0.557), so `bN - bM-` and `bN + bM-` are rank rho **+0.842**
+  apart (top-100 Jaccard 0.68) and each is **+0.95** to `bN` alone: **the semibeta story and the
+  downside-CAPM story would have held one book.** Standardising each component first makes the
+  contrast implementable (rho **+0.104**, Jaccard **0.142**) and is the faithful reading of a
+  source whose evidence is a regression with one coefficient per semibeta.
+  **(b) The P-vs-N half is refused on the source's own theorem.** With no jumps
+  `plim P-hat = plim N-hat`, so that split is first-order empty; measured here at a 250-day
+  window, rho(`bN`,`bP`) = **+0.874**. No trial was spent on it and no shorter window was tried
+  (21 daily bars is the noise-dominated case the source concedes when it rescues its own book
+  with a lambda = 0.95 smoother set by fiat).
+  **(c) Volatility is neutralised by construction, not argued away.** Raw loadings on 126-day
+  volatility are +0.774 (`bN`) and +0.851 (the parent); a quota across (vol quintile x
+  instrument type), binding every month, takes the held books to **+0.077** and **+0.190**. A
+  retention band was tried and rejected: at 3.7%/month exit it defeats the quota and the loading
+  drifts back to +0.27/+0.77. **A band and a quota are not composable — the band decides most of
+  the book and the quota only prices the margin.**
+  The pair, everything byte-identical but the sign on `z(bM-)`:
+
+      arm                                      gross    net    null %ile   churn tr/val
+      #54 rv_semibeta_wedge_volquota   zN-zM-  +0.060  +0.024     18%        4.6 / 6.3
+      #55 rv_downside_beta_volquota    zN+zM-  -0.020  -0.101     54%        5.9 / 7.6
+
+  `#54`'s gross landed **exactly on** its own pre-registered branch boundary (+0.0600 against a
+  branch at "above +0.06"), so magnitude decided nothing and **the null percentile decided the
+  trial**: at 18% its median random replica (+0.41) beat it (+0.361), so 100 names chosen by the
+  score did worse than 100 chosen at random on the same schedule with the same mix. Since
+  2026-11-27 established `selection = gross`, **`#54`'s +0.06 of gross over the pool is schedule
+  and composition, not selection.** `#55` landed inside its null branch at the 54th percentile,
+  on its own null's median. **Neither pays, which is `#545`'s "US artefact / the decomposition
+  carries nothing here" cell** — not its semibeta cell and not its common-level cell. **And the
+  lineage is closed with the momentum rider excluded**, which is why the pair was worth two
+  trials: the Econometrica co-drift bias enters `N-hat` and `M-hat` with opposite signs, so the
+  wedge arm carries -0.260 of trailing-250d-Sharpe and -0.227 of 12-1 momentum loading while the
+  parent arm carries **+0.002 and +0.059** — the sum cancels what the difference doubles, a
+  theorem prediction confirmed on the panel before either arm ran, so **a null on `#55` cannot be
+  blamed on the tilt that qualifies `#54`.** Eleven of twelve pre-registrations landed across the
+  pair; the one miss was `#54`'s null percentile (40-90% predicted, 18% measured) and it is the
+  miss that settled the night. The pre-committed third arm (`low bM-` alone) required `#54`'s
+  gross strictly above +0.06 and did not fire; no knob was varied in any branch.
+
+- **[Measured 2026-11-30, nightly — FREE, from the pair's own nulls; THE NIGHT'S HEADLINE, AND IT
+  CORRECTS A STANDING HEADLINE ENTRY AND NAMES A NEW CONFOUND CLASS] ON A PANEL SPANNING TIME
+  ZONES, ANY SCORE BUILT FROM THE SIGN AGREEMENT OF SAME-DATED RETURNS IS A REGION SCORE. THE
+  DISCORDANT SEMIBETAS ARE NON-US, THE CONCORDANT ONES US, THE WEDGE ADDS THOSE LOADINGS AND THE
+  PARENT CANCELS THEM.** Rank rho of each component to a US indicator, by split:
+
+      component                      TRAIN 1997-2017   VALIDATION 2018-2023
+      bN  (name down, pool down)         -0.052               +0.256
+      bP  (name up,   pool up)           -0.043               +0.228
+      bM- (name UP,   pool down)         -0.061               -0.260
+      bM+ (name down, pool up)           -0.080               -0.329
+      z(bN) - z(bM-)   TRADED            -0.008               +0.330
+      z(bN) + z(bM-)   TRADED            -0.098               +0.024
+
+  **The concordant pair loads US and the mixed-sign pair loads non-US, so the wedge sums two
+  region loadings into the largest region tilt of any combination and the parent cancels them to
+  zero.** The book-level consequence, on validation month-ends: the wedge holds **82.7% US
+  against an eligible pool at 49.5%** — a **+33.2pp** overweight — while the parent holds 49.1%,
+  dead on the pool, at identical 4.3% ETF share. **The mechanism, stated as a reading and not a
+  measurement: a non-US listing closes hours before the US names that are half the pool, so a
+  non-US name's same-dated return carries the previous US session's sign disproportionately and
+  mechanically looks like "rising while the pool falls".** This is the same time-zone mismatch
+  v3's next-real-close fill convention was built to remove from EXECUTION, re-entering through
+  the SCORE, where no fill convention can reach it. **Three consequences.**
+  **(i) CORRECTS 2026-11-27's F1 and 2026-11-28's (i).** Those entries establish
+  `null_median - pool = -0.0034 - 0.0102 x ann_turnover` (R2 0.738) and rename the term "the
+  schedule's own cost bill". The relation **replicates** on all 52 stored nulls (fit
+  **-0.0015 - 0.01041 x turnover**, R2 0.682) — and tonight's wedge is **the largest residual on
+  the whole board**: forecast -0.068 at 6.31x churn, measured **+0.073**, residual **+0.141**,
+  where only **5 of 52** trials have a positive term at all. Its one-sign twin, at nearly the
+  same turnover, is forecast -0.081 and measured -0.111. **Two books one sign apart, a 0.184 gap
+  in a term the record attributes entirely to turnover. `null_median - pool` is a cost bill PLUS
+  a region-composition term, and the second is invisible until a region-tilted book is run.**
+  **(ii) The region-matched null is the only gate that sees this, and it worked.** It priced a
+  +33pp US bet at the 18th percentile while the skill statistic — measured against the *whole*
+  pool — read +0.06 of gross. `calendar_peers`' own docstring predicted exactly this; tonight is
+  the first matched pair to isolate it.
+  **(iii) A METHOD RULE, and it is the one I got wrong tonight: SCREEN COMPOSITION ON THE PANEL
+  THE OBJECTIVE READS, NOT THE ONE TRAIN READS.** My pre-trial screen measured the wedge's US
+  share on train at **+4.9pp** over the pool and I recorded it as "close". On validation it is
+  **+33.2pp**. The screen was not wrong, the panel is: train is 74.3% US (1997-2008 runs 95-98%),
+  validation 49.5%, so a region tilt has almost nothing to bite on in the window I screened.
+  **Any composition screen — region, type, size, liquidity — quoted from the train window
+  understates a tilt by however much the panel's own composition has shifted, and this one
+  understated it 7-fold.** Quote both windows or quote validation.
+  **(iv) The confound class is wider than semibetas**: it covers co-skewness, sign-concordance,
+  up/down-capture, correlation-regime and any lead-lag construction that compares same-dated
+  returns across listings. `#25 rv_coskew_low_overlap6` (-0.19) and `#24 rv_dcorr_low_overlap6`
+  (-0.30) are already on the board and are members of it. **Before writing any such score,
+  measure its rank rho to a region indicator on the VALIDATION panel; if it exceeds about 0.2,
+  the object is a geography bet and the null gate will say so.**
