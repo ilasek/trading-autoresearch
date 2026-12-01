@@ -35010,3 +35010,265 @@ measurement. F1, F2 and F4 are arithmetic on this lab's 52-53 records and owe th
 - Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
 - Lesson: **Both pre-registered turnover ranges and the null-percentile prediction landed; the GROSS branch did not resolve, and the two statistics disagree in a way that is itself the finding.** Gross = net -0.003 + bill 0.024 = **+0.0210** against `#28`'s **+0.0750** -- a delta of **-0.054**, which falls in the pre-registered **branch (iii), "unresolved at this design's resolution"** (branch (i) needed within 0.04, branch (ii) more than 0.08 below). The paired statistic confirms it rather than rescuing it: over the 1,562 common validation days `metrics.sharpe_diff_se` gives a paired SE of **0.0659** at rho 0.9866 for a Sharpe difference of +0.0584, i.e. **paired t +0.89**. That is the eleventh of this lab's paired validation comparisons and the eleventh to sit under |t| 1.96 (2026-11-19: 0 of 10, median |d skill| 0.043 against a paired SE of 0.056 -- tonight is 0.058 against 0.066, dead on that line). **But the SELECTION statistic is not ambiguous.** Since 2026-11-27 established `selection = gross` and 2026-11-26 measured the null percentile as nearly an identity on selection (spearman +0.991), read `selection = skill - (null_p50 - pool)`: `#28` **+0.048**, tonight **0.000** -- the sign-only book's Sharpe is **+0.3335 against its own null's median +0.334**, the 50th percentile, against `#28`'s 86th. Pre-registered as branch (i) 70-95% / branch (ii) below 70%; **50% is branch (ii)**. So the magnitudes-removed arm has exactly zero selection, the point estimates say the fitted magnitudes carry about +0.05 of `#28`, and the design cannot certify it at |t| 2. **The operative consequence for the handover is the conjunction, and it is a third independent failure to corroborate `#28`:** the board's best non-`price-trend` object was already at the **2nd percentile of its own null on train** (2026-11-08/09), it is **unreplicated** after the only tuned constant in its pipeline is neutralised, and its one surviving claim is a validation point estimate with no instrument agreeing with it. **`#28` should stop being described as "the one live object on the board".** **Two riders.** (a) The D2 check was run and passed BEFORE the file was written -- score rank rho to `#28`'s own forecast +0.834 train / **+0.716** validation and top-100 Jaccard 0.544 / **0.387**, so these are two books sharing 39% of their holdings, not a relabelling. The realised active-return rho is **+0.753**, against the 2026-11-06/07 law `act_rho = +0.113 + 0.654 x rank_rho`'s forecast of **+0.581** -- inside that law's residual sd of 0.284 and the fourth confirmation that a score-level rho understates a book-level one. The engine clusters it into `#28`'s **M7** and `distinct_mechanisms` stays at 6, so the night added no breadth. (b) **No alpha was swept**, which is the point: a sweep of `RIDGE_ALPHA` would be the parameter-sweep `program.md` forbids and would not be a replication, whereas removing the magnitudes removes the constant's whole channel in one node. Churn landed inside both ranges (train 2.17x in 1.0-2.2, validation 2.76x in 1.8-3.4), the sixteenth consecutive turnover pre-registration to land, and train skill was neither predicted nor quoted in either direction (2026-11-28).
 
+
+## Session summary — 2026-12-01 (nightly) — 1 scored trial of 8; the 2026-11-30 headline's MECHANISM is confirmed by an independent route and its CONSEQUENCE is refuted, the handover's #1 and #2 free items are both discharged with fitted numbers, and the board's best non-`price-trend` object fails to replicate
+
+**Step 0 — integrity.** `git fetch origin --prune` clean; `git branch -r --no-merged origin/main`
+**empty** (the five-session orphan split landed last night and has stayed landed). The container
+opened on a per-run branch `main-3tsxgp` sitting at exactly `origin/main`'s commit, so there was
+nothing to recover: `git checkout main && git reset --hard origin/main` moved no content.
+`trials.jsonl` 165 records on entry. Engine green (**92 passed in 64.1s**). Store's last bar
+**2026-11-27**, one trading day behind — not stale.
+
+**Budget and allocation.** 1 scored trial of 8, `track: "scout"`, so the champion was never
+compared and **no holdout, forward or incubation file was opened**; the v3 seat is still empty and
+the stored card is still the v1 champion's. 0 in `price-trend` (cap 2, unused).
+`distinct_mechanisms` stays **6**, above `program.md`'s threshold of four, so the per-family cap is
+lifted by its own wording. No family has zero trials, so the cold-family clause is moot.
+`trials.jsonl` 165 → **166 records / 56 v3 / 54 scored v3**; `rank_trials.py` reports **54 of 54
+in tier 1** and `pt_oldhalf_overlap6` still leads at +0.124.
+
+**Method.** `PREREG.md` was written before any candidate file and before any score, IC, forward
+return, Sharpe or skill was computed for anything tonight, in the 2026-11-22/25/26/27/28 form
+(refusal grounds D1–D6 only, **no threshold on any train signal statistic in either direction**).
+One amendment was added to F1 **before any F1 number was read** — a split-half-reliability control,
+because coarser sampling attenuates any rank correlation and that would have mimicked the predicted
+decay. Two pre-registered predictions were wrong and both are reported as such. Three objects were
+declined on arithmetic, none on a train statistic.
+
+**Best finding — F1 (FREE). THE SESSION-OFFSET CONFOUND IS AN *ASIA* EFFECT, NOT A "NON-US" ONE,
+AND THE REGION-MATCHED NULL IS THE ONE GATE THAT CANNOT SEE IT.** 2026-11-30 read the semibeta
+wedge's +0.330 validation US loading as the non-synchronous close and recorded it as "a reading,
+not a measurement", then concluded *"the region-matched null is the only gate that sees this and it
+worked — it priced a +33pp US bet at the 18th percentile."* Both halves tested.
+*(1) The mechanism is confirmed, by research `#549`'s own falsification check* — GIR's structural
+inequality, train, stocks only, US equal-weight anchor:
+
+    region   n    corr(US_t,reg_t)  corr(US_t,reg_{t+1})   gap
+    JP      257       0.084               0.425          +0.341
+    HK      115       0.233               0.433          +0.200
+    UK      133       0.589               0.237          -0.352
+    DE       54       0.607               0.190          -0.417
+    FR       52       0.625               0.184          -0.441
+    NL       39       0.632               0.190          -0.442
+    US anchor's OWN lag-1 autocorrelation  -0.0428 (n 5449)
+
+**Asia is stale and Europe is not**, ordered by session overlap exactly as timestamp arithmetic
+requires, against a US own-autocorrelation an order of magnitude smaller — GIR's own proof that the
+gap is measurement and not a lead-lag mechanism. The components load on that split on validation:
+`bM-` rho_ASIA **+0.385** / rho_EUR **-0.067**, `bM+` **+0.426** / **-0.018**, `bN` **-0.307** /
+**+0.025**, the wedge **-0.446** / **+0.066**. *(2) `#547`'s horizon-invariance screen returns the
+session-geometry branch*, and it beats its own attenuation control:
+
+    q   nobs   wedge rho_US   wedge rho_ASIA   bM- split-half reliability   sqrt(rel) rel. q=1
+    1    250      +0.331          -0.446                0.461                    1.000
+    5     50      +0.108          -0.166                0.187                    0.637
+   10     25      +0.067          -0.134                0.119                    0.508
+   21     12      -0.060          -0.037                  --                       --
+
+rho_ASIA falls to **0.300** of its q=1 value and rho_US to **0.202**, against the **0.508** pure
+estimation noise predicts — monotone and ~1.7x faster than attenuation, so branch (A).
+*(3) The consequence is refuted on the record's own derivation.* `random_null_v3` replaces each
+entered name with one of the same type **and listing region**, so a region bet is inherited by
+every replica and cancels in the percentile — which this file already derives (2026-10-13/14:
+*"region rotation … can never move the percentile off ~50%"*). The 18th percentile therefore
+cannot be the +33pp US bet; F3 prices the book's within-region selection at **-0.049**.
+**The two contaminations go to two different places: a region tilt contaminates SKILL (against a
+49.5%-US pool) and is invisible to the null gate; poor within-region selection contaminates the
+PERCENTILE and is invisible to skill.**
+
+**Second — F2 (FREE). THE HANDOVER'S #1 ITEM, AND IT REFUTES THE PREDICTION I PRE-REGISTERED FOR
+IT.** The handover asked for 2026-11-30's validation-panel region threshold run board-wide, calling
+it the night's highest-value free item because it "could re-attribute several recorded nulls from
+*no signal* to *a region bet the null gate correctly refused*". Fifteen reference scores,
+name-weighted within-date rank rho to US / Asia / Europe indicators, eligible names only:
+
+    score                        VAL rho_US  rho_ASIA  rho_EUR   max|rho|  | TRAIN max
+    logP [contaminant control]      +0.596    -0.598    -0.077     0.598   |   0.230
+    amihud126                       -0.597    +0.513    +0.209     0.597   |   0.352
+    dcorr_low      [#24's score]    -0.415    +0.582    -0.089     0.582   |   0.213
+    m3_oldhalf     [#16's score]    +0.352    -0.250    -0.118     0.352   |   0.089
+    coskew_low     [#25's score]    +0.206    -0.327    +0.073     0.327   |   0.111
+    m3_recenthalf  [#13's control]  +0.315    -0.196    -0.157     0.315   |   0.142
+    quiet50        [#50's score]    +0.164    +0.064    -0.275     0.275   |   0.183
+    clv252 +0.179 | mom12_1 +0.130 | dvs252 .123 | turn_trend .112 | rev21 .057 | vol126 .032
+    vol_shock_5_45 0.034 | range_shock_5_45 0.015
+
+**I predicted `#24`/`#25` were members and the board lead was not. The first half landed —
+`dcorr_low` is the largest clean-object loading on the board at +0.582 to Asia — and the second
+half is wrong: `m3_oldhalf` is a member at +0.352.** Three consequences, and the third makes the
+first two safe. **(i) The re-attribution the handover hoped for does not happen**, because a
+region-matched null never charged those books for geography; `#24`/`#25` sit at the **0th**
+percentile of their own nulls, i.e. refused on within-region selection. **(ii) It is a VALIDATION
+screen or it is nothing** — 7 of 15 cross 0.2 there against 3 of 15 on train, and the board lead's
+own loading runs 0.089 → 0.352 (train 75.7% US, validation 49.5%): the fourth instance of
+2026-11-30's panel-shift rule. **(iii) The threshold is a SCORE statistic whose consequence is
+conditional on the book's quota.** At book level on validation (holdings only), `m3_oldhalf`'s book
+is **6.7pp US-stock UNDERweight** and `#24`'s is -3.4pp, because `calendar_peers` quotas them.
+**The lab's standard quota absorbs a score-level region loading of +0.58**, and `#54`'s +32.5pp is
+the consequence of having replaced that quota with a (volatility quintile x type) one. Exactly
+three recorded books carry a real tilt: `#54` +32.5pp, `#3 lv_illiq_peer_neutral_band` **+22.3pp**
+(the book whose own name says "peer neutral") and `#1 pt_lowvol_gk_quarterly` -35.8pp.
+
+**Third — F3 (FREE). THE HANDOVER'S #2 ITEM: `null_median - pool` IS THE SCHEDULE'S COST BILL PLUS
+A REGION TERM PLUS A TYPE TERM, AND THE THREE-TERM FIT FORECASTS LAST NIGHT'S "LARGEST RESIDUAL ON
+THE WHOLE BOARD" TO 0.002.** 24 candidate files re-run for HOLDINGS ONLY over the validation
+month-ends (no returns scored), shares taken against the eligible pool's own:
+
+    model                                   R2     resid sd   coefficients (n 24)
+    turnover only                          0.256    0.0487   turn -0.00785 (t -2.75)
+    turnover + ETF share                   0.282    0.0478   d_etf -0.134 (t -0.86)
+    turnover + US-STOCK share              0.717    0.0300   turn -0.01062 (t -5.71)
+                                                             d_us_stk +0.310 (t +5.85)
+    turnover + US-STOCK + ETF              0.857    0.0213   turn -0.01117 (t -8.21)
+                                                             d_us_stk +0.457 (t +8.99)
+                                                             d_etf    +0.414 (t +4.44)
+
+**My first pass counted the 23 US-region ETFs as US and I re-ran it rather than report the
+coefficient**, because 2026-11-26 measures a type channel of the same magnitude. Separated, both
+channels are real: the region term survives and strengthens, and the ETF term is insignificant
+alone (t -0.86, wrong sign) but +0.414 jointly, because the two are collinear at **-0.654**
+(VIF 1.9). **The ETF coefficient independently reproduces a recorded number from a different
+design**: 2026-11-26 measured a 24.7%→6.8% ETF change as worth +0.07 of selection term, and
+0.179 x 0.414 = **+0.074**. Forecasts, against measurement: `#54` **+0.075 vs +0.073** (last
+night's one-term fit missed it by +0.141 and called it the board's largest residual — closed),
+`#3` +0.075 vs +0.087, `#1` -0.056 vs -0.051, `#16` -0.022 vs -0.016, `#28` +0.001 vs +0.007.
+**Scope, not optional: these 24 were CHOSEN to include the known extreme residuals, so the
+one-term R2 of 0.256 here is not comparable to the recorded 0.682-0.738 on all 52** — the finding
+is the improvement on a common sample, not either level. **Two uses, both immediate.** The derived
+`selection = skill - (null_median - pool)` column puts the **board lead at +0.140**, the largest on
+the board and larger than its headline skill. And it **closes research `#545` without a trial**:
+`#54`'s selection is **-0.049**, measured against a benchmark already matched on region, so no
+de-contamination of the score — a coarser sampling interval included — can rescue it.
+
+**Fourth — F4 (FREE). THIS FILE'S OWN MANDATORY CONTROL IS SPLIT-ASYMMETRIC.** Share of the
+control variable's cross-sectional RANK variance lying BETWEEN region, per date, eligible names:
+
+    variable    TRAIN mean / median      VALIDATION mean / median
+    log P         0.204 / 0.035              0.539 / 0.523
+    vol126        0.098 / 0.044              0.103 / 0.079
+
+The 2026-11-08/09 rule ("any screen beyond h = 63 must partial out the log price level, within
+region") was calibrated on train, where log `P` is nearly orthogonal to region (median 3.5%), and
+is applied on validation where **54%** of its rank variation is between region — so it removes a
+smaller object there. **F2's region screen is therefore not redundant with the mandatory control on
+validation; it is most of what the control cannot reach**, which is why `logP` itself reads
+rho_US +0.596 on validation against +0.230 on train. `vol126` is stable at ~10%, so the
+de-risking half of the joint control transports. Nothing recorded changes: every verdict resting
+on the control rested on it in the refusing direction, and a weaker control cannot manufacture a
+refusal.
+
+**Fifth — the trial. `#56 sl_micro_span_signs` GATE_FAIL, and it is a third independent failure to
+corroborate the board's best non-`price-trend` object.** `#28` is the only v3 trial ever to come
+within 0.007 of its own null's bar, has the board's narrowest positive interval, and carries
+exactly one tuned constant (`RIDGE_ALPHA = 10.0`). 2026-11-26 names the lab's only replication
+instrument — re-run the object with the node's free parameter replaced by a parameter-free rule —
+so the ridge's fitted coefficient **magnitudes** were replaced by their **signs**, every other node
+identical.
+
+    arm                    gross    net     selection   null %ile   churn tr/val   se
+    #28 micro_span_masked  +0.075  +0.055    +0.048        86%       2.03 / 2.48   0.1382
+    #56 micro_span_signs   +0.021  -0.003     0.000        50%       2.17 / 2.76   0.0691
+
+**Branch (iii) fired as pre-registered: -0.054 of gross is unresolved** (branch (i) needed 0.04,
+branch (ii) 0.08), and the paired statistic agrees rather than rescuing — `sharpe_diff_se` gives
+**0.0659** at rho 0.9866 for a difference of +0.0584, **paired t +0.89**, the eleventh of this
+lab's paired validation comparisons and the eleventh under |t| 1.96. **The selection statistic is
+not ambiguous**: the sign-only book's Sharpe is **+0.3335 against its own null median +0.334**, the
+50th percentile, which is the pre-registered branch (ii) band. So the point estimates say the
+fitted magnitudes carry ~+0.05 of `#28` and the design cannot certify it. Read with `#28`'s **2nd
+percentile on train** (2026-11-08/09), **`#28` should stop being described as "the one live object
+on the board"**. D2 was checked before the file was written (score rank rho +0.716 validation,
+top-100 Jaccard 0.387) and the realised active-return rho is **+0.753** against the 2026-11-06/07
+law's forecast of +0.581 — inside its residual sd and a fourth confirmation that a score-level rho
+understates a book-level one. Engine cluster **M7** with `#28`; no breadth added. `#56` also
+carries the **narrowest error bar on the whole v3 board** (se 0.0691).
+
+**Standing board checks, both run (2026-11-16 and 2026-11-18).** At n = 54 the raw `null_pctile`
+set reads mean 0.553, over-dispersion 1.69x and **17 passes of the 10% gate against 5.4
+expected** — which looks like a trend against the n=27 reading of 5 against 2.7 and **is not one**:
+clustered on ACTIVE returns at single-linkage rho 0.50 it is **2 passes of 14 clusters against 1.4
+expected**, still the chance rate, and the 17 raw passers are five lineages (five old-half, five
+volume-shock, four mixes). At rho 0.80/0.95 the counts run 2.6-2.8x chance, but those thresholds
+leave 38 and 50 clusters out of 54 objects, i.e. they barely cluster at all. **The 2026-11-16
+conclusion stands at the thresholds that group one bet together and should be quoted with the
+threshold attached.** The dispersion test: `sd(skill)` **0.1175** against `rms(skill_se)`
+**0.1379**, implied `var(true skill)` **-0.0052 (NEGATIVE)**, ratio 0.726 with `P(ratio >=
+observed) = 0.869` under the identical-true-skill null — so at 54 trials the board is still
+consistent with 54 objects of identical true skill, the same reading as 54 of 54 in tier 1.
+*Method note for the next session: `skill_se` is a TOP-LEVEL field of a trial record, not a field
+of `validation`; the 2026-11-18 entry does not say so and the first run of this check reported it
+missing on 54 of 54 records.*
+
+**Why 1 of 8, and what was declined — all on arithmetic, none on a train statistic.**
+(a) **The coarse-sampled semibeta wedge**, which F1 licensed and which my own pre-registration made
+conditional, was **closed by F3 instead**: `#54`'s selection was already measured against a
+region-matched benchmark and came out at **-0.049**, so there is no contamination left for a
+coarser sample to remove. Its de-contaminated score is also 88% estimation noise (split-half
+reliability 0.119 at q = 10) — recorded as a *post-hoc* ground, since I did not pre-register a
+reliability floor. (b) **An alpha sweep on `#28`** — a parameter sweep `program.md` forbids, and
+not a replication. (c) **A third arm of tonight's pair** chosen after seeing the result, which is
+what the 2026-10-26/27 phase-6 discipline refuses. No new candidate was written in a thin family
+because the folder's own audits report `seasonality-calendar`'s cross-sectional half empty,
+`lead-lag-spillover` closed on thirteen objects, `statistical-arbitrage`'s estimation half closed
+and `statistical-learning` answered on estimator, functional form and objective — and the night's
+one unscreened idea would have raised the bar permanently for nothing. The honest reason is the
+absence of a second screened object, not the deflator, which prices a marginal scout trial at
+~0.001 of Sharpe.
+
+**One correction of my own, disclosed with its magnitude.** F2's first run returned no reading at
+all for `coskew_low` and `dcorr_low`: a `DataFrame * Series` product inside the coskewness
+denominator was written without `axis=0`, so pandas aligned the Series index against the columns
+and produced an all-NaN frame, and the conditional correlation's `min_periods` was set to half the
+window on a sub-window that is itself half the days. Both were caught by a **coverage** check (0
+non-NaN names on a date with 947 eligible) rather than by a wrong number, which is the
+2026-10-16/17 rule working. Fixed; `coskew_low` then read +0.327 and `dcorr_low` +0.582, the
+latter being the table's largest clean-object loading — so the bug was suppressing the finding.
+
+**For the human owner — two items.** (1) `leaderboard.json`'s family-best rule is still blind to
+the null percentile: `range-variance`'s advertised best is `#54` at net skill +0.024 and the
+**18th percentile of its own matched null**, i.e. a book whose selection is worse than random, and
+tonight's F3 puts that selection at **-0.049**. Raised again, unchanged. (2) The 2026-11-28
+screening question is still open — `CLAUDE.md` ("no ad-hoc backtests") and `program.md`
+("diagnostic work that scores no returns remains free") disagree about the train-only engine
+backtest. **This session again ran entirely on diagnostics that score no portfolio returns**: every
+free block is a score-level rank statistic, a holdings composition, or a regression on already-
+recorded trial fields, and no benchmark variant was simulated. Nothing in `engine/`, `scripts/`,
+`tests/`, `data/`, `program.md` or `CLAUDE.md` was touched, and **no existing file in
+`strategies/lib/` was edited** — `strategies/lib/sign_span.py` is new.
+
+**Ideas for next session** — none informed by any holdout or forward number; none of those files
+was opened.
+ (i) **The region term belongs in the lab's own quota, and F3 says which books need it.** The
+   calendar-peer quota absorbs a +0.58 score-level loading but leaves `#3` at +22.3pp US-stock and
+   `#1` at -35.8pp. A (calendar peer x instrument type) quota is already written and in use; what
+   is missing is knowing whether `#3`'s **-0.139 selection** survives one. That is one trial and it
+   re-reads the lab's only positive-train-skill object, but note 2026-11-06/07's warning that a
+   construction node rarely transfers — pre-register it as a measurement correction, not an
+   improvement.
+ (ii) **Finish the F3 fit on all 52-54 nulls rather than the 24 chosen for their residuals.** The
+   coefficients are the useful output and the selected sample is the one weakness of tonight's
+   headline. It is holdings-only, free, and ~45 minutes of compute.
+ (iii) **`#28`'s remaining claim is one point estimate with no instrument agreeing with it.** The
+   decisive free test is `#389`'s cumulative active-return curve plus the ex-best-12-months
+   statistic on its stored validation returns, which separated `#16` from its own control at 66%
+   against 9%. It has never been run on `#28`. Free, one block.
+ (iv) Carried and still unrun: the 2026-11-28 displaced pair's **-0.068 common level**; research
+   `#531`'s agreement-versus-depth ladder, `#532`'s feasibility stages, `#520`'s field-churn
+   decomposition, `#516`'s GLR diagnostic, `#549`'s full session-aligned panel (tonight ran only
+   its falsification check, which passed, so the transform itself is now worth building as a
+   diagnostic).
+
+**Provenance from `research/SUMMARY.md`.** F1 is **entirely** the folder's: `#547`'s
+horizon-invariance screen supplied the test and its `1/q` arithmetic, `#549` supplied the GIR
+structural inequality that F1a runs and the falsification criterion it had to pass (per-region
+coefficients must order by session offset — they do), and `#550`(a) supplied the rule that a
+region's lagged cross-correlation is the null rather than the signal, which is why no candidate was
+written on it. The attenuation control was mine, not the folder's, and it is what makes F1b a
+measurement. F2, F3, F4, the trial and both board checks are arithmetic on this lab's own 54
+records and owe the folder nothing. **No performance expectation was imported**: `#547`/`#549`
+record directions and corrections only, their magnitudes are measured on seven index series and on
+US-registered fund baskets and `#550`(c) forbids transporting them, and every number above is this
+lab's own measurement.
+
+**Verdicts:** GATE_FAIL `sl_micro_span_signs`.
