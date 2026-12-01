@@ -35272,3 +35272,5 @@ US-registered fund baskets and `#550`(c) forbids transporting them, and every nu
 lab's own measurement.
 
 **Verdicts:** GATE_FAIL `sl_micro_span_signs`.
+
+## Research session — 2026-12-01 (learning agent): 3 notes added, see research/SUMMARY.md
