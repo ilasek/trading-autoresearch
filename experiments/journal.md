@@ -35304,3 +35304,46 @@ lab's own measurement.
   percentile of its own null, train skill +0.084 -> +0.051 with 2009-2017 halving
   +0.114 -> +0.056), so nothing here rescues Amihud: the object of the trial was the
   construction law, which bears on every banded book in this lab, and the law held.
+## 2026-12-02T00:31:54+00:00 — pt_oldhalf_overlap6_typequota — **SCOUT**
+- Candidate: `strategies/candidates/pt_oldhalf_overlap6_typequota.py` (family: price-trend, track: scout, trial #56)
+- Hypothesis: Adding the instrument-type axis to pt_oldhalf_overlap6's quota cells -- so the cells become (trailing-trading-calendar peer group x price-history-depth tercile x instrument type), every other node of the board lead byte-identical -- leaves its validation skill within one residual standard deviation of +0.124 (forecast +0.003 from the 2026-12-01 three-term fit, whose US-stock and ETF terms cancel on this change) AND leaves its selection term within 0.03 of +0.140; because the lead's -6.7pp US-stock tilt and its +7.1pp ETF tilt are the same substitution seen twice -- a peer quota does not say whether a US slot is filled by a US stock or by a US-listed ETF -- so the book that results is region-neutral either way, and a 60-month mean of returns already lagged 60 months should rank stocks rather than 42 broad baskets. Measured holdings-only before the run, the change moves US-stock -0.0674 to +0.0027 and ETF +0.0707 to +0.0005 at 143.7 to 144.5 positions and identical 0.60x/yr name churn. Selection falling materially instead would show the lab's one positive object is substantially an ETF effect, scored against null replicas that never had to match its asset-class mix.
+- Verdict: SCOUT — scouted family 'price-trend': validation sharpe 0.46 <= the family's best 0.461 (DSR 0.1922, skill +0.123 vs the equal-weight pool, 90% CI [-0.11, +0.42]; 165 trials across all protocol versions, 46 effective after clustering at rho 0.95)
+- Train: sharpe +0.58, ann_ret +11.3%, maxDD -56.9%, turnover 1.3x, skill vs pool +0.06
+- Validation: sharpe +0.46, ann_ret +8.4%, maxDD -38.1%, turnover 1.6x, skill vs pool +0.12
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.12, 90% CI [-0.11, +0.42]; at 2x costs +0.11; with a 30% delisting haircut +0.12; train +0.06 (1997-2008 +0.06, 2009-2017 +0.05)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 100% percentile of 200 random-selection replicas (median +0.32, 90% +0.39); equal-weight eligible pool +0.34, information ratio vs it +0.44
+- Deflated skill prob: 0.1922 (bar from 165 trials of this validation window across all protocol versions, 46 effective)
+- Scout track: family best before this trial +0.46; the champion was not compared and the holdout was not read
+- Lesson: **THE BOARD LEAD IS A STOCK-SELECTION CLAIM, NOT AN ETF EFFECT — AND THIS IS THE
+  CLEANEST MATCHED PAIR IN THE v3 RECORD.** The lead held 11.4% of its book in the 42 ETFs
+  against an eligible pool at 4.4%, and `learnings.md` (2026-11-16) records that
+  `benchmarks.random_null_v3` draws ETF replicas from all eligible ETFs **without inheriting
+  a book's asset-class mix**, so an ETF-heavy book's null percentile is not a clean selection
+  statistic. That entry filed the point and did not build on it; it is now tested. Forcing the
+  ETF share to the pool's (measured holdings-only before the run: ETF +0.0707 -> +0.0005,
+  US-stock -0.0674 -> +0.0027, breadth 143.7 -> 144.5 names, name churn 0.60x -> 0.60x
+  unchanged) moves:
+
+      quantity        parent      this arm     d
+      skill           +0.1240     +0.1230     -0.0010
+      selection       +0.1400     +0.1390     -0.0010
+      null median     +0.3210     +0.3210     +0.0000
+      null percentile   100%        100%
+      skill @2x cost  +0.1130     +0.1130     +0.0000
+      train skill     +0.058      +0.057      (97-08 +0.061/+0.059, 09-17 +0.053/+0.053)
+      engine turnover   1.64x       1.65x
+
+  **P2'' lands as pre-signed**: selection is retained to 0.001 against a band of 0.03. So the
+  lab's one positive object does not owe its 100th percentile or its +0.140 selection to a
+  sixth of its book being broad baskets scored against replicas that never had to match its
+  asset-class mix. **P1'' lands but says little, and I am stating that rather than counting it
+  twice**: the forecast was +0.003 (24-book fit) / +0.011 (tonight's all-54 refit) against a
+  measured **+0.0000**, and a forecast of 0.45 of a residual sd cannot be tested by one pair —
+  the fit's real test tonight is arm 1's 19pp swap, not this 7pp one. **What the exact zero DOES
+  say**: a 7pp within-book composition swap moved this book's own null median by nothing at all,
+  so the cross-sectionally estimated d_us/d_etf coefficients should not be read as pricing small
+  within-book changes. Two riders. (i) No breadth is added — mechanism M3 for the sixth time, and
+  the file says so. (ii) `DSR` reads 0.1922 here against the parent's 0.1635 at the same skill
+  and the same standard error (0.1640 vs 0.1647); that is the deflator's clustering (46 effective
+  at rho 0.95) moving under a new record, not evidence about this book. The composition-matched
+  version is the one later work should build on, since it is the same bet with one confound gone.
