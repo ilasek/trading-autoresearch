@@ -35347,3 +35347,44 @@ lab's own measurement.
   and the same standard error (0.1640 vs 0.1647); that is the deflator's clustering (46 effective
   at rho 0.95) moving under a new record, not evidence about this book. The composition-matched
   version is the one later work should build on, since it is the same bet with one confound gone.
+## 2026-12-02T00:37:59+00:00 — pt_lowvol_gk_peertypequota — **GATE_FAIL**
+- Candidate: `strategies/candidates/pt_lowvol_gk_peertypequota.py` (family: price-trend, track: scout, trial #0)
+- Hypothesis: Widening pt_lowvol_gk_typequota's quota cells from (instrument type) to (trailing-trading-calendar peer group x instrument type), every other node byte-identical, RAISES validation skill from -0.036 to about +0.078 while leaving its selection term (skill minus the gap between its own null's median and the pool) within 0.03 of +0.086; because the parent's book is 26.1pp US-stock UNDERweight against the eligible pool and tonight's refit of the composition model on all 54 recorded books -- null_median - pool = +0.0026 - 0.01144*turn + 0.43429*d_us + 0.27044*d_etf, R2 0.897, residual sd 0.0251 -- prices that tilt at -0.114 of skill, the largest re-attribution available on the board. Measured holdings-only before the run, the change moves US-stock -0.2614 to +0.0007 with the already-matched ETF axis unchanged, at 100.0 to 99.9 positions and name churn falling 2.18x to 2.07x a year. This is the trial the parent's own docstring pre-committed and never ran; it is a measurement correction to a recorded number and claims no low-volatility premium.
+- Verdict: GATE_FAIL — train skill -0.045 <= 0.0: over 1997-2017 the book's Sharpe did not beat the equal-weight eligible pool's (0.524) on the same days; validation sharpe 0.360 <= the random-selection null's 90% quantile 0.405 (median 0.332; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.48, ann_ret +7.7%, maxDD -40.6%, turnover 1.3x, skill vs pool -0.04
+- Validation: sharpe +0.36, ann_ret +5.5%, maxDD -29.3%, turnover 1.6x, skill vs pool +0.02
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.02, 90% CI [-0.26, +0.38]; at 2x costs +0.01; with a 30% delisting haircut +0.02; train -0.04 (1997-2008 -0.11, 2009-2017 +0.18)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 66% percentile of 200 random-selection replicas (median +0.33, 90% +0.41); equal-weight eligible pool +0.34, information ratio vs it -0.14
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: **THE COMPOSITION MODEL FORECASTS THE GAP TERM TO 0.003 ON A 26pp SWAP — AND MY
+  SELECTION-INVARIANCE PRE-REGISTRATION IS REFUTED, IN THE OPPOSITE SIGN TO THE ONE I SIGNED.**
+  Pre-registered: `d(null_median - pool)` = 0.43429*(+0.2621) + 0.27044*(0.0000) -
+  0.01144*(-0.05) = **+0.1144**. Measured **+0.1170**; residual **+0.0026**, a tenth of the
+  all-54 refit's residual sd (0.0251). P3''' lands: skill -0.036 -> **+0.023**, and the parent's
+  recorded -0.036 was indeed mostly a 26.1pp US-stock UNDERweight. **P2''' fails: d(selection) =
+  -0.058** against a band of +-0.03 and a pre-signed POSITIVE direction. Tonight's three arms
+  together:
+
+      arm  book                       d(d_us)   d(gap) forecast  measured  resid   d(select)  d(skill)
+      1    lv_illiq_quota_maintained  -0.192       -0.0854       -0.0810   +0.004   **+0.036**  -0.045
+      2    pt_oldhalf_..._typequota   +0.070       +0.0113       +0.0000   -0.011     -0.001    -0.001
+      3    pt_lowvol_gk_peertypequota +0.262       +0.1144       +0.1170   +0.003   **-0.058**  +0.059
+
+  **The reading, and it is the night's headline.** The decomposition is additive in the GAP term
+  and that term is forecastable to a mean |residual| of **0.006** over a swap range of 45pp. The
+  SELECTION term is not a property of the score that survives a quota change: on the two large
+  swaps it moved **+0.036 and -0.058**, in opposite directions, i.e. a mean |move| of 0.047 —
+  **eight times the gap model's error**. And the sign is not random: in all three arms selection
+  moves AGAINST the gap change and cancels **37%, --, and 50%** of it. Forcing a book's region
+  mix toward the pool means taking worse-ranked names where the book was under-represented, and
+  that lost ranking depth is worth about **40-50% of the composition gain**. So the composition
+  model can price a book's geography bet but **cannot be used to forecast its skill**, and any
+  design that quotes a composition correction as an expected gain should halve it. That retires
+  the 2026-12-01 handover's idea (i) as a design tool in the form it was proposed.
+  **Two riders, both reported rather than leant on.** (i) The arm's 2009-2017 train skill jumps
+  +0.017 -> **+0.178** with 1997-2008 unchanged at -0.106, and its 2x-cost skill -0.054 ->
+  +0.007; but 2009-2017 is this lab's WORST predictor of validation skill (-0.355 over fifteen
+  trials), so it is recorded, not used. (ii) **Nothing here revives low volatility.** The train
+  gate still refuses it (-0.045), the null percentile FELL 94% -> 67%, validation volatility is
+  0.116 against the pool's — the de-risking construction trial #1 closed — and the claim
+  tested was a composition correction to one recorded number, which is what it delivered.
