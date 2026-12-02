@@ -11808,6 +11808,160 @@ sample — **ends on 2009-06-12 and must not be extrapolated**: projecting it in
 claim about the lab's own validation window that no source here makes.
 
 
+### The FIRM-LEVEL step the index-level cluster could not take — the forty-country source the [2026-12-01] aim predicted did NOT exist, the two OPPOSITE answers to the thin-tail problem and the opposite pricing conclusions they reach, and the within-session conditioning operator that removes the lab's own region confound BY DESIGN (`range-variance`, `statistical-arbitrage`, cross-family, the panel itself)
+
+**Why this section exists.** The [2026-12-01] entry set one aim: the step from an **index-level**
+dependence statistic to a **firm-level cross-section**, with four admission criteria, and it
+predicted the outcome — *"which is what the folder's existing holdings suggest"* — that every
+admissible source would condition on **one leg only** (a downside beta, a semibeta, a coskewness),
+which would mean the both-legs statistic is an index-level object in the literature and the lab's
+firm-level version is unvalidated by construction. **That prediction is wrong.** The literature
+exists, it is firm-level, it is Tier A, one member of it covers **forty national markets**, and its
+unit of observation is the firm-month. Three notes, all read in full from first-request channels.
+
+**(1) The aim's four criteria, applied source by source.** **(i) a sign- or tail-conditioned
+dependence statistic on the cross-section of individual stocks: met by all three.** **(ii) more
+than one national market: met by ONE** — Weigert covers forty countries with six geographic
+subsamples; Chabi-Yo–Ruenzi–Weigert and van Oordt–Zhou are US-only and are filed as the
+construction parent and the adversarial twin, with their single-market status in their
+frontmatter so no later session mistakes either for breadth evidence. **(iii) states what it does
+about the thin-tail problem: met by all three, and they give TWO OPPOSITE ANSWERS** — see (2).
+**(iv) needs nothing but daily closes: met for the signal in all three**; the screens and controls
+need market cap and book-to-market, and the adaptations are in the notes.
+
+**(2) The cluster's real content is a methodological disagreement with a pricing disagreement
+attached, and the folder should carry it that way.** Two ways to estimate a tail-conditioned
+firm-level dependence, and they are opposites:
+
+| | copula route (Chabi-Yo–Ruenzi–Weigert; Weigert) | EVT route (van Oordt–Zhou) |
+|---|---|---|
+| what is estimated | **lower tail dependence**: the limiting conditional *probability* that both legs are in their joint lower tail | **tail beta**: the *slope* of the name on the market inside the market's extreme-loss region |
+| data used | the **whole** 12-month joint sample; the tail value is an analytic limit of the fitted copula | **only the `k` worst observations** (`k = 50` of `n ≈ 1,250`, `k/n ≈ 4%`) |
+| the authors' stated reason | extreme dependence *"is not estimated based on a small number of observations in the tail exclusively but ... information from the whole joint distribution can be used"* | *"the low number of observations that correspond to extremely adverse market conditions ... Researchers often estimate market betas based on the past 60 monthly returns. Such a low number of observations is insufficient"* |
+| estimation cost | five-parameter MLE **per name per date** | a Hill mean-log-excess, a joint-exceedance count and two order statistics — **no optimisation at all** |
+| window | 12 months of daily data | 60 months of daily data |
+| pricing verdict | **premium on the crash-sensitive end**, in forty countries and across fifty years of US data | **no unconditional premium**, with a weak *negative* one in small and medium cohorts |
+
+Neither side is refuted by the other and the folder must not pretend otherwise: the two measure
+different functionals (a probability versus a slope), by opposite philosophies, over overlapping
+but distinct samples. **What can be said is that the cheap estimator is the one that finds
+nothing, and the one that finds something is the one that cannot be afforded at this panel's
+width without the simplifications in `#562`.**
+
+**(3) The one genuinely new construction operator, and it is the most valuable thing in the
+cluster for this lab.** Both copula sources pair each stock with its **own domestic market
+return** — the value-weighted average of all stocks in that stock's country, excluding the stock
+itself — never a global or regional pool. Weigert's robustness table runs the same measure against
+four market proxies and reports that the **equal-weighted domestic average** and the **local
+index** both work, while the **world index gives an economically weaker relation**, attributing
+this to Griffin (2002): country-specific factor models capture the time variation in stock returns
+better than global ones. **The consequence for this lab is immediate and is not in any source.**
+The [2026-12-01] learnings headline is that on a panel spanning time zones, *any* score built from
+the sign agreement of **same-dated** returns is an Asia score — rank rho to an Asia (JP+HK)
+indicator above about 0.2 on validation is the refusal threshold, and `#24`, `#25`, `#54` and
+`#55` are all members of that class. A dependence statistic computed **against the name's own
+domestic market** compares two series that trade in the **same session**, so the session offset
+cannot enter it. **This is the first construction in the folder that removes the confound by
+design rather than by correcting the data (`#551`), correcting the estimator (2026-11-30's two
+corrections) or quota-ing the book (`calendar_peers`).** It is free to verify and `#557` is how.
+
+**(4) And the source's own result says the one region where it fails is ASIA.** Weigert's
+*tradeable* sort — on **past** LTD rather than contemporaneous — is positive but **not significant
+at the 10% level** worldwide, worldwide-ex-US, in Europe, in Africa/Oceania and in Asia, and is
+significant only in the US and in America, across value-weighted, USD-denominated, four-factor-
+adjusted and Fama–MacBeth panels alike. It becomes significant worldwide and in **every** region
+**except Asia** only after a stated post-hoc screen: dropping the **top decile of trailing
+one-year volatility within each country**, on the argument that LTD estimated on a volatile name
+is noisier, hence less persistent, hence a worse proxy for future LTD. The persistence coefficient
+of LTD on its own 12-month lag is highly significant but far from one (about 0.35 worldwide, about
+0.21 in the US companion article), and it is roughly half as large for the top-volatility decile as
+for the rest. **So the tradeable claim rests on one unregistered exclusion and fails in a bloc
+that is one of this panel's three.**
+
+**(5) Why the lab's own closure of research `#545` does NOT automatically transfer, and why that
+is not a licence either.** `#54`/`#55` (the semibeta wedge and the downside-beta parent) were
+closed on 2026-12-01 against a region-matched null, with the anti-candidate extended to *"any
+construction whose case is removing the session-offset confound from a score the region-matched
+null already graded."* Tonight's object is **not** that score: the companion article reports LTD's
+correlation with **downside beta** at 0.38, with plain **beta** at 0.34, with **upper** tail
+dependence at 0.15, and with the Kelly–Jiang tail-risk beta as only weakly positive — and it shows
+the LTD spread surviving **dependent double sorts within quintiles of beta, downside beta,
+coskewness, cokurtosis and the Kelly–Jiang tail-risk beta** (coskewness slightly reduces it;
+cokurtosis does not). On a US panel LTD shares about a third of its variation with the
+conventional downside measures, which is moderate rather than redundant. **But the number that
+decides it is the one measured HERE, not there** — `#558` is that measurement, it costs one
+`groupby`, and if the within-market LTD score comes back where `bN ± bM-` came back (rank rho
++0.842, top-100 Jaccard 0.68) then the object is the one already graded and no trial is owed.
+
+**(6) Two robustness results that remove arms a session would otherwise have to spend.** First,
+**volatility is not the mechanism**: the US companion article pre-filters *both* legs with an
+ARCH(1), a GARCH(1,1) and an EGARCH(1,1) and recomputes LTD from the standardised residuals, and
+the impact is *very similar* — the tail dependence lives in the copula, not in the marginals'
+conditional variance. That is the same conclusion the index-level cluster reached on 2026-12-01 by
+a different route (an Engle–Ng NGARCH with Hansen skewed-*t* innovations), now at **firm level**,
+and it means a candidate does not need an arm to establish it. Second, **the effect survives the
+screen this panel applies for free**: the LTD spread remains significant after excluding small
+names (bottom 10% NYSE size breakpoint), illiquid names (bottom 10% NYSE Amihud breakpoint) and
+sub-5-dollar names, separately. This panel is nine large-cap national indices' members, so the
+microcap and penny corners are **already absent by construction** — for once, that is good news,
+because a null here could not be blamed on the panel having excluded where the effect lives.
+Contrast `2026-11-06-illiquidity-premium-and-where-the-size-screen-sits.md`, where the opposite
+was true. Add a third, cheaper than both: the effect **survives on the Fama–French 49 industry
+portfolios** as test assets with a single fixed copula combination, so it exists at the level of a
+diversified portfolio and not only at the level of a single name — which is what makes `#562`'s
+42-ETF probe a legal object with source support rather than an invention.
+
+**(7) The copula-selection stage is weakly identified, and that is the licence to skip it.** Across
+US stocks the **modal** convex combination is chosen for only about **six per cent** of fits, and
+no combination is close to dominant; the authors respond by reporting the result for **six**
+different fixed combinations, by falling back to a single fixed **Clayton–Gauss–Galambos**
+combination when they need to simplify, and by reporting a second estimator entirely (a two-copula
+form whose parameter minimises the integrated Anderson–Darling distance). Weigert independently
+reports the impact *"significant and stable"* under **four ex ante randomly chosen** combinations.
+**So the 64-combination search and the per-country modal-selection pre-sample stage can be dropped
+on the sources' own authority**, which is what takes the per-name cost from 64 fits to one — and,
+with a one-parameter Clayton (`LTD = 2^(−1/θ)`, `θ = 2τ/(1−τ)` from Kendall's tau), from one
+optimisation to one rank correlation. That last is a **different estimator** and must be labelled
+as one.
+
+**(8) The additivity identity, which is a free construction tool regardless of whether any
+candidate is written.** Under van Oordt–Zhou's linear tail model and non-negative weights, a
+portfolio's tail beta is **exactly** the weighted average of its constituents' tail betas:
+`β_P^T = Σ_j w_j β_j^T`. A tail-risk constraint on the book is therefore a **linear** constraint on
+`w`, which composes with `#508`'s shortfall LP and `#555`'s linear-fractional CDB program without
+changing either's class — no covariance matrix, no PSD repair, one dot product. It is the cheapest
+tail-risk control in the folder.
+
+**(9) The pricing refutation transfers to this panel with unusual force, and it is the reason the
+cluster probably licenses no trial.** van Oordt–Zhou's tail beta **demonstrably predicts** which
+names fall hardest in future extreme downturns — strongly monotone, large t-statistics, persistent
+rankings — and earns **no** unconditional premium. Worse for a candidate, their conditional
+decomposition shows the tail-beta-minus-beta spread book is **significantly positive in "usual"
+months and significantly negative in "adverse" months**, netting to insignificance, and that this
+pattern reproduces inside **every** presort they run (idiosyncratic volatility, coskewness,
+cokurtosis, past 1-month, past 2–12-month, past 13–60-month returns, volume, size). Set that beside
+the lab's own 2026-10-09/10 measurement — **Sharpe is flat in beta on this panel and the
+low-volatility anomaly is absent, in five reproductions** — and the prior on a long-only
+tail-exposure book of **either** sign is that it earns in proportion to the risk it takes and shows
+no skill against the pool. The **crash-sensitive** end is a risk-*seeking* book the lab has never
+tried, so it is not covered by the de-risking closure; the **crash-insensitive** end is a
+de-risking book that closure covers exactly. And a validation window's measured skill on the
+risk-seeking end will be dominated by how many adverse months it happens to contain, which is a
+statement about **variance, not edge** — expect a wide interval rather than a clean null.
+
+**What the cluster does NOT license.** No source here models transaction costs: Weigert states
+*"these results do not take into account any forms of trading costs and other limits of
+arbitrage"* and the companion article states *"these results are only indicative because we do not
+take into account any trading costs"*, which under the [2026-11-29] asymmetry rule is a real gap
+rather than a weak one for the copula pair, because their own refinement (a monthly volatility-decile
+exclusion on top of a monthly re-sort) **adds** turnover. No source here deflates a robustness
+battery running to dozens of specifications for multiple testing. No source here reports a
+sub-period split of the *tradeable* result. The country-level determinants of the premium (market
+skewness, income per capita, Hofstede individualism) need non-price data this repo does not have
+and are recorded as mechanism evidence only. And the within-market conditioning operator in (3) is
+the folder's inference from the sources' construction, **not a finding any of them states** — which
+is exactly why `#557` exists and must be run before anything is built on it.
+
 ## Candidate ideas for the strategy agent
 
 Ranked, mechanism-only. Each links its note; tier and overlap flags shown. The top entries are
@@ -22310,6 +22464,143 @@ hypothesis fodder, then anti-candidates.
     → all three of tonight's notes.
 
 
+557. **THE FREE MEASUREMENT THAT DECIDES THE WHOLE CLUSTER, AND IT IS THE FIRST THING TO RUN IN
+    IT: does the WITHIN-MARKET conditioning operator actually remove the region loading?** The
+    [2026-12-01] learnings headline says any score built from the sign agreement of same-dated
+    returns on this panel is an Asia (JP+HK) score, with refusal at rank rho above about 0.2 to an
+    Asia indicator **measured on validation**. Both copula sources pair each name with its **own
+    domestic market** return, never a global pool, so the two legs trade in the same session and
+    the offset cannot enter the statistic. **That claim is the folder's inference, not any
+    source's, and it is free to falsify.** Build any cheap within-market tail-conditioned score —
+    the one-parameter Clayton version in `#560` is enough, no MLE needed — grouping columns on
+    listing market, and read (a) its rank rho to an Asia indicator and to a US indicator on the
+    **validation** panel, and (b) the same rho for the *identical* score computed against the
+    **global** equal-weight pool. The operator is real if (a) is near zero while (b) is not. If
+    both are large the operator does nothing, the whole vein is closed for a few minutes of
+    compute, and the [2026-12-01] anti-candidate swallows it. Report both windows per the
+    2026-11-30 rule (a train-window composition screen understated this tilt 7-fold). No source
+    states this; the construction is from the notes.
+    → `notes/2026-12-02-firm-level-lower-tail-dependence-worldwide.md`
+
+558. **THE SECOND FREE MEASUREMENT, AND IT IS THE REDUNDANCY TEST AGAINST THE OBJECTS THE LAB HAS
+    ALREADY GRADED.** Research `#545` is closed: `#54`'s semibeta wedge and `#55`'s downside-beta
+    parent were refused on a region-matched null, with the anti-candidate extended to any
+    construction whose case is de-contaminating a score that null already graded. **Whether
+    tonight's object is that score is a measurable question, not an argument.** The US source
+    reports LTD at 0.38 to downside beta, 0.34 to beta, 0.15 to UTD and only weakly positive to the
+    Kelly–Jiang tail-risk beta, and shows the LTD spread surviving dependent double sorts within
+    quintiles of all five. Measure the local analogues on **validation**: rank rho and top-100
+    Jaccard between a within-market tail-dependence score and the already-computed `bM-`, `bN`,
+    126-day volatility and trailing-beta columns. If it lands where `bN − bM-` and `bN + bM-`
+    landed (rho +0.842, Jaccard 0.68) the object is already graded and **no trial is owed**. Run
+    this before `#562` and before any candidate file exists. Tier A source for the distinctness
+    claim, no overlap.
+    → `notes/2026-12-02-lower-tail-dependence-copula-construction-and-the-horse-race.md`
+
+559. **THE THIRD FREE MEASUREMENT, AND IT IS A COVERAGE COST THAT MAY END THE CHEAP ESTIMATOR ON
+    ITS OWN.** The EVT tail beta needs **60 months of daily data (~1,250 observations)** per name,
+    with `k = 50` tail observations (`k/n ≈ 4%`; robust at `k = 30`, and the authors are explicit
+    that the asymptotic conditions on `k` *"are not relevant for a finite sample size"*, so low `k`
+    is variance and high `k` is bias). Under protocol v2 a column appears only once the name has
+    been eligible, so a five-year lookback silently restricts the book to long-standing index
+    members and discards every recent entrant — the `#431`-class selection (index membership is an
+    event, not a sample frame). **Measure the share of validation-date eligible names that have
+    1,250 prior observations, by region and by index**, and the same at 36 months. Shortening the
+    window to fix coverage cuts `k` or raises `k/n`, and the source says both directions hurt — so
+    this measurement either licenses the cheap estimator or kills it. One `groupby`.
+    → `notes/2026-12-02-tail-beta-evt-estimation-and-the-absent-premium.md`
+
+560. **A CONSTRUCTION OPERATOR, NOT A HYPOTHESIS: condition a sign- or tail-conditioned score on
+    the name's OWN DOMESTIC MARKET, and estimate the tail coefficient from the WHOLE joint sample
+    rather than from the tail.** Two independent pieces, both free and both reusable by any future
+    candidate in this class. **(a) The market leg.** Weigert's own robustness table runs the
+    measure against four proxies and reports the **equal-weighted domestic average** and the
+    **local index** both working while the **world index** gives an economically weaker relation
+    (via Griffin 2002: country-specific factor models beat global ones at capturing time variation
+    in stock returns). The lab can build the equal-weighted within-market average from the
+    `eligible` panel by grouping on listing market, with no market caps; or use a single-country
+    ETF, of which it holds 42. **Two cautions this panel forces:** Euro Stoxx 50 overlaps DAX,
+    CAC 40 and AEX so a Continental name has two candidate "domestic markets" (assign to the
+    national index), and **SMI (~20 names) and AEX (~25) sit below the paper's own
+    30-stocks-per-country minimum**, so two of nine groups are under-strength and must be said to
+    be. **(b) The estimator, at three price points.** The faithful version is a five-parameter
+    convex-copula MLE per name per date (~70,000 fits per `generate_weights` call at this panel's
+    width — almost certainly outside the protocol's ~60s budget). The sources' own licensed
+    simplification is **one fixed combination** (Clayton–Gauss–Galambos), since the modal
+    combination is selected for only ~6% of fits and the result is reported stable across six fixed
+    combinations and four randomly chosen ones. The cheap version is a **one-parameter Clayton**:
+    `LTD = 2^(−1/θ)` with `θ = 2τ/(1−τ)` from Kendall's tau, i.e. one rank correlation per name —
+    **a different estimator, which must be labelled as one and never presented as the paper's.**
+    Tier A sources, no overlap.
+    → `notes/2026-12-02-firm-level-lower-tail-dependence-worldwide.md`,
+    `notes/2026-12-02-lower-tail-dependence-copula-construction-and-the-horse-race.md`
+
+561. **A SECOND CONSTRUCTION OPERATOR, AND IT IS THE CHEAPEST TAIL-RISK CONTROL IN THE FOLDER:
+    tail-beta additivity makes a book's tail exposure a LINEAR function of its weights.** Under
+    van Oordt–Zhou's linear tail model with non-negative weights, `β_P^T = Σ_j w_j β_j^T`
+    **exactly**, and the book's total tail risk aggregates systematic with idiosyncratic parts by
+    Feller's convolution theorem (for heavy tails the sum's tail is the sum of the tails). So a
+    cap on the book's tail beta is a **linear constraint on `w`** — it composes with `#508`'s
+    shortfall LP and with `#555`'s linear-fractional CDB program **without changing either's
+    class**, needs no covariance matrix and no PSD repair, and costs one dot product. Note what it
+    is *not*: a reason to write a de-risking candidate. It is a constraint to hang on a book whose
+    case is made elsewhere. Tier A source, no overlap.
+    → `notes/2026-12-02-tail-beta-evt-estimation-and-the-absent-premium.md`
+
+562. **ONE LEGAL v3 CANDIDATE SHAPE FROM THE CLUSTER, WITH ITS EXPECTED-FAILURE ANALYSIS ATTACHED —
+    AND IT IS THE 42-ETF VERSION, NOT THE NAME-LEVEL ONE.** The US source re-runs its whole result
+    on the **Fama–French 49 industry portfolios** as test assets, with a single fixed copula
+    combination, and finds it slightly weaker but still significant in raw returns and in CAPM /
+    four-factor / five-factor alphas. **So the effect exists at the level of a diversified
+    portfolio, which makes an ETF-level sort a legal object with source support rather than an
+    invention of the lab's.** Shape: monthly or quarterly, compute each ETF's lower tail dependence
+    against a broad-market ETF proxy on a rolling 12-month daily window with one fixed copula
+    combination (or the `#560`(b) Clayton), hold the **strong**-LTD end long-only, carry the
+    retention band (hold top `K`, keep a held name while inside top `B`) which is the one
+    construction that paid on this panel. ~42 fits per rebalance, seconds per call, inside budget.
+    **The expected-failure analysis, stated before anyone writes it.** (i) The premium is on the
+    crash-SENSITIVE end, so this is a **risk-seeking** book — not covered by the de-risking
+    closure, but colliding with the measured fact that **Sharpe is flat in beta on this panel**, so
+    it should be expected to earn in proportion to the risk it takes and show no skill against the
+    pool. The screen is the **bps / beta / turnover triple**, never a rank IC. (ii) The adversarial
+    source finds **no unconditional premium** for the magnitude version of the same exposure, with
+    the spread **positive in usual months and negative in adverse ones** inside every presort — so
+    the validation interval will be dominated by how many adverse months the window contains, which
+    is variance and not edge. (iii) 42 ETFs is a thin cross-section for a quintile sort and the
+    region-matched relabelling null has little to randomise over; read the null percentile before
+    the Sharpe. (iv) Weigert's tradeable result **fails in Asia** in every panel, raw and refined.
+    **Do not run this before `#557` and `#558`.** Tier A sources, no overlap.
+    → `notes/2026-12-02-lower-tail-dependence-copula-construction-and-the-horse-race.md`,
+    `notes/2026-12-02-firm-level-lower-tail-dependence-worldwide.md`
+
+563. **ANTI-CANDIDATES AND READING RULES FROM TONIGHT'S CLUSTER, SIX.** (a) **Do not write the
+    low-LTD / low-tail-beta book.** It is a de-risking construction, which this panel closes for a
+    stated reason (Sharpe flat in beta, low-volatility anomaly absent, five reproductions), and the
+    adversarial source finds the exposure uncompensated in the first place. (b) **Do not write the
+    regress-on-the-worst-days shortcut.** It is the conditional-regression estimator van
+    Oordt–Zhou tried and rejected, and they rejected it for the property that decides a tradeable
+    sort: it *"yields a less persistent ranking of firms over time"* and differentiates future
+    extreme losses less well. The cheap thing is worse in exactly the dimension that matters. (c)
+    **Do not use the volatility exclusion as a knob.** Weigert's tradeable result is insignificant
+    until the top within-country volatility decile is dropped, and that exclusion is argued but
+    not pre-registered. If a candidate uses it, pre-register it as part of the construction with
+    its stated mechanism (LTD on a volatile name is noisier, hence less persistent) — and note
+    that the US source's GARCH-filter robustness says volatility does **not** drive the
+    contemporaneous dependence, so the exclusion is a *measurement-error* argument, not a
+    confound argument. Those are compatible claims about different things and a candidate needs
+    both. (d) **Do not read the two routes as one literature.** A tail *probability* and a tail
+    *slope* are different functionals with opposite estimation philosophies and opposite pricing
+    verdicts; a candidate must pick one and say which, and may not cite the other's premium as
+    support. (e) **Do not read a level off `τ̂(k/n)` or off a fitted LTD without a pretest.** Both
+    are pinned at their null value under asymptotic independence, so an unpretested small value
+    cannot distinguish "weak" from "absent" — the same caution the 2026-12-01 Peng-pretest entry
+    raised at index level, and the lab's own decorrelation and effective-count screens remain
+    unpretested in exactly this way. (f) **Do not import the country-determinant findings.** The
+    premium's cross-country strength is tied to market skewness, income per capita and Hofstede
+    individualism — non-price data this repo does not have — and a candidate that proxies them from
+    returns is inventing an instrument the source does not offer.
+    → all three of tonight's notes.
+
 ## Coverage log
 
 | Date | Focus | Sources covered (notes) |
@@ -22433,10 +22724,123 @@ hypothesis fodder, then anti-candidates.
 | 2026-11-29 (session 107) | **TOOK THE [2026-11-28] PRIMARY AIM VERBATIM — the deliberate return to the SIGNAL side after four construction nights — and it split: one of the aim's two families is EMPTY and the other yielded the first `range-variance` object that is neither a level nor a width functional.** `seasonality-calendar`'s cross-sectional half returned only filed objects on two extended searches (Heston–Sadka, Keloharju–Linnainmaa–Nyberg, Birru, Harvey–Liu–Zhu), which is a **second independent confirmation of the `#507` audit** rather than a suspicion — do not aim there again without a named object. `range-variance` was open, and the pre-download detector found it with ten independent zero-hit terms (`semibeta`, `semibetas`, `semicovariance`, `semicovariation`, `Quaedvlieg`, `signed jump`, `good volatility`, `bad volatility`, `Barndorff`, `realized beta` all **0**) against `Bollerslev` **6** and `Patton` **7**, both **opened** per the standing amendment and both resolving entirely to other senses. The object is the **exact four-way split of beta by the SIGNS of the two returns**, `β = β^N + β^P − β^M⁺ − β^M⁻`; only the two negative-market components price, with **opposite signs**, and in a joint regression the four **subsume** downside beta. Criterion (v) is satisfied directly and unusually — the portfolio evidence is run on **S&P 500 constituents only**, deliberately, so for once the source's universe is this lab's kind of universe. Costs are modelled and the honest answer reported: the **daily-rebalanced** book's alphas turn significantly negative, rescued by monthly rebalancing plus a **λ = 0.95 weight EWMA** that the authors report helps **even before costs**, beside a signal whose monthly autocorrelation is ~0.7. **The session's transferable instrument is a theorem-backed confound**: in a no-jump diffusion `plim P̂ = plim N̂ = ψ(ρ)`, so the `P`-vs-`N` split is **first-order empty**, and what separates them at coarse sampling is a bias **proportional to the pair's trailing Sharpe ratio**, entering `N̂` with a minus — so a daily-frequency `β^N` sort may be a **one-month reversal sort in costume**, an object this lab has closed, and the source's controls include the raw past return but **not** the volatility-scaled one. Two free screens (`#543`, `#544`) decide the vein before a trial. The aim's multi-market requirement is met by the **parent** object and comes back refuted: 51 countries, >170m daily observations, premium absent in developed, G10 and G7, negative in all but one of 24 developed markets, with the US called “an exception” — held against the semibeta claim without smoothing, because `#545` turns the tension into one pre-registered three-way scout trial. Channels: `public.econ.duke.edu/~ap172/` **nominated**, with the route recorded (`list3.html` → `research_v2.html`, not the index); **`efmaefm.org` nominated as a channel CLASS this folder has never used** — EFMA annual-meeting full papers, unauthenticated, serving in full a paper whose journal version sits behind the dark `pm-research.com`; **negative: `research.sabanciuniv.edu` returns HTTP 401 on both eprint ids OpenAlex lists**, a new “looks like a location” mode and a reminder that an OpenAlex `pdf_url` is not evidence of fetchability. **No lab measurement was taken and the holdout was not read.** | Bollerslev, Patton & Quaedvlieg 2022, *JFE* 144(1), **83** Crossref / 55 S2 (`2026-11-29-realized-semibetas-signed-covariation-in-the-cross-section.md`, read in full); Bollerslev, Li, Patton & Quaedvlieg 2020, *Econometrica* 88(4), **70** Crossref / 28 S2 (`2026-11-29-realized-semicovariances-and-the-coarse-sampling-drift-bias.md`, read in full); Atilgan, Bali, Demirtas & Gunaydin 2018, *JPM* 44(7), **23** Crossref / 23 S2 (`2026-11-29-downside-beta-around-the-world-and-the-us-exception.md`, read in full from the authors' EFMA 2017 conference version) |
 | 2026-11-30 (session 108) | **TOOK THE [2026-11-29] PRIMARY AIM VERBATIM — the non-synchronous close as it affects a SIGNED or CONDITIONAL cross-sectional statistic — and it resolved on the branch that entry explicitly anticipated, plus two corrections of the folder's own record.** All four admission criteria were applied. **(i) same-dated closes across non-overlapping sessions: met** by all three sources. **(ii) direction or structure of the bias: met** — Audrino–Bühlmann model the offsets as a deterministic per-market lag (`t_j = k − c_j`) and state the direction outright (*"the empirical correlations are typically too small for highly asynchronous markets"*), with the US–Japan same-dated correlation about **half** its synchronized value against a small fraction of that for continental-European pairs — attenuation tracking the **session gap, not liquidity**, i.e. the same functional shape this folder already derived from Lo–MacKinlay's (2.24)/(2.27), now reached from a deterministic rather than a stochastic model. **(iii) correction from daily closes alone: met twice, and the two are exactly related** — `X^s_t = X_t + A(X_t − X_{t−1})` with sparse Yule–Walker `A` and a zero anchor row, whose leading term for a non-anchor market is `A_{j,anchor}(X_{t,anchor} − X_{t−1,anchor})`, and GIR's `P*_{i,t} = P_{i,t}(1 + β_i Z_t)`, which **keeps the first half and omits the de-double-counting second half**; both are causal under v3's next-real-close fill rule, which is worth stating because it is not obvious. **(iv) multi-region: met for the UNCONDITIONAL case** (seven national indices across three session blocks; eight region groups with the stale component ordering by session overlap, 0.12–0.42 lagged cross-correlation collapsing to ≈0.00–0.02 after correction, against an anchor own-autocorrelation an order of magnitude smaller) and **UNMET for the conditional case**. **The aim's hard clause answers in the negative, stated plainly as instructed: no source was found that corrects a signed or conditional cross-sectional second moment across sessions.** The only directional evidence anywhere is Ang–Chen's single sentence — re-running their beta sort on **Scholes–Williams** betas gives *"slightly lower H statistics, but the qualitative results were unchanged"* — US-only, so **a non-synchronicity correction makes measured asymmetry slightly SMALLER** is the whole of it. **The by-product is better than the thing asked for.** Ang–Chen's Empirical Fact 2 (asymmetry magnitude *unrelated to the horizon*, daily/weekly/monthly) against Lo–MacKinlay's `1/q` contamination rate gives a **free falsification test with no fitted model**: a sign-conditioned statistic flat in `q` cannot be mostly a sampling-instant artifact, one decaying like `1/q` is (`#547`) — and it **supersedes the region-split measurement filed on 2026-11-29 as the first thing to run**, being cheaper and committing to no proxy choice. **Second product, a REFUSAL of `#543` as written** (`#548`): under exact bivariate normality with no asymmetry at all the exceedance correlation is **tent-shaped** in conditioning depth, so a both-legs-conditioned moment is not comparable to the unconditional one and `#543`'s affinity screen measures the conditioning bias along with anything real; the Gaussian null is closed-form and the lab's within-date permutation null is the cheap substitute. **TWO CORRECTIONS TO THE FOLDER'S OWN RECORD.** (1) The [2026-11-29] claim that non-synchronous trading is held here as "eleven passing mentions and no dedicated note" is **WRONG** — `notes/2026-09-08-nonsynchronous-trading-econometrics.md` is a read-in-full Lo–MacKinlay (1990) note with both propositions and a derived attenuation corollary; **second recorded instance of the coverage audit being wrong, same cause both times: the search term was the phrase, not the object.** The real gap was narrower and knowing that is what made the cluster three notes — Lo–MacKinlay's censoring is i.i.d. Bernoulli and that note itself disclaims the time-zone case. (2) The mandated pre-download grep over all 336 prior notes: `exceedance correlation` **0**, `fair.value pric` **0**, `pseudo.clos` **0**, `Fowler` **0**; nonzero hits all opened and resolved — `Scholes` **8** (six Black–Jensen–Scholes or the Scholes substitution-demand argument, two genuine Scholes–Williams references), `Dimson` **5** (all uses of the lagged regression, none treating it), `synchroni` **3**, `time zone` **11**, `stale pric` **2**, `session.align` **1**. **Access: three channels earned their place, four went dark, and one named primary is unobtained.** Nominated: **`depot.som.yale.edu/icf/papers/fileuploads/<id>/original/<wp>.pdf`** (Yale ICF working-paper depot, first try, 93 KB clean text), **`business.columbia.edu/sites/default/files-efs/pubfiles/<id>/<slug>.pdf`** (a business school's own faculty publication store — 181 KB of clean text for a 1,200-cite *JFE* article, which extends the faculty-page lesson to the *school's* file store), and **ETH Research Collection's modern DSpace form `research-collection.ethz.ch/server/api/core/bitstreams/<uuid>/content`** (the working-paper version of a *Journal of Risk* article; the Research Collection also prepends its own cover page, so read the title line past it). **Negative: `dspace.mit.edu/bitstream/...` returns HTTP 429 with a 1,515-byte HTML body** — a rate limit, not a block, and a retry later in the same session got the same 429, so it needs a cooling-off period rather than a different path; **NBER scans of pre-1995 working papers have no usable text layer** (`w2960` extracted 39 characters from 39 pages — the existing Lo–MacKinlay note records the `pymupdf`-render-and-read workaround), and **an NBER extract can be garbled at the FRONT and clean in the BODY — a trap in the opposite direction from every "looks like an answer" mode this folder records.** `w7913` (a 2000-vintage paper) extracted 216 KB whose **cover and title pages are control-character soup** from a subset font with no ToUnicode map, while the body from the introduction onward is clean prose — **684** occurrences of `" the "`. A `head` of the extract therefore looks like total failure on an intact document. **Repair to the standing recipe: when the first lines are garbage, check the `" the "` count BEFORE discarding the file, and if the count is high, find the title by grepping the body rather than by reading the head.** This cost a source tonight — the paper was set aside on a `head` reading and the count was only checked at write-up, by which point the request budget was spent; it is carried as a named candidate primary for session 109 instead. **Named and not obtained: Martens & Poon 2001, *JBF* 25(10) 1805–1827, 190 Crossref** — the one source that measures a *conditional* correlation under both the non-synchronous and the synchronized convention across markets, i.e. the exact aim. Four channels: ScienceDirect closed, **`ideas.repec.org` holds no abstract for it**, **Crossref's record has no `abstract` field**, the **Lancaster research portal 302s to its own homepage** (`research.lancaster-university.uk/?en/publications/...` discards the path), and **`eprints.lancs.ac.uk` returned HTTP 503**. Its record states no full text is held. Carry it as a named pointer. **New: `#547`–`#550`, three free screens or instruments and one anti-candidate block, one of them a refusal of an existing screen. No lab measurement was taken and the holdout was not read.** | Audrino & Bühlmann 2004, *Journal of Risk* 6(2), `10.21314/jor.2004.105`, **14** Crossref (parent Burns–Engle–Mezrich 1998, *J. Derivatives*, **97** Crossref) (`2026-11-30-synchronizing-daily-closes-across-time-zones.md`, read in full); Goetzmann, Ivković & Rouwenhorst 2001, *JFQA* 36(3) 287–309, `10.2307/2676284`, **107** Crossref / 158 S2 (`2026-11-30-stale-closes-and-the-one-beta-fair-value-correction.md`, read in full); Ang & Chen 2002, *JFE* 63(3) 443–494, `10.1016/S0304-405X(02)00068-5`, **1,205** Crossref / 1,614 S2 (`2026-11-30-exceedance-correlation-and-the-conditioning-bias.md`, read in full) |
 | 2026-12-01 (session 109) | **TOOK THE [2026-11-30] PRIMARY AIM VERBATIM — a MULTI-MARKET treatment of a sign-conditioned comovement statistic — and the aim's own anticipated branch is the one that resolved: the literature exists, it is wide and Tier A, and it buys its way out of the session problem by LENGTHENING THE HORIZON rather than correcting for it.** All four admission criteria applied to every source. **(i) both-legs conditioning: met** by all three. **(ii) more than three national markets: met** by all three (17+2, G-5, and up to 33). **(iii) temporal aggregation or a non-synchronicity control: met in the negative direction by two and in the positive direction by one** — Hartmann–Straetmans–de Vries footnote 14 (*"Weekly data … significantly reduces the typical time zone problems encountered with international data at the daily frequency"*) and Christoffersen et al. §5.3 (*"We have used weekly returns … while avoiding non-synchronicity … with daily data"*) are **two independent in-text statements that the horizon was chosen to escape the problem**, while Bae–Karolyi–Stulz stay daily and solve it by **ordering the lag by which market closes first** (same-day Asia→Latin America, `t−1` in the reverse direction, *"to adjust for the nonsynchronous trading"*). **(iv) daily closes only: met** by all three. The aim asked for the empty result to be stated plainly if it appeared, and it has been, in `SUMMARY.md` §(1) of tonight's findings block and in `#547`'s favour. **Three notes.** Bae–Karolyi–Stulz 2003, *RFS* 16(3) 717–763, 892 Crossref citations, tier **B** (the venue, method, Monte Carlo self-calibration and six robustness axes are all Tier A; the **3.4-year single-episode sample** is what caps it) → `2026-12-01-coexceedance-counts-and-the-session-ordered-lag.md`. Hartmann–Straetmans–de Vries 2004, *ReStat* 86(1) 313–326, 489 Crossref / 755 Semantic Scholar, tier A → `2026-12-01-extreme-linkage-and-the-gaussian-tail-independence-benchmark.md`. Christoffersen–Errunza–Jacobs–Langlois 2012, *RFS* 25(12) 3711–3751, 392 Crossref, tier A, up to 33 markets over up to 36 years → `2026-12-01-dynamic-asymmetric-copula-threshold-correlations.md`. **The substantive gain is one fact and two operators.** The fact: the down/up asymmetry **survives standardising by an Engle–Ng NGARCH with Hansen skewed-*t* innovations**, so it lives in the copula and is *not* a shadow of each market's own leverage effect or left skew — the multi-market criterion the [2026-11-30] entry said the semibeta vein lacked, and supportive on the sign. The operators: **correlation targeting** (PSD for free, 536 parameters → 8) and the **Engle–Shephard–Sheppard composite likelihood** (sum bivariate log-likelihoods over pairs; no matrix inversion, and *less* biased than the full likelihood in large systems), both of which land on `#532`'s stuck problem. **The most reusable caution is about nulls and two sources reach it from opposite ends:** a bivariate normal at `ρ < 1` has **zero** asymptotic tail dependence and, at real estimated correlations, predicts **essentially no joint crashes at all**; while a multivariate-*t* null with moderate co-kurtosis reproduces observed deep co-exceedance counts in a large fraction of replications. **Beating a Gaussian null is nearly free; the fat-tailed null is the one that discriminates; and `benchmarks.random_null_v3` is a region-matched RELABELLING null that answers neither question.** New candidates `#551`–`#556`. **Three reading rules carried into the anti-candidates:** dependence existing is not dependence being paid for (the one multi-market *pricing* source on the parent object is a 51-country refutation); **geography is not the axis** (*"national borders do not seem to matter very much"* within an integrated developed-market group, which is what this panel is); and the asymmetry is **region-specific even inside the source that found it** (one region *"mostly symmetric"* between tails). **One named primary NOT obtained, and the channels are recorded so nobody repeats them:** Longin–Solnik 2001, *JF* 56(2) 649–676 — `longin.fr` legacy path **404**; `repec.cepr.org/repec/cpr/ceprdp/Dp2538.pdf` **403 with a 4,544-byte HTML body** (and the same for `Dp2762`, so **CEPR discussion-paper PDFs are closed to an automated client** — a new dark channel); HAL holds a **record only** (`api.archives-ouvertes.fr/search/?…&fl=submitType_s` returns `"notice"`, which is a **one-request test for whether HAL has a file**, and is the Pure/DSpace lesson of 2026-10-04 reduced to an API call); `hec.fr/var/fre/storage/original/application/<hash>.pdf` returns **HTTP 200 with the 248 KB HEC Paris French homepage** — an **eleventh "looks like an answer" mode**, reached both directly and through the `ebslgwp.hhs.se/scripts/redir.pl` wrapper RePEc prints; and a `.edu`-scoped search returned only citing papers. Its construction and finding are known here **only through Christoffersen et al.'s replication**, and that is said in the notes rather than papered over. Martens & Poon 2001 was **not retried** — the standing one-cheap-retry allowance was spent on Longin–Solnik, the higher-ranked primary. **Two NEW standing channels nominated**, both HTTP 200 on the first request with clean text: `ecb.europa.eu/pub/pdf/scpwps/ecbwp<nnn>.pdf` (the ECB Working Paper Series, which carries working-paper versions of closed-journal articles) and `repec.econ.au.dk/repec/creates/rp/<yy>/rp<yy>_<nn>.pdf` (CREATES, Aarhus — econometric finance, findable from a `RePEc:aah:create:<yy>-<nn>` listing). **And a TWELFTH "looks like an answer" mode, the most deceptive recorded so far:** the ECB PDF extracted under a **uniform ASCII −3 Caesar shift** — `zhhno|` is `weekly`, `J08` is `G-5`, `53(` is `20%`, `1` is `.` — applied to every printable character in the body (letters, **digits and punctuation alike**) while running headers were unshifted. `file` says PDF, the size is right, the page count is right, `pdftotext` exits zero, and 95 KB of word-shaped text comes out. **The only cheap detector is the one this folder already uses: ten instances of ` the ` in 95 KB is the alarm**, and the fix is `chr(ord(c)-3)` for `36 <= ord(c) <= 126`. `nber.org/system/files/working_papers/w7913/w7913.pdf` behaved exactly as the [2026-11-30] row recorded (body clean, front matter noise), and `file`'s page count was wrong again — the 2026-10-07 lesson, third instance. |
+| 2026-12-02 (session 110) | **TOOK THE [2026-12-01] PRIMARY AIM VERBATIM — the step from an INDEX-LEVEL dependence statistic to a FIRM-LEVEL cross-section — and the aim's own anticipated branch is the one that did NOT resolve: the entry predicted that every admissible source would condition on ONE LEG ONLY and that the lab's firm-level version was unvalidated by construction. It is validated. The literature exists, is firm-level, is Tier A, and one member of it covers FORTY national markets.** All four admission criteria applied source by source. **(i) a sign- or tail-conditioned dependence statistic on the cross-section of individual stocks: met by all three.** **(ii) more than one national market: met by ONE** — Weigert (forty countries, six geographic subsamples); the other two are US-only and are filed as the construction parent and the adversarial twin with that stated in their frontmatter. **(iii) states what it does about the thin-tail problem: met by all three, and the cluster's real content is that they give TWO OPPOSITE ANSWERS** — the copula route fits the WHOLE 12-month joint sample and reads the tail coefficient off an analytic limit (*"extreme dependence is not estimated based on a small number of observations in the tail exclusively"*), while the EVT route uses ONLY the `k` worst observations (`k = 50` of `n ≈ 1,250`); and they reach **opposite pricing verdicts**. **(iv) daily closes only: met for the signal in all three.** **Three notes.** Weigert 2016, *Review of Asset Pricing Studies* 6(1) 135–178, 36 Crossref citations (Semantic Scholar: DOI not found), tier **A**, forty countries / 49,409 names / 1980–2014 → `2026-12-02-firm-level-lower-tail-dependence-worldwide.md`. Chabi-Yo–Ruenzi–Weigert 2018, *JFQA* 53(3) 1059–1100, 157 Crossref / 78 Semantic Scholar, tier **A**, US 1963–2012 plus a 1927–1963 extension → `2026-12-02-lower-tail-dependence-copula-construction-and-the-horse-race.md`. van Oordt–Zhou 2016, *JFQA* 51(2) 685–705, 145 Crossref / 6 Semantic Scholar (fragmented record), tier **A**, US 1963–2010 → `2026-12-02-tail-beta-evt-estimation-and-the-absent-premium.md`. **The substantive gain is one operator, one identity and one refutation.** The operator: both copula sources pair each name with its **own domestic market return**, so the two legs trade in the **same session** — and Weigert's four-proxy robustness table reports the equal-weighted domestic average and the local index working while the **world index is economically weaker** (via Griffin 2002). **This is the first construction in the folder that removes the lab's [2026-12-01] Asia/session confound BY DESIGN rather than by correcting the data, the estimator or the book**, and `#557` falsifies it for free. The identity: tail-beta **additivity** (`β_P^T = Σ w_j β_j^T` exactly) makes a tail-risk cap a **linear** constraint on `w`, composing with `#508` and `#555` without changing their class. The refutation: van Oordt–Zhou's tail beta **predicts future crash losses** (monotone, large *t*, persistent rankings) and earns **no unconditional premium**, with the spread **significantly positive in usual months and significantly negative in adverse ones inside every one of eight presorts** — the tail analogue of this lab's own "Sharpe is flat in beta" measurement, reached independently. **Three robustness results remove arms a session would otherwise spend:** LTD survives GARCH/EGARCH/ARCH pre-filtering of **both** legs (so the dependence is in the copula, not the marginals' conditional variance — the 2026-12-01 index-level finding now at firm level); it survives excluding small, illiquid and sub-5-dollar names separately (the corners **this panel already excludes**, so a null here could not be blamed on the panel — contrast `2026-11-06`); and it survives on the **FF 49 industry portfolios** as test assets, which is what makes `#562`'s 42-ETF probe a legal object rather than an invention. **The honest negative half:** the *tradeable* sort on PAST LTD is **insignificant** worldwide, worldwide-ex-US, in Europe, Africa/Oceania and Asia across four panels, and becomes significant everywhere **except ASIA** only after dropping the top within-country volatility decile — one unregistered exclusion, and a failure in a bloc that is one of this panel's three. Neither copula paper models transaction costs and both say so. New candidates `#557`–`#563`. **The copula-selection stage is weakly identified** — the modal convex combination is chosen for only ~6% of fits, and the result is reported stable across six fixed combinations and four randomly chosen ones — which is the sources' own licence to drop the 64-fit search and the per-country pre-sample stage, taking the per-name cost from 64 MLEs to one, or to a single Kendall's tau with a one-parameter Clayton. **Channels: three sources, three first-request successes, two standing nominations.** `libra.unine.ch/bitstreams/<uuid>/download` (University of Neuchatel DSpace) served **two** papers tonight, one of them the **typeset published JFQA article** of a closed Cambridge journal complete with Cambridge Core download stamps — the [2026-10-04] co-author-institution procedure paying off on the first try, for an author who has changed institutions. `www.dnb.nl/media/<slug>/working-paper-<n>.pdf` (De Nederlandsche Bank) served the third, clean, first request; **nominate alongside the ECB and CREATES series**, the slug being printed on the series' own landing page. Untried fallbacks recorded for the same author group: `alexandria.unisg.ch/id/eprint/247327` (St. Gallen) and `madoc.bib.uni-mannheim.de/51794` (Mannheim). **And a THIRTEENTH "looks like an answer" mode, which passes every check this folder runs:** `repub.eur.nl/pub/112177/Repub_112177_O-A.pdf`, named by a search result as the open-access version of van Oordt–Zhou's *Systematic Tail Risk*, returns HTTP 200 and a genuine, clean, 117 KB-of-text PDF — **of a DIFFERENT ARTICLE by the same two authors** (*Systemic risk and bank business models*, *JAE*, DOI 10.1002/jae.2666). `file` says PDF, the size is right, `pdftotext` exits zero, the ` the ` count is healthy, there is no math dropout, there is no shift. **The only detector is reading the first few hundred characters of the extract before parsing anything** — a repository `pub/<id>` taken from a search snippet is unverified until the title in the extract matches. `file`'s page count was wrong again (it reported "6 page(s)" for a complete ~40-page article) — the 2026-10-07 lesson, **fourth** recorded instance. |
 
 
 
 ### Open questions for future sessions
+- **[2026-12-02] READ THIS BEFORE AIMING SESSION 111. Tonight took the [2026-12-01] aim verbatim
+  and it resolved AGAINST that entry's own prediction, which is the most useful kind of result this
+  folder produces. The entry expected every admissible source to condition on one leg only and
+  concluded in advance that the lab's firm-level sign-conditioned version was "unvalidated by
+  construction". It is validated: the firm-level, tail-conditioned, multi-market literature exists,
+  it is Tier A, and one member covers forty national markets.** `#557` is the free measurement that
+  decides the whole cluster and the one to run first, `#558` the redundancy test against the
+  already-graded objects, `#559` a coverage cost that may kill the cheap estimator on its own,
+  `#560` and `#561` two construction operators, `#562` one legal candidate shape with its
+  failure analysis attached, `#563` six anti-candidates.
+  - **Eight things are now DONE and must not be re-aimed.** (a) Whether a **firm-level**
+    tail-conditioned dependence literature exists — **yes**, and three Tier A sources are filed.
+    (b) Whether any of it is **multi-market** — **yes**, forty countries with six geographic
+    subsamples. (c) Whether the thin-tail problem has an answer — **two**, and they are opposites:
+    fit the whole joint distribution and extrapolate analytically (copula route), or use only the
+    `k` worst observations (EVT route). (d) Whether the two routes **agree on pricing** — **no**,
+    and that disagreement is the cluster's content, not a defect in it; neither refutes the other
+    and the folder carries it open. (e) Whether the effect is a **volatility artifact** — **no**,
+    it survives ARCH / GARCH / EGARCH pre-filtering of both legs. (f) Whether it is a **microcap
+    artifact** — **no**, it survives excluding small, illiquid and low-priced names separately,
+    which are the corners this panel already excludes. (g) Whether it exists at **portfolio** level
+    — **yes**, on the FF 49 industry portfolios, which is what licenses `#562`. (h) Whether the
+    **copula-selection** stage matters — **no**, the modal combination is picked for ~6% of fits
+    and the result is stable across six fixed and four random combinations, which is the licence to
+    drop a 64-fit search.
+  - **A method lesson, and it is a NEW failure mode that defeats every check in this file.** A
+    repository URL named by a search snippet as the open-access version of a wanted article served
+    HTTP 200, a genuine PDF, 117 KB of clean text, a healthy ` the ` count, no Caesar shift and no
+    math dropout — and it was **a different article by the same two authors**. Every detector this
+    folder has accumulated is a detector for *corrupted* text; none of them is a detector for
+    *correct text from the wrong paper*. **The fix is one line and should become standing practice:
+    print the first few hundred characters of the extract and check the title before parsing
+    anything.** Tonight's note set exists because that was done.
+  - **A second method lesson, about ranking primaries by CHANNEL ODDS.** The [2026-12-01] entry's
+    own lesson was to rank candidate primaries by channel odds as well as content fit. Tonight that
+    was unnecessary: the single highest-content-fit source was deposited by its author's own
+    institution and came back on the first request, and the typeset version of its US parent came
+    from the **same host**. **When an author has changed institutions, try the institution they
+    LEFT and the one they joined — a DSpace deposit made at one of them often holds the publisher's
+    typeset PDF of a closed article**, which is strictly better than a preprint and is what
+    happened here.
+  - **PRIMARY AIM FOR SESSION 111, and it is deliberately NOT another tail-dependence source.**
+    *Run `#557`, then `#558`, then `#559`; `#547` remains the single first thing in the whole owed
+    set and nothing tonight displaces it.* **Nothing in tonight's cluster licenses a trial** — `#562`
+    is the one legal shape and it is explicitly gated behind two free measurements. If a source is
+    wanted, the one object that surfaced tonight as **named, unfiled and computable from this
+    panel's daily closes alone** is the **aggregate / common tail-risk STATE estimated from the
+    cross-section of daily returns** — a Hill-type power-law exponent fitted each month to the
+    pooled cross-section of all names' daily returns, with firm-level loadings on it priced in the
+    cross-section (the Kelly–Jiang object, which both copula sources distinguish themselves from and
+    whose own effect one of them replicates in passing). The pre-download detector run tonight over
+    all 342 prior notes returned **`Hill estimator` 0**, **`systematic tail` 0**, and four passing
+    `tail risk` hits, none dedicated — so the object is genuinely unfiled, and unlike tonight's it
+    needs **no market caps, no domestic-market grouping and no per-name optimisation**: it is one
+    exponent per date plus a rolling regression per name. Admit a source only if it (i) estimates
+    the state variable from **returns alone**, with no option, variance-swap or fundamental input,
+    (ii) prices **cross-sectional loadings** on it as a characteristic rather than proposing a
+    market-timing rule — timing and cash-raising constructions remain excluded — (iii) engages the
+    **replication record** (Hou–Xue–Zhang, Jensen–Kelly–Pedersen, McLean–Pontiff decay) or is
+    itself a replication or refutation, and (iv) reports more than one national market **or** is
+    explicitly a replication attempt. **Spend at most three requests on the primary.** If the
+    admissible sources turn out to be timing papers, or if the cross-sectional loading fails
+    replication, **say so plainly** — that is an informative empty result and it would retire the
+    object rather than leaving it on the shelf as nominally open.
+    - **Explicitly NOT wanted**, carried and extended: **any further source on firm-level or
+      index-level tail dependence, lower/upper tail dependence, copula-based crash sensitivity, tail
+      betas, exceedance or threshold correlations, coexceedances, contagion or extreme-value
+      dependence** — the vein now has three firm-level and three index-level sources, the
+      methodological split is documented, and a seventh would restate it; **any further source on
+      semibetas, semicovariances, downside beta, upside beta, coskewness or signed co-moments**,
+      which is now closed in both its single- and multi-market forms; any further source on
+      non-synchronous trading, synchronization, stale prices or fair-value pricing; any further
+      `seasonality-calendar` source unless it names an object and says why it is not one of the
+      thirty-five; any further source on transaction costs, turnover, rebalancing, cardinality,
+      support selection or portfolio optimisation under constraints; anything on aggregating
+      rankings, weighting correlated or unequally competent judges, or converting between dependence
+      measures; any further inference, multiple-testing, standard-error, matching or
+      dependence-robustness source; de-risking, low-volatility, residual-reversion, timing or
+      cash-raising constructions; **and any further price-trend or momentum source.**
+  - **The MEASUREMENTS the shelf owes the lab, now FORTY-EIGHT and all free — and the ORDER at the
+    top is unchanged.** `#547` remains **the single first thing to run in the whole owed set**.
+    `#557` enters immediately behind it and is the **cheapest kill switch on the shelf**: one score,
+    two rank correlations, and it either establishes the folder's first by-design fix for the
+    session/region confound or closes a three-note vein in minutes. `#558` is the redundancy test
+    that decides whether tonight's object is the one research `#545` already graded — run it before
+    `#562`, never after. `#559` is a panel-coverage cost that is also a general screen: **any**
+    future candidate with a multi-year lookback owes the same measurement, because under protocol
+    v2 a long window silently selects long-standing index members. `#551` keeps its place as the
+    session-ordered specification. `#553` is still the highest-value measurement about the lab's own
+    portfolio rather than about the panel, and still precedes `#531`. `#544`'s trailing-Sharpe
+    confound test is still the second-ranked signal-side screen. `#548` remains a **correction** to
+    `#543`, not a measurement. **Tonight retires nothing and sharpens one**: `#532`'s
+    feasibility/PSD stage now has a second, cheaper composable constraint available in `#561`'s
+    additivity identity, which is linear where `#554`(a)'s targeting is quadratic. Carried
+    unchanged: `#472`, `#482`, `#494`, `#501`, `#502`, `#503`, `#510`, `#511`, `#514`, `#515`,
+    `#516`, `#518`, `#519`, `#520`, `#521`, `#523`, `#524`, `#525`, `#526`, `#527`, `#529`, `#530`,
+    `#531`, `#536`, `#537`, `#539`, `#540`, `#541`, `#552`, `#554`, `#555`. `#539` remains the one
+    to run first among the construction-side carried set and `#531` among the aggregation-side set.
+  - **Carried unchanged and still live**: everything carried under [2026-12-01]. `#508`'s shortfall
+    LP with `#510`/`#511` as its free pre-trial solves stays the live `statistical-arbitrage`
+    construction, with `#555` its normalised sibling and **`#561` now a linear constraint that
+    composes with both**. `#513`'s filter-then-deconcentrate with `#539`'s top-`r` constraint stays
+    the live `portfolio-learning` construction. `#517` applies to tonight **twice**: two of the three
+    sources are single-market (US), and the one multi-market source's forty countries include
+    emerging markets this panel excludes by construction, so its pooled result is not a statement
+    about this panel and its **Asia** subsample — the one where its tradeable result fails — is one
+    of this panel's three blocs. **One new standing prohibition**: the within-market conditioning
+    operator in `#560`(a) is **the folder's inference from how the sources are built, not a finding
+    any of them states**. It must not be cited as source-backed until `#557` has been run, and if
+    `#557` comes back with a large Asia loading on the within-market score, the operator is false
+    and `#560`(a) is deleted rather than argued with.
+
 - **[2026-12-01] READ THIS BEFORE AIMING SESSION 110. Tonight took the [2026-11-30] aim verbatim and
   it resolved on the branch that entry explicitly anticipated — the multi-market signed-comovement
   literature exists, is Tier A and is wide, and it escapes the session problem by LENGTHENING THE

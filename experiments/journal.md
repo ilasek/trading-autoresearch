@@ -35583,3 +35583,5 @@ performance expectation was imported from the folder into any hypothesis or less
 
 **Verdicts:** GATE_FAIL `lv_illiq_quota_maintained`; SCOUT `pt_oldhalf_overlap6_typequota`;
 GATE_FAIL `pt_lowvol_gk_peertypequota`.
+
+## Research session — 2026-12-02 (learning agent): 3 notes added, see research/SUMMARY.md
