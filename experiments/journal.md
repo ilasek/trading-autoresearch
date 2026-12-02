@@ -35274,3 +35274,33 @@ lab's own measurement.
 **Verdicts:** GATE_FAIL `sl_micro_span_signs`.
 
 ## Research session — 2026-12-01 (learning agent): 3 notes added, see research/SUMMARY.md
+## 2026-12-02T00:28:03+00:00 — lv_illiq_quota_maintained — **GATE_FAIL**
+- Candidate: `strategies/candidates/lv_illiq_quota_maintained.py` (family: liquidity-volume, track: scout, trial #0)
+- Hypothesis: Replacing ONLY the addition step of lv_illiq_peer_neutral_band's retention band -- so that each month the excess is released from the peer groups holding it and the vacancies are filled from inside the band in the groups below quota, every other node byte-identical -- LOWERS validation skill by about 0.088, from the parent's -0.052 to about -0.14, while leaving its selection term (skill minus the gap between its own null's median and the pool) unchanged to within 0.03; because a band that keeps 97.1 of 100 names a month makes the book a multi-year moving average of the compositions its quota used to target, the eligible pool's US-stock share falls 67% to 47% as the eight non-US indices join in 2009, and the resulting +22.3pp US-stock overweight is a geography bet the region-matched null inherits and the equal-weight pool does not -- measured holdings-only before the run at +0.2229 US-stock for the parent against +0.0311 for this book, at 100.0 positions each and a name-churn rise of only 0.35x to 0.43x a year.
+- Verdict: GATE_FAIL — validation sharpe 0.240 <= the random-selection null's 90% quantile 0.415 (median 0.343; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.57, ann_ret +11.2%, maxDD -59.1%, turnover 1.0x, skill vs pool +0.05
+- Validation: sharpe +0.24, ann_ret +4.7%, maxDD -45.0%, turnover 1.5x, skill vs pool -0.10
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation -0.10, 90% CI [-0.27, +0.06]; at 2x costs -0.11; with a 30% delisting haircut -0.10; train +0.05 (1997-2008 -0.04, 2009-2017 +0.06)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 2% percentile of 200 random-selection replicas (median +0.34, 90% +0.41); equal-weight eligible pool +0.34, information ratio vs it -0.12
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: **THE PRE-REGISTERED FORECAST LANDS TO 0.009 AND THE BOOK'S OWN NULL MEDIAN
+  COLLAPSES ONTO THE POOL.** Pre-registered before the run (P1'): the 2026-12-01 three-term
+  fit, applied to a holdings-only composition change on a book outside its fitting sample,
+  forecast `d(null_median - pool)` = 0.457*(-0.1918) + 0.414*(-0.0014) - 0.01048*(+0.16) =
+  **-0.0899**. Measured **-0.0810**; residual **+0.0089**, inside the fit's own residual sd
+  (0.0213) and a fifth of the one-term all-54 sd (0.0431). P3' (skill falls) lands too:
+  -0.052 -> **-0.097**, the parent's apparent respectability being a +22.3pp US-stock
+  overweight the region-matched null inherits and the equal-weight pool does not.
+  **The sharpest number is not in the pre-registration: once the book is composition-matched
+  its own null median is +0.343 against the pool's +0.337, a gap of +0.006 against the
+  parent's +0.087.** So `null_median - pool` is a composition-and-cost statistic that
+  VANISHES for a matched, cheap book — which means for a properly constructed candidate
+  `selection` and `skill` are the same number, and the whole gap between them is a
+  construction defect being reported as a statistic. **P2' misses, narrowly and with a
+  sign: `d(selection)` = +0.036** against a pre-registered band of +-0.03. Selection is
+  therefore NOT strictly invariant to the operator — releasing the drifted surplus picks
+  slightly better names within region, so part of the parent's -0.139 selection was the
+  drift as well. Reported as a miss. The verdict is unchanged in substance (1st -> 2nd
+  percentile of its own null, train skill +0.084 -> +0.051 with 2009-2017 halving
+  +0.114 -> +0.056), so nothing here rescues Amihud: the object of the trial was the
+  construction law, which bears on every banded book in this lab, and the law held.
