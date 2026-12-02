@@ -10189,3 +10189,144 @@ across experiments; prune entries that later evidence contradicts.
   record, not a field of `validation`.** The 2026-11-18 entry says "every scored v3 trial stores
   both `skill` and its paired block-bootstrap `skill_se`" without saying where, and reading it off
   `validation` returns it for 0 of 54 records.
+
+- **[Measured 2026-12-02, nightly — trials #57/#58/#59, three one-node arms; THE HEADLINE, AND IT
+  SPLITS THE 2026-12-01 DECOMPOSITION INTO A FORECASTABLE HALF AND A USELESS ONE] `skill =
+  selection + (null_median − pool)` IS ADDITIVE IN THE GAP TERM AND THE GAP TERM IS PREDICTABLE TO
+  ±0.006; THE SELECTION TERM IS NOT A PROPERTY OF THE SCORE AND CANCELS 40–50% OF EVERY COMPOSITION
+  CORRECTION.** Three arms, each changing exactly one quota node of a recorded book, each with its
+  forecast written into the candidate file before the run:
+
+      arm  book                        d(d_us)  forecast d(gap)  measured  resid   d(select)  d(skill)
+       1   lv_illiq_quota_maintained   −0.192       −0.0854       −0.0810   +0.004   **+0.036**  −0.045
+       2   pt_oldhalf_..._typequota    +0.070       +0.0113       +0.0000   −0.011     −0.001    −0.001
+       3   pt_lowvol_gk_peertypequota  +0.262       +0.1144       +0.1170   +0.003   **−0.058**  +0.059
+
+  Mean |residual| on the gap **0.006** over a 45pp swap range. But selection moved **+0.036 and
+  −0.058 on the two large swaps — opposite directions, mean |move| 0.047, eight times the gap
+  model's error** — and in all three arms it moves *against* the gap change, cancelling **37% / — /
+  50%**. Mechanism: matching a book's region mix to the pool means taking worse-ranked names where
+  it was under-represented, and the ranking depth given up is worth about half the composition gain.
+  **Rule to carry: a composition term may be quoted as an ATTRIBUTION and must be HALVED before it
+  is quoted as an expected gain.** This retires the 2026-12-01 handover's idea (i) in the form it
+  was proposed, while confirming the fit it was built on. *Anti-candidate travelling with this
+  entry: a fourth point on the composition-offset curve inside `price-trend` or
+  `liquidity-volume`, and any candidate whose case is a composition correction quoted at full
+  size.*
+
+- **[Measured 2026-12-02, nightly — FREE, holdings only; THE CONSTRUCTION LAW, AND IT BEARS ON EVERY
+  BANDED BOOK IN THIS LAB] A RETENTION BAND DISCARDS THE QUOTA ITS OWN SELECTOR ENFORCES, AND THE
+  DRIFT SCALES WITH THE HOLDING PERIOD RATHER THAN WITH THE BAND'S WIDTH.** `peer_quota_select`
+  enforces a per-date pool-proportional quota and a band then throws it away: the book is
+  `keep ∪ additions`, not the quota'd `target`. On `lv_illiq_peer_neutral_band`, at a 97.1-of-100
+  monthly keep rate:
+
+      split                  per-date quota `target`   realised book   additions
+      train 1997-2017             −0.024 US-stock         +0.068      2.4 names
+      validation 2018-2023        **+0.029**              **+0.220**  2.9 names
+
+  The quota is neutral on BOTH splits and the additions are nearly neutral too, so the +0.220 is
+  neither: it is **inventory drift**. A 3%-a-month book is a multi-year moving average of the
+  compositions its quota used to target, and this panel's benchmark moves under it — the eligible
+  pool's US-stock share falls **67% → 47%** as the eight non-US indices join in 2009.
+  **The law is identified by its negation**: `pt_oldhalf_overlap6`, whose inventory is six
+  six-month sleeves, sits within **+0.009** of its own quota on both axes. So a band's effective
+  holding period is not its width — at a 97% keep rate the surviving names are selected to keep
+  surviving — and **a book's composition must be checked on the split it will be judged on, not on
+  train**: the parent's own docstring reports "79% US against the pool's 76%", which is true on
+  train and understates the validation gap by 15pp. `strategies/lib/quota_maintain.py` is the
+  repair (release the excess from the over-quota groups, fill from inside the band in the
+  under-quota ones; +0.223 → +0.031 for a name-churn rise of 0.35x → 0.43x/yr). **Screen to carry:
+  print a candidate's US-stock and ETF share against the pool's, on BOTH splits, for any book with
+  a retention band or any inventory held longer than a quarter.**
+
+- **[Measured 2026-12-02, nightly — FREE, holdings only; DISCHARGES THE 2026-12-01 HANDOVER'S IDEA
+  (ii) AND CORRECTS ONE OF ITS COEFFICIENTS] THE THREE-TERM COMPOSITION FIT REPLICATES ON ALL 54
+  BOOKS AND IMPROVES; ITS ETF COEFFICIENT WAS INFLATED 1.5x BY THE SELECTED SAMPLE.**
+
+      (null_median − pool) ~ ...                  n = 54, unselected        n = 24, selected
+        turnover only                 R2 0.684 sd 0.0431 turn −0.01048    R2 0.256 turn −0.00785
+        turnover + US-STOCK + ETF     R2 0.897 sd 0.0251 turn −0.01144    R2 0.857 turn −0.01117
+                                               d_us  +0.43429 (t +10.1)        d_us  +0.457
+                                               d_etf +0.27044 (t  +7.5)        d_etf +0.414
+
+  Turnover and US-stock transport; `d_etf` does not, because the selected sample contained a
+  100%-ETF book. **A suspicion recorded earlier in the same session — that the two composition
+  terms were sample-selection distortions of the turnover coefficient — is wrong and is recorded as
+  wrong.** Census over all 54: the composition term in skill units exceeds 0.05 on **7** books and
+  0.02 on **20**, mean |term| 0.022, max 0.141; only **9 of 54** books are matched to within 2pp on
+  both axes. The handover's "exactly three books carry a real tilt" was its selected sample
+  speaking. **And the deflating half, which closes the question the handover opened:**
+  `spearman(skill, composition-free skill)` over 54 is **+0.925** with the top four unchanged — the
+  channel is large per book and **does not reorder the board**. Largest two re-attributions:
+  `rv_semibeta_wedge_volquota` +0.024 → −0.117, `pt_lowvol_gk_typequota` −0.036 → +0.078 (arm 3
+  delivered +0.023 of that, the offset above eating the rest).
+
+- **[Measured 2026-12-02, nightly — trial #58, THE CLEANEST MATCHED PAIR IN THE v3 RECORD] THE BOARD
+  LEAD IS A STOCK-SELECTION CLAIM, NOT AN ETF EFFECT, AND A PEER QUOTA DOES NOT CONTROL INSTRUMENT
+  TYPE.** The lead held **11.4%** of its book in the 42 ETFs against an eligible pool at 4.4%, and
+  2026-11-16 records that `random_null_v3` draws ETF replicas from all eligible ETFs **without
+  inheriting a book's asset-class mix** — filed and never tested. Adding the type axis to its quota
+  cells (ETF +0.0707 → +0.0005, US-stock −0.0674 → +0.0027, name churn 0.60x → 0.60x **unchanged**)
+  moves skill −0.001, selection −0.001, its own null median **+0.0000**, 2×-cost skill +0.0000,
+  train skill −0.001, both train sub-periods ≤0.002, at an unchanged **100th percentile**.
+  **Mechanism, and it is why the handover's +0.031 was a double count**: the lead's US-stock deficit
+  and ETF surplus are equal and opposite, so the peer quota IS region-neutral and simply does not
+  say whether a US slot is filled by a US stock or a US-listed ETF. A hypothesis of mine that the
+  tilt was quota mass dropped by `peer_quota_select`'s `n < 1` rule is **refuted**: largest-remainder
+  allotment gives the identical tilt (−0.074 vs −0.074) and coarsening the cells makes it worse
+  (−0.123). **Rule: (peer × type) is the minimum quota for a mixed stock/ETF panel; peer alone
+  controls geography and nothing else.** Cite `pt_oldhalf_overlap6_typequota`, not the parent: same
+  bet, one confound gone.
+
+- **[Measured 2026-12-02, nightly — FREE, from stored returns; THE NIGHT'S MOST CONSEQUENTIAL NUMBER
+  AND IT INVERTS THE 2026-12-01 READING OF `#28`] THE WHOLE TOP OF THE v3 BOARD IS ONE CALENDAR
+  YEAR, AND `#389`'s ex-best-12-MONTHS STATISTIC CANNOT BE RUN ON VALIDATION AT ALL.** The handover
+  called ex-best-12m on `#28` "the decisive free test". It is not decisive and cannot be: at n = 72
+  months, 12 months is a **sixth** of the sample and the statistic is a ratio by a denominator that
+  is itself insignificant, so **every** object reads deeply negative (board lead −155%; its own
+  bootstrap 90% interval on the K=5 share is **[−344%, +370%]**). The instrument's threshold is a
+  function of sample length and the train version worked at n = 166 with t +2.66. Rescaled to drift
+  by **calendar year**, it discriminates sharply:
+
+      object                          2018  2019  2020  2021  2022  2023  TOTAL  ex-2022
+      pt_oldhalf_overlap6              +66  −282  −675  +519 +1522   +83  +1232   **−290**
+      pt_oldhalf_overlap6_typequota    +81  −253  −580  +574 +1510   +85  +1417    **−93**
+      pt_oldhalf_sync6                  −4  −349  −449  +430 +1385   +48  +1060   **−325**
+      pt_old_half_ex_phase6_control   +358  −556  −117  +259 +1134  −257   +822   **−312**
+      pt_decade_old_half_depth_neut    −16  −582  −423  +476 +1127  +192   +774   **−353**
+      sl_micro_span_masked            +326   −78  +264  +227  −207   +12   +544    +751
+      pl_third_fast_2leg               +12  −632   +74  +346  +655  +271   +727     +72
+      lv_volume_shock_gkm_band        +242  −337   −17   −13   −54  +630   +451    +505
+
+  **All five M3/old-half objects — the entire top of the board by skill — earn their whole
+  validation active drift in 2022 and are net NEGATIVE over the other five years.** Of the 21
+  positive-skill objects with stored returns, **13 have one calendar year carrying more than 100% of
+  their whole drift and 14 of 21 peak in 2022.** This is the validation twin of 2026-11-12/13's
+  train result ("82% of the twenty-one-year drift is 2004-2008"), reached independently on the split
+  that chose these objects, so **Goyal-Welch condition 3 fails on validation as well as on train.**
+  Two consequences. **(a) `#28` is the board's most robust object, not its least** — best-year share
+  **60%**, ex-best-year **+218** bps, against the lead's 124% and −290 — so 2026-12-01's "`#28`
+  should stop being described as the one live object" is inverted by the one `#389` instrument that
+  works at n = 72. **(b) It is a breadth statistic the return-correlation clustering misses:** 14 of
+  21 positive objects peaking in the same year is ONE bet, while the standing check clusters active
+  returns at rho 0.50 and finds 14 clusters of 54. **Run a best-calendar-year and ex-best-year
+  census beside that clustering; it is one `groupby` over stored returns and it is sharper.**
+
+- **[Method, 2026-12-02 — TWO OF MY OWN PRE-REGISTERED PREDICTIONS FAILED AND BOTH FAILURES WERE
+  WORTH MORE THAN THE THREE THAT LANDED] WHEN A FREE DIAGNOSTIC REFUTES THE PREMISE OF A WRITTEN
+  PRE-REGISTRATION, AMEND IT IN WRITING *BEFORE* THE NUMBERS AND RE-AIM THE TRIAL AT THE DIAGNOSED
+  CAUSE — DO NOT RUN THE ARM AS WRITTEN.** Tonight's original pre-registration aimed both arms at
+  "add a type axis to the quota cells" on the strength of the handover's census. Free blocks B–D
+  then found that `#3`'s tilt was inventory drift (a different fix entirely), that the board lead's
+  was a type substitution (the right fix, on the other book), and that my own dropped-cell
+  explanation was wrong. Amendment 1 re-aimed both arms before any skill number existed; amendment 2
+  declared arm 3 before its composition was measured. **Three of five predictions landed and two
+  failed — the selection-invariance band, twice, at +0.036 and −0.058 — and the failures are the
+  entry above, while the three that landed only confirmed a fit that already existed.** Two
+  corollaries. **(a) Pre-register the FORECAST, not the hope**: writing an exact number
+  (−0.0854, +0.0113, +0.1144) into each file before the run is what made a mean residual of 0.006
+  readable as a result rather than as a coincidence. **(b) A prediction of less than one residual
+  standard deviation is not a test, and should be labelled as such in the same breath**: arm 2's
+  forecast was 0.45 sd and its landing was reported as carrying no weight, which is why arm 2's
+  value is its ETF answer and not its forecast.
