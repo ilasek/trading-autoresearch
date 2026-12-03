@@ -35624,3 +35624,69 @@ GATE_FAIL `pt_lowvol_gk_peertypequota`.
   **shape of the profile**, which is a statement about the instrument. Arm 2 (`q = 21`)
   is the point that carries the test's weight and is run next.
 
+## 2026-12-03T00:29:18+00:00 — sl_micro_span_q21 — **GATE_FAIL**
+- Candidate: `strategies/candidates/sl_micro_span_q21.py` (family: statistical-learning, track: scout, trial #0)
+- Hypothesis: Resampling #28 sl_micro_span_masked's six own-return autocorrelations from daily to MONTHLY spacing -- rho_k = corr(r^(21)_t, r^(21)_{t-21k}) for k = 1..6 over the same 504 printed days lagged 21, with every other node of the book byte-identical -- lowers validation skill further than the weekly arm does, giving a profile monotone decreasing in the sampling interval, because research #547's horizon-invariance argument leaves a sampling-instant distortion at about a twentieth of its daily share at this interval while a genuine slow-diffusion term would be undiminished; a flat or rising profile refutes this and identifies the span as a property of the price path rather than of the sampling clock.
+- Verdict: GATE_FAIL — train skill -0.034 <= 0.0: over 1997-2017 the book's Sharpe did not beat the equal-weight eligible pool's (0.524) on the same days; validation sharpe 0.247 <= the random-selection null's 90% quantile 0.357 (median 0.293; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.49, ann_ret +9.8%, maxDD -57.7%, turnover 1.9x, skill vs pool -0.03
+- Validation: sharpe +0.25, ann_ret +4.5%, maxDD -33.0%, turnover 2.5x, skill vs pool -0.09
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation -0.09, 90% CI [-0.26, +0.06]; at 2x costs -0.11; with a 30% delisting haircut -0.09; train -0.03 (1997-2008 -0.04, 2009-2017 -0.07)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 18% percentile of 200 random-selection replicas (median +0.29, 90% +0.36); equal-weight eligible pool +0.34, information ratio vs it -0.43
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: **RESEARCH `#547` IS RUN FOR THE FIRST TIME AND THE PROFILE IS MONOTONE
+  DECREASING — BUT ITS SHAPE IS NOT `1/q`, AND INVERTING THE `1/q` LAW ON THE USABLE STEP
+  ATTRIBUTES ONLY ~26% OF `#28`'s SELECTION TO THE SAMPLING INSTANT. THE `q = 21` POINT IS
+  WHERE THE INSTRUMENT BREAKS, NOT WHERE IT ANSWERS.** The three-point profile, with the
+  composition term split out using the 2026-12-01/12-02 decomposition
+  `skill = selection + (null_median - pool)` at pool +0.337:
+
+      q   val Sh   skill   null med    gap   selection  null pct  train sk   2x cost
+      1    0.392  +0.055     0.344  +0.007     +0.048       86%    -0.057    +0.035
+      5    0.378  +0.041     0.340  +0.003     +0.038       80%    -0.023    +0.022
+     21    0.247  -0.090     0.293  -0.044     -0.046       18%    -0.034    -0.112
+
+  **P1(a) lands in full and monotonically**: `S(5) < S(1)` and `S(21) < S(5)`, both as
+  pre-signed. **P1(b), my own flat-branch criterion, ALSO passes and is a badly written
+  criterion — reported as a defect of mine rather than as a refutation I did not get.** I
+  wrote it as `max(S(5), S(21)) >= S(1) - 0.030`, which only requires ONE arm to sit near
+  `S(1)`; a monotone profile with a slow first step satisfies it (+0.041 >= +0.025). A
+  profile criterion must be written on the *trend* across all points, which is what `#547`
+  itself says and what my operationalisation of it failed to do.
+  **The substantive reading, and the usable step is `q = 1 -> 5`.** Of the -0.145 fall in
+  skill, the composition/coverage term accounts for **-0.051 (35%)** — the cost I
+  pre-registered as objection (iii) before the run, since `rho_6` at `q = 21` reaches 126
+  days further back and under protocol v2 a longer window silently selects longer-standing
+  index members (research `#559`). Selection carries the other **65%**. Now invert `#547`'s
+  own `1/q` attenuation law on the first step, where the estimator still has ~470
+  overlapping observations: if a fraction `f` of the daily selection were a sampling-instant
+  distortion, selection at `q = 5` would read `0.048*(f/5 + 1 - f)`. Measured +0.038 gives
+  **`f` = 0.26**. So **about a quarter of `#28`'s daily selection is consistent with the
+  sampling instant and about three quarters survives time aggregation** — the opposite
+  weighting to the one my hypothesis assumed, and the reason the direction landing is not
+  the same as the mechanism being confirmed.
+  **Why `q = 21` cannot be read the same way, and this is a LIMITATION OF `#547` the folder
+  did not anticipate.** Lengthening `q` attenuates a sampling-instant distortion AND
+  degrades the estimator, in the same knob. At `q = 21`, `rho_6` spans 126 days of lag
+  inside a 504-day window, so the six features are built from ~378 overlapping and nearly
+  perfectly dependent observations. The tell is the null percentile: **18%**, i.e. the book
+  is *actively worse than random selection from its own pool*, which is what a ridge fitted
+  on noise plus `#388`'s zero floor produces — not what "no signal" (the 50th percentile)
+  looks like. **So on a 504-day window `#547`'s instrument is usable to about `q = 5` and
+  confounded beyond it**, and a session wanting the long end must lengthen the estimation
+  window with `q`, which then reintroduces the `#559` coverage cost it is trying to avoid.
+  That trade-off is the instrument's real cost and it is now measured rather than assumed.
+  **P2 lands** (validation turnover 2.45x against a pre-registered 2.0-4.0x; eighth
+  consecutive turnover pre-registration to land). **P4 FAILED on arm 1 and the failure is
+  mine in process as well as in prediction**: I predicted both arms would cluster with
+  `#28` at active-return rho >= +0.50, and `rank_trials.py` gives arm 1 its own label M15.
+  I had measured P3 (`rho(q1, q5)` = +0.015 on the unfloored score) **before** the run and
+  did not amend P4, although two scores correlating at +0.015 cannot produce books
+  correlating at +0.50. The amendment was available and I failed to write it.
+  **What this closes.** `statistical-learning`'s frictions branch is now measured at three
+  sampling intervals with near-orthogonal scores (P3: unfloored rho +0.015/+0.042/+0.137,
+  top-100 Jaccard 0.137-0.173 against a 0.073 random floor), and **not one of the three
+  clears the null gate**: 86th, 80th and 18th percentile. The family still has **no**
+  recorded lead, because `#28` is itself a GATE_FAIL. **Anti-candidates travelling with
+  this entry: the own-return autocorrelation span at any sampling interval `q > 5` on a
+  504-day estimation window, and any further point on this profile.**
+
