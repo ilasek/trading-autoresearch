@@ -35690,3 +35690,197 @@ GATE_FAIL `pt_lowvol_gk_peertypequota`.
   this entry: the own-return autocorrelation span at any sampling interval `q > 5` on a
   504-day estimation window, and any further point on this profile.**
 
+
+## Session summary — 2026-12-03 (nightly) — 2 scored trials of 8; the 2026-12-02 census is FINISHED and its framing CORRECTED TWICE, and research `#547` is run for the first time and its own limit found
+
+**Step 0 — integrity.** `git fetch origin --prune` clean; `git branch -r --no-merged origin/main`
+**empty**, so all 23 prior `main-*` run branches are merged and nothing was awaiting recovery.
+The container opened on a per-run branch `main-flnwko` sitting at exactly `origin/main`'s commit,
+so `git checkout main && git reset --hard origin/main` moved no content — the same situation the
+2026-09-06 → 12-02 entries record, and the SessionStart hook again reported "on main" while
+`git status -sb` showed the per-run branch. `trials.jsonl` **169 records on entry → 171 out**
+(59 scored v3). Engine green (**92 passed in 38.0s**). Store's last bar **2026-12-02**, current.
+
+**Budget and allocation.** 2 scored trials of 8, both `track: "scout"`, so the champion was never
+compared and **no holdout, forward or incubation file was opened**; the v3 seat is still empty and
+the stored card is still the v1 champion's. **0 in `price-trend`** (cap is 2), 2 in
+`statistical-learning`, which the per-family cap permits twice over — `distinct_mechanisms` is 6,
+above `program.md`'s threshold of four, so that cap is lifted by its own wording, and no family has
+zero trials. **Why 2 and not 8:** the score space reachable from daily OHLCV on this panel is
+effectively closed — before writing anything I audited the anti-candidate lists and the coverage of
+twenty-eight score classes, and the three with zero v3 coverage (52-week-high proximity, the
+own-return tail index, the Lo-MacKinlay variance ratio) are each already a standing anti-candidate
+elsewhere in `learnings.md`. The standing 2026-11-18 rule ("ask whether a design could detect what
+it is looking for before spending another night looking") plus 2026-11-06/07's "spend trials on
+scores, not on construction nodes" left exactly one well-motivated score question, and it needed
+two arms. Five free blocks carried the rest of the night.
+
+**Method.** `experiments/prereg-2026-12-03.md` was written BEFORE any candidate file existed and
+before any Sharpe, skill, IC or null percentile was computed for anything tonight, in the
+2026-11-22/25/26/27/28/12-01/12-02 form (refusal grounds D1–D6 only, **no threshold on any train
+signal statistic in either direction**). `protocol.static_check` was run on both files before any
+run (the 2026-11-24 rule); both clean. **The census was run FIRST, before the trials were
+conceived**, and the ordering is recorded in the pre-registration, because the census is what
+selected them. **Of four pre-registered predictions two landed, one landed in direction while my
+own refutation criterion for it turned out to discriminate nothing, and one failed.**
+
+**Best finding — THE CENSUS, AND IT CORRECTS THE HANDOVER THAT ASKED FOR IT, TWICE.** The
+2026-12-02 handover's idea (i) was the calendar-year census over all 57 stored series, named there
+as "the thing to finish, and it is free". Done, in four free blocks:
+
+    drop  pool Sharpe  spearman(skill_full, skill_ex)  top-5 overlap  n_pos
+    2018     +0.540              +0.960                    4/5        15/57
+    2019     +0.144              +0.938                    4/5        30/57
+    2020     +0.337              +0.849                    3/5        30/57
+    2021     +0.187              +0.968                    4/5        18/57
+    2022     +0.572              +0.785                 ** 0/5 **      9/57
+    2023     +0.268              +0.921                    4/5        17/57
+
+**(i) 2022 is the only year-drop that empties the top five**, and the five `price-trend` M1/M3
+leaders all flip sign (+0.124→−0.043, +0.123→−0.042, +0.106→−0.051, +0.088→−0.040, +0.070→−0.065).
+Median LOO spread **0.151** against median |skill| **0.084**: one year moves the statistic by ~1.8x
+the thing being measured. **(ii) FIRST CORRECTION — "the v3 ranking is substantially a ranking of
+2022 exposure" is too strong.** The cross-object dispersion share is 2021 **+0.273**, 2022
+**+0.306**, 2023 **+0.240**, and `spearman(year drift, recorded skill)` is **highest for 2021
+(+0.697)**, not 2022 (+0.574). 2022 decides the level and the top; it does not own the dispersion.
+**(iii) SECOND CORRECTION — the finding was already in the file.** 2026-11-04/05 recorded that
+"January 2022 alone is 43% of `#16`'s whole validation active return and the other 65 months are
+−10.5%", with `#16` negative in 51% of rolling two-year windows. Tonight generalises that from one
+object to 57; the handover presented it as new. **(iv) The handover's breadth conjecture is
+REFUTED in the form proposed**: `mechanism_clusters` at rho 0.50 gives **14 clusters on the full
+window and 14 with 2022 dropped**. What is true is narrower — only **9 of 21** positive objects
+stay positive ex-2022, in **4** correlation clusters.
+
+**Second — THE CONTROL THAT KILLS THE OBVIOUS DESIGN USE OF ALL THAT, and it is a standing rule.**
+"3 of 57 objects positive in all six LOO windows" reads as robustness and mostly is not:
+`spearman(LOO spread, active vol)` **+0.690**, and **spread/risk is FLAT in risk** (+0.134,
+p 0.319), so the spread scales ~linearly in active risk. The three survivors sit at the
+**14th/26th/30th percentile** of active risk with spread-per-risk 1.72/2.45/2.66 against a board
+median of 2.72 — two of three are just books that bet little. **Only `#28` clears the risk-scaled
+version, and it is the only object on the board whose IR RISES ex-2022 (+0.219 → +0.389).** Rule
+filed: divide any stability statistic by the book's own active risk before reading it as evidence
+about a score.
+
+**Third — THE ATTRIBUTION: HALF OF THE SHARED 2022 IS THE PANEL, AND NONE OF IT IS A STATIC
+TILT.** Mean active drift across all 57 by year is **−3 / −358 / −366 / −72 / +319 / −122** bps
+against pool Sharpe −1.118 / +2.001 / +0.420 / +1.574 / **−0.787** / +0.905. **2022 is the only
+year the average recorded object beat the pool at all, and it is the pool's worst year**; 36 of 57
+objects are positive there **including 19 of the 36 negative-skill ones**. Not only panel:
+positive-skill mean +698 bps against negative-skill +98. **And not a shared defensive exposure** —
+pool beta of the active book mean −0.036, but `spearman(pool_beta, skill)` **+0.046 (p 0.735)**,
+and the pool-beta term explains only **15%** of the mean shared 2022 drift; removing it leaves the
+ordering intact (`spearman(skill, alpha)` +0.978). **An error of mine inside the session:** the
+first version of that decomposition reported a "residual drift" column and a "top-5 overlap 0/5"
+read off it, but OLS residuals sum to zero by construction, so the column was identically zero and
+the line was noise. The intercept is the object; corrected and reported, with the one-line identity
+check (`alpha*T + beta*S = raw`) filed as the rule that would have caught it.
+
+**Fourth — THE TRIALS: RESEARCH `#547` RUN FOR THE FIRST TIME, AND ITS OWN LIMIT FOUND.** The
+census's one constructive output is that `#28 sl_micro_span_masked` is the only object on the board
+that improves ex-2022, and its content has been unidentified for four weeks — `rho_1` IS Roll's
+implied spread and is a measured null, "whatever is there is not in any single lag", and the book
+sits at the 2nd percentile of its own train null. `#547` is the instrument for exactly that
+question. Three-point profile, composition split out by `skill = selection + (null_median − pool)`:
+
+      q   val Sh   skill   null med    gap   selection  null pct  train sk   2x cost
+      1    0.392  +0.055     0.344  +0.007     +0.048       86%    -0.057    +0.035
+      5    0.378  +0.041     0.340  +0.003     +0.038       80%    -0.023    +0.022
+     21    0.247  -0.090     0.293  -0.044     -0.046       18%    -0.034    -0.112
+
+The profile is monotone decreasing, so **P1's direction lands in full**. But its *shape* is not
+`1/q`: inverting `#547`'s own law on the `q = 1 → 5` step, where the estimator still has ~470
+overlapping observations, gives **`f` = 0.26** — about a quarter of the daily span's selection is
+consistent with the sampling instant and **about three quarters survives time aggregation**, the
+opposite weighting to the one the hypothesis assumed. **35% of the `q = 21` collapse is the `#559`
+coverage cost I pre-registered as an objection before the run**, not selection. **And the `q = 21`
+point is where the instrument breaks rather than where it answers:** lengthening `q` attenuates a
+distortion and degrades the estimator in the same knob, and the tell is a null percentile of
+**18%** — *actively worse than random selection from its own pool*, which is a ridge on noise, not
+the 50th percentile that "no signal" looks like. **So on a 504-day window `#547` is usable to about
+`q = 5` and confounded beyond it.** That is a limitation of the folder's #1 owed instrument,
+measured rather than assumed. **Corroborated per region, `#547`'s own second instruction** (free
+block D): the three intervals are near-orthogonal in every session block and do **not** order by
+session offset — `rho(q1,q5)` = −0.045 Asia / +0.034 Europe / −0.002 US — so the daily score's
+disagreement with the longer ones is not the ~15h non-synchronous close.
+
+**Fifth — THE SHARPEST FREE NUMBER OF THE NIGHT WAS A PRE-RUN SCREEN.** P3, the D2 relabelling
+test, came back at unfloored rank rho **+0.015 / +0.042 / +0.137** over ~736 eligible names at 192
+train month-ends, with top-100 Jaccard 0.137–0.173 against a random-overlap floor of 0.073. **The
+autocorrelation term structure at three sampling intervals carries nearly INDEPENDENT
+cross-sectional information**, which makes the near-equal `q = 1` and `q = 5` readings the
+interesting fact rather than a tautology: two almost-orthogonal scores landing at +0.055 and +0.041
+is not one score measured twice. `rank_trials.py` accordingly gives both arms their own mechanism
+labels, **M15** and **M16**.
+
+**Pre-registration scorecard, with both failures named.** **P1 direction** — lands (monotone
+decreasing). **P1's flat-branch criterion** — a DEFECT OF MINE: I wrote it as
+`max(S(5), S(21)) ≥ S(1) − 0.030`, which a monotone profile with a slow first step satisfies, and
+it did (+0.041 ≥ +0.025) while every point fell. Both branches "passed", so the criterion
+discriminated nothing; `#547` says to read the trend and I operationalised it as a one-point
+threshold. **P2 turnover** — lands, 2.44x and 2.45x against a registered 2.0–4.0x (eighth
+consecutive turnover pre-registration to land). **P3 (D2)** — lands, and is the night's sharpest
+free result. **P4** — **FAILS**, and the failure is mine in process as well as in prediction: I
+predicted both arms would cluster with `#28` at rho ≥ +0.50, having already measured P3's +0.015
+*before* the run and not amended P4, although near-orthogonal scores cannot produce books
+correlating at +0.50.
+
+**Nothing frozen was touched.** No change to `engine/`, `scripts/`, `tests/`, `data/`, `program.md`
+or `CLAUDE.md`, and **no existing file in `strategies/lib/` was edited** —
+`strategies/lib/micro_span_q.py` is new, because `learned_span.py` is imported by the recorded
+`#28`. Verified before the first candidate was written: `micro_features_q(1)` reproduces
+`learned_span.micro_features` to **0.000e+00** on a panel carrying holiday gaps and forward-filled
+prices, which is the identity the profile's first point requires.
+
+**For the human owner — three items.** (1) **Carried for the third night and now with the
+arithmetic attached:** the board's five highest-skill objects are net negative outside 2022, and
+`rank_trials.py` shows this nowhere. An ex-best-year or per-sub-period column there would put it
+where sessions read it. Engine and script changes are a human's call, so this is a request. (2)
+**New:** `leaderboard.json`'s `distinct_mechanisms` (6) and `rank_trials.py`'s all-trials clustering
+(16 labels over 59 trials) use different sets AND different label spaces — the leaderboard calls
+`statistical-learning`'s best M5 where `rank_trials` calls it M7. Two numbers both called
+"mechanism" that cannot be compared is a reporting trap; one of them should be renamed. (3)
+`leaderboard.json`'s family-best rule is still blind to the null percentile — raised 2026-12-01 and
+2026-12-02, unchanged, and tonight it bit in a visible way: `statistical-learning`'s "family best"
+is `#28` at the 86th percentile of its own null, which is a GATE_FAIL, so the family still has no
+lead while the board displays one.
+
+**Ideas for next session** — none informed by any holdout or forward number; none of those files
+was opened.
+ (i) **The census's one unfinished branch, and it is free.** Block B showed 2022 is the pool's
+   worst year and the only year the average object beat it. The untested implication is about the
+   *panel*: if cross-sectional dispersion of annual returns peaked in 2022, then any selective book
+   mechanically earns most of its active drift there and "one year" is arithmetic. One pass over
+   the train panel's annual cross-sectional dispersion settles whether this is a general property
+   or a 2022 one — train-side, no trial, and it would tell a future session whether to expect the
+   same shape on any new window.
+ (ii) **The risk-scaled stability statistic wants to be a screen.** Tonight's rule (divide stability
+   by active risk) was derived, not applied. Computing `LOO spread / active vol` for all 59 objects
+   and crossing it against the null percentile is one pass over stored returns and would say
+   whether the board contains anything whose skill is steady *per unit of bet*. `#28` is currently
+   the only candidate and one point is not a screen.
+ (iii) **`#547` is discharged but its repair is not.** The instrument is confounded beyond `q = 5`
+   on a 504-day window because the estimator degrades with the interval. The clean version scales
+   the estimation window with `q` (e.g. 504/2520/10584 days), which is unreachable on this panel's
+   history for the long end — worth one paragraph in the folder's own terms rather than a trial, so
+   nobody re-runs the broken form.
+ (iv) Carried and still unrun: the 2026-11-28 displaced pair's **−0.068 common level**; research
+   `#557` (the folder's own cheapest kill switch, and now the top of its owed set behind the
+   discharged `#547`), `#558`, `#559`, `#551`, `#553`, `#531`, `#544`, `#539`.
+
+**Provenance from `research/SUMMARY.md`.** **Tonight's trials owe the folder their INSTRUMENT and
+nothing else, and that is stated rather than implied.** `#547`'s horizon-invariance argument — a
+sampling-instant distortion is bounded in `q` while a signal term grows with it, so read the trend
+— is the whole reason the two arms exist, and `#547` is the folder's own translation of
+Lo-MacKinlay's time-aggregation proposition against Ang-Chen's horizon-invariance fact. **No
+performance expectation was imported from the folder into any hypothesis or lesson**: `#547`
+supplies a sign convention and a functional form, and the magnitudes above are all arithmetic on
+this lab's own records. `#559`'s coverage screen supplied arm 2's pre-registered objection (iii),
+which then accounted for 35% of its collapse. The 2026-12-02 tail-dependence cluster
+(`#557`–`#563`) was read and **no candidate was written on it**, consistently with the folder's own
+statement that "nothing in tonight's cluster licenses a trial"; the named session-111 object (the
+Kelly-Jiang aggregate tail state) was declined under D6, because `learnings.md` (2026-11-08/09)
+already lists "the own-return tail index in any form" as an anti-candidate and the folder's own
+newest source (van Oordt-Zhou) reports that tail beta earns no unconditional premium — a predicted
+null is not worth a trial at this deflator.
+
+**Verdicts:** GATE_FAIL `sl_micro_span_q5`; GATE_FAIL `sl_micro_span_q21`.

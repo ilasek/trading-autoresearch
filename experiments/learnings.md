@@ -10330,3 +10330,157 @@ across experiments; prune entries that later evidence contradicts.
   standard deviation is not a test, and should be labelled as such in the same breath**: arm 2's
   forecast was 0.45 sd and its landing was reported as carrying no weight, which is why arm 2's
   value is its ETF answer and not its forecast.
+
+- **[Measured 2026-12-03, nightly — FREE, from stored returns; FINISHES THE 2026-12-02 HANDOVER'S
+  IDEA (i) AND CORRECTS ITS FRAMING TWICE] DROPPING ONE CALENDAR YEAR REORDERS THE WHOLE TOP OF
+  THE v3 BOARD AND IT IS 2022 AND ONLY 2022 — BUT 2022 IS *NOT* DISPROPORTIONATELY WHERE THE
+  BOARD'S CROSS-OBJECT DISPERSION LIVES, AND THE CENSUS GENERALISES A RECORDED ENTRY RATHER THAN
+  DISCOVERING ONE.** Skill recomputed on each of the six leave-one-year-out windows, 57 objects,
+  stored validation returns only:
+
+      drop  pool Sharpe  spearman(skill_full, skill_ex)  top-5 overlap  n_pos
+      2018     +0.540              +0.960                    4/5        15/57
+      2019     +0.144              +0.938                    4/5        30/57
+      2020     +0.337              +0.849                    3/5        30/57
+      2021     +0.187              +0.968                    4/5        18/57
+      2022     +0.572              +0.785                 ** 0/5 **      9/57
+      2023     +0.268              +0.921                    4/5        17/57
+
+  (full-window pool +0.337.) **2022 is the only drop that empties the top five**, and the five
+  `price-trend` M1/M3 leaders all FLIP SIGN: +0.124→−0.043, +0.123→−0.042, +0.106→−0.051,
+  +0.088→−0.040, +0.070→−0.065. The ex-2022 top of the board is a different set entirely:
+  `#28` +0.096, `#19` +0.062, `#18` +0.056, `#32` +0.043, `#35` +0.017. **Median LOO spread is
+  0.151 against a median |skill| of 0.084**, so one calendar year moves the statistic by ~1.8x
+  the thing being measured. **First correction, and it is to the handover that asked for this:**
+  "the v3 ranking is substantially a ranking of 2022 exposure" is too strong. The cross-object
+  dispersion share (`cov(year drift, total drift)/var(total drift)`) is 2018 +0.012, 2019 +0.053,
+  2020 +0.116, 2021 **+0.273**, 2022 **+0.306**, 2023 **+0.240**, and `spearman(that year's
+  drift, recorded skill)` is **highest for 2021 (+0.697)**, not 2022 (+0.574). 2022 decides the
+  *level* and the *top*; it does not own the dispersion. **Second correction: this is not new.**
+  2026-11-04/05 already recorded that "January 2022 alone is 43% of `#16`'s whole validation
+  active return and the other 65 months are −10.5%", with `#16`'s skill negative in 51% of
+  rolling two-year windows. Tonight generalises one object's recorded entry to 57; the
+  2026-12-02 handover presented it as the night's discovery and it was already in this file.
+  **Also measured and NEGATIVE: the engine's mechanism count is not a 2022 artifact** —
+  `ranking.mechanism_clusters` at rho 0.50 gives **14 clusters on the full window and 14 with
+  2022 dropped**, so the handover's conjecture that `distinct_mechanisms` "overstates the
+  board's breadth" via 2022 is refuted in the form it was proposed. What *is* true is narrower:
+  only **9 of the 21** positive-skill objects stay positive ex-2022, and those 9 fall into **4**
+  correlation clusters, not 14.
+
+- **[Measured 2026-12-03, nightly — FREE; THE CONTROL THAT KILLS THE OBVIOUS DESIGN USE OF THE
+  ENTRY ABOVE, AND IT IS A STANDING RULE] LEAVE-ONE-YEAR-OUT STABILITY IS ~LINEAR IN A BOOK'S
+  ACTIVE RISK, SO "POSITIVE IN ALL SIX LOO WINDOWS" IS NOT A STATEMENT ABOUT ITS SCORE.** Exactly
+  3 of 57 objects are positive in all six windows (`#28`, `#35`, `#39`), which reads as a
+  robustness finding and mostly is not: `spearman(LOO spread, annualised active vol)` = **+0.690**
+  (p 0.0000), and **`LOO spread / active vol` is FLAT in active vol** (rho +0.134, p 0.319), i.e.
+  the spread scales essentially linearly in active risk. The three "survivors" sit at the
+  **14th / 26th / 30th percentile** of the board's active risk and their spread-per-risk is
+  **1.72 / 2.45 / 2.66** against a board median of **2.72** — so two of the three are simply
+  low-active-risk books. **Only `#28` clears on the risk-scaled version**, and it is also the only
+  object on the board whose information ratio **RISES** when 2022 is removed (+0.219 → +0.389);
+  `spearman(IR_full, IR_ex2022)` is +0.830 and 11 of 57 objects have IR > 0 on both.
+  **Standing rule: divide any year-stability or sub-window-stability statistic by the book's own
+  active risk before reading it as evidence about a score.** Undivided, it ranks books by how
+  little they bet.
+
+- **[Measured 2026-12-03, nightly — FREE; THE ATTRIBUTION, AND HALF OF THE SHARED 2022 IS THE
+  PANEL RATHER THAN ANY MECHANISM] 2022 IS THE ONLY YEAR IN WHICH THE AVERAGE RECORDED OBJECT
+  BEAT THE POOL AT ALL, AND IT IS THE POOL'S OWN WORST YEAR — AND IT IS *NOT* A SHARED STATIC
+  DEFENSIVE TILT.** Mean active drift across all 57 objects, bps per calendar year, against the
+  pool's own Sharpe on the same days:
+
+      year   2018    2019    2020    2021    2022    2023
+      mean     -3    -358    -366     -72    +319    -122
+      pool  -1.118  +2.001  +0.420  +1.574  -0.787  +0.905
+
+  **36 of 57 objects have positive 2022 active drift, including 19 of the 36 NEGATIVE-skill
+  ones**, so a large part of the shared 2022 is a property of the benchmark's bad year and not of
+  any score. It is not only that: positive-skill objects averaged **+698** bps in 2022 against
+  **+98** for negative-skill ones. **And it is not a static defensive exposure.** Regressing each
+  object's active return on the pool's excess return gives pool beta mean **−0.036**, median
+  −0.027, sd 0.180, range [−0.474, +0.422], 35 of 57 negative — but `spearman(pool_beta,
+  recorded skill)` = **+0.046 (p 0.735)**, no relation at all. The pool lost 1338 bps of excess
+  in 2022 and the pool-beta term explains only **+48 of the mean +319 bps (15%)**. Removing the
+  static exposure leaves the ordering intact: `spearman(raw drift, alpha)` **+0.889**,
+  `spearman(skill, alpha)` **+0.978**, top-5 overlap 3/5. **MY OWN ERROR, REPORTED:** the first
+  version of this block reported a "residual drift" column and read a "top-5 overlap 0/5" off it;
+  OLS residuals sum to zero by construction, so that column was identically zero and the line was
+  noise on numerical zeros. The **intercept**, not the residual sum, is the object. Corrected
+  above. **Method rider: when a decomposition is additive in a drift, check the identity
+  (`alpha*T + beta*S = raw`) before reading any column of it** — it costs one line and would have
+  caught this immediately.
+
+- **[Measured 2026-12-03, nightly — trials `#60`/`#61`, A THREE-POINT PROFILE; RESEARCH `#547`
+  RUN FOR THE FIRST TIME AND ITS LIMIT FOUND] THE OWN-RETURN AUTOCORRELATION SPAN DECAYS IN THE
+  SAMPLING INTERVAL, BUT NOT LIKE `1/q` — INVERTING `#547`'s OWN LAW ON THE USABLE STEP
+  ATTRIBUTES ONLY ~26% OF `#28`'s SELECTION TO THE SAMPLING INSTANT.** `#547` (the folder's #1
+  owed item for four consecutive nights) says a distortion originating in the sampling instant is
+  bounded in `q` while a signal term grows with it, so its share falls like `1/q`; read the TREND,
+  not the level. Applied to `#28`'s span at `q = 1 / 5 / 21`, with the composition term split out
+  by `skill = selection + (null_median − pool)` at pool +0.337:
+
+      q   val Sh   skill   null med    gap   selection  null pct  train sk   2x cost
+      1    0.392  +0.055     0.344  +0.007     +0.048       86%    -0.057    +0.035
+      5    0.378  +0.041     0.340  +0.003     +0.038       80%    -0.023    +0.022
+     21    0.247  -0.090     0.293  -0.044     -0.046       18%    -0.034    -0.112
+
+  Of the −0.145 fall in skill, the composition/coverage term is **−0.051 (35%)** — the `#559`
+  cost pre-registered as an objection before the run, since `rho_6` at `q = 21` reaches 126 days
+  further back and under protocol v2 a longer window silently selects longer-standing index
+  members. Selection carries the other 65%. **Inverting the `1/q` law on the `q = 1 → 5` step**,
+  where the estimator still has ~470 overlapping observations: if a fraction `f` of the daily
+  selection were a sampling-instant distortion, `q = 5` would read `0.048*(f/5 + 1 − f)`;
+  measured +0.038 gives **`f` = 0.26**. So about a quarter of the daily span is consistent with
+  the sampling instant and **about three quarters survives time aggregation** — the opposite
+  weighting to the one the hypothesis assumed, which is why a landing *direction* is not a
+  confirmed *mechanism*. **THE INSTRUMENT'S LIMIT, WHICH THE FOLDER DID NOT ANTICIPATE:**
+  lengthening `q` attenuates a sampling-instant distortion AND degrades the estimator, in the
+  same knob. At `q = 21`, `rho_6` spans 126 days of lag inside a 504-day window, and the tell is
+  the null percentile — **18%**, i.e. *actively worse than random selection from its own pool*,
+  which is a ridge fitted on noise plus `#388`'s floor, not the 50th percentile "no signal" looks
+  like. **On a 504-day window `#547` is usable to about `q = 5` and confounded beyond it**; the
+  long end needs the estimation window lengthened with `q`, which reintroduces the `#559` cost it
+  was meant to avoid. That trade-off is the instrument's real price and is now measured.
+  **Corroborated per region, which is `#547`'s own second instruction** (free block D, train,
+  unfloored, stocks only): the three intervals are near-orthogonal in **every** session block and
+  do **not** order by session offset — `rho(q1, q5)` is −0.045 (Asia, 228 names, 108 months),
+  +0.034 (Europe/other, 177, 108), −0.002 (US, 326, 192). If the daily score's disagreement with
+  the longer ones were the ~15h non-synchronous close, Asia would separate from the US and it does
+  not. (Caveat: the non-US blocks carry 108 months against the US's 192, because the eight non-US
+  indices join in 2009.) `rho(q5, q21)` is the largest pair everywhere (+0.180 / +0.177 / +0.122),
+  so the two long intervals agree with each other more than either agrees with daily — consistent
+  with `q = 1` carrying a distinct component, and with that component being small.
+  **What this closes.** The frictions branch of `statistical-learning` is now measured at three
+  sampling intervals whose scores are near-orthogonal (unfloored rank rho **+0.015 / +0.042 /
+  +0.137** over ~736 eligible names at 192 train month-ends; top-100 Jaccard 0.137–0.173 against a
+  random-overlap floor of 0.073), and **not one of the three clears the null gate** (86th, 80th,
+  18th percentile). The family still has **no recorded lead**, because `#28` is itself a GATE_FAIL.
+  **Anti-candidates travelling with this entry: the own-return autocorrelation span at any
+  sampling interval `q > 5` on a 504-day estimation window, and any further point on this
+  profile.**
+
+- **[Method, 2026-12-03 — TWO RULES, ONE FROM A FREE SCREEN AND ONE FROM A PRE-REGISTRATION
+  DEFECT OF MINE]** **(a) A RELABELLING TEST MUST BE RUN ON THE *UNFLOORED* SCORE OVER THE FULL
+  ELIGIBLE SET.** Run with `#388`'s zero floor in place, the D2 screen on tonight's arms read
+  top-100 Jaccard **0.59–0.61** against rank rho ~0.00 — two statistics that cannot both be true
+  of the same pair, and the explanation is that the floor restricts the comparison to the subset
+  where *all* candidates' forecasts are positive, which pre-selects agreement in exactly the tail
+  the Jaccard looks at. Unfloored over ~736 names the same pairs read rho +0.015 and Jaccard
+  0.137 against a 0.073 random floor. **When two agreement statistics disagree, suspect the
+  selection applied before them.** **(b) A PROFILE PREDICTION MUST BE WRITTEN ON THE TREND, NOT
+  ON A `max` OVER ITS POINTS.** My pre-registered flat-branch criterion was
+  `max(S(5), S(21)) >= S(1) − 0.030`, which a monotone-decreasing profile with a slow first step
+  satisfies — and did (+0.041 ≥ +0.025) while every point fell. Both my directional call and my
+  flat-branch criterion "passed", which means the criterion discriminated nothing. `#547` itself
+  says to read the trend; I operationalised it as a one-point threshold and that was the error.
+  **(c) A related process miss, recorded because it was avoidable:** P4 predicted both arms would
+  cluster with `#28` at active-return rho ≥ +0.50; `rank_trials.py` gives them their own labels
+  **M15** and **M16**. I had measured P3's score rho of +0.015 *before* the run and did not amend
+  P4, although two near-orthogonal scores cannot produce books correlating at +0.50. The
+  amendment was available and unwritten. **Note on the two mechanism counters, second instance of
+  the 2026-11-26 point:** `rank_trials.py` clusters all 59 recorded trials and gives both arms new
+  labels, while `leaderboard.json`'s `distinct_mechanisms` stays at **6** because it clusters
+  family bests only and neither arm is one. The two use different sets and different label spaces
+  (the leaderboard calls `statistical-learning`'s best M5 where `rank_trials` calls it M7), so a
+  mechanism label means nothing without the file that produced it.
