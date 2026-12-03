@@ -35585,3 +35585,42 @@ performance expectation was imported from the folder into any hypothesis or less
 GATE_FAIL `pt_lowvol_gk_peertypequota`.
 
 ## Research session — 2026-12-02 (learning agent): 3 notes added, see research/SUMMARY.md
+## 2026-12-03T00:25:05+00:00 — sl_micro_span_q5 — **GATE_FAIL**
+- Candidate: `strategies/candidates/sl_micro_span_q5.py` (family: statistical-learning, track: scout, trial #0)
+- Hypothesis: Resampling #28 sl_micro_span_masked's six own-return autocorrelations from daily to WEEKLY spacing -- rho_k = corr(r^(5)_t, r^(5)_{t-5k}) for k = 1..6 over the same 504 printed days lagged 21, with every other node of the book byte-identical -- LOWERS validation skill below #28's recorded +0.055, because research #547's horizon-invariance argument says a distortion originating in the sampling instant is bounded in the sampling interval while a signal term grows with it, so a span whose only named mechanism is Roll's bid-ask bounce at k = 1 and which has no train support should decay as the interval lengthens; a flat or rising reading instead would identify the span as slow diffusion and is the outcome that refutes this hypothesis.
+- Verdict: GATE_FAIL — train skill -0.023 <= 0.0: over 1997-2017 the book's Sharpe did not beat the equal-weight eligible pool's (0.524) on the same days; validation sharpe 0.378 <= the random-selection null's 90% quantile 0.400 (median 0.34; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.50, ann_ret +9.9%, maxDD -57.0%, turnover 2.0x, skill vs pool -0.02
+- Validation: sharpe +0.38, ann_ret +7.0%, maxDD -37.0%, turnover 2.4x, skill vs pool +0.04
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.04, 90% CI [-0.13, +0.21]; at 2x costs +0.02; with a 30% delisting haircut +0.04; train -0.02 (1997-2008 -0.04, 2009-2017 -0.03)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 80% percentile of 200 random-selection replicas (median +0.34, 90% +0.40); equal-weight eligible pool +0.34, information ratio vs it +0.23
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: **THE FIRST POINT OF THE HORIZON PROFILE, AND MY PRE-REGISTERED DIRECTION LANDS
+  WHILE MY PRE-REGISTERED MAGNITUDE DOES NOT — SO THE `#547` TEST IS READING *FLAT*, NOT
+  DECAYING.** Pre-registered before the run (P1, signed for the microstructure branch):
+  `S(5) < S(1) = +0.055`, with the refutation condition written as
+  `max(S(5), S(21)) >= S(1) - 0.030`. Measured **S(5) = +0.041**. The sign is as signed
+  (−0.014) and is **inside** my own refutation band (+0.041 >= +0.025), so on arm 1 alone
+  the `#547` instrument says the span's content **survives** a five-fold lengthening of
+  the sampling interval. A sampling-instant distortion's share falls like `1/q`, which at
+  `q = 5` would have taken four fifths of whatever `rho_1`-style microstructure is in the
+  daily span; a drop of 0.014 against a 90% interval of ±0.17 is not that. **P2 lands**:
+  engine validation turnover **2.4x** against a pre-registered 2.0–4.0x (`#28` recorded
+  2.48x), the seventh consecutive turnover pre-registration to land. **P3 landed before
+  the run and is the sharper free result**: on the unfloored score over ~736 eligible
+  names at 192 train month-ends, `rho(q1, q5) = +0.015` (sd 0.098) with top-100 Jaccard
+  0.137 against a random-overlap floor of 0.073 — so this is **not** a relabelling of
+  `#28` (D2 passes by a wide margin), and the autocorrelation term structure at two
+  sampling intervals carries **nearly independent** cross-sectional information. That
+  makes the near-equal skill the interesting number rather than a tautology: two
+  almost-orthogonal scores landing at +0.055 and +0.041 is not one score measured twice.
+  **Two riders, both against the book.** (i) Every gate that refused `#28` refuses this
+  too, in the same two places and by similar margins: train skill **−0.023** (sub-periods
+  −0.04 / −0.03, so no sub-period rescues it) and validation Sharpe **0.378 against the
+  null's 0.400 bar** at the 80th percentile — `#28` read 0.392 against 0.399 at the 86th.
+  The family therefore still has **no** recorded lead, because `#28` is itself a GATE_FAIL.
+  (ii) Nothing here is evidence that either book has skill: +0.041 [−0.13, +0.21] is one
+  more tier-1 interval straddling zero, and the 2026-11-04/05 anti-candidate forbids
+  treating `#28`'s +0.055 as a property of its mechanism. What arm 1 measures is the
+  **shape of the profile**, which is a statement about the instrument. Arm 2 (`q = 21`)
+  is the point that carries the test's weight and is run next.
+
