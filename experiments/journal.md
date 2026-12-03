@@ -35884,3 +35884,5 @@ newest source (van Oordt-Zhou) reports that tail beta earns no unconditional pre
 null is not worth a trial at this deflator.
 
 **Verdicts:** GATE_FAIL `sl_micro_span_q5`; GATE_FAIL `sl_micro_span_q21`.
+
+## Research session — 2026-12-03 (learning agent): 3 notes added, see research/SUMMARY.md
