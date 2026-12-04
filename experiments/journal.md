@@ -35965,3 +35965,118 @@ null is not worth a trial at this deflator.
   closes the ETF sleeve as a traded unit; 42 names leaves the region-matched null nothing to
   randomise over).
 
+## 2026-12-04T00:44:33+00:00 — rv_market_ltd_quota — **GATE_FAIL**
+- Candidate: `strategies/candidates/rv_market_ltd_quota.py` (family: range-variance, track: scout, trial #0)
+- Hypothesis: A long-only book holding the 100 eligible names with the highest WITHIN-MARKET lower tail dependence -- a one-parameter Clayton coefficient 2^(-1/theta), theta = 2*tau/(1-tau), from Kendall's tau between the name's daily return and the leave-one-out equal-weight average of its own trailing-trading-calendar peer group over 252 days, entered under a (calendar-peer x depth-tercile) quota and held in six overlapping monthly sleeves -- earns validation skill indistinguishable from zero against the equal-weight eligible pool, between -0.10 and +0.06 with a null percentile between the 20th and the 70th, because the within-market conditioning operator measurably removes this panel's session confound (rank rho +0.044 to an Asia indicator against -0.440 for the identical score on a global pool) so the score is not the geography bet that would have flattered or sunk it, while the forty-country source's own TRADEABLE sort on past lower tail dependence is insignificant worldwide, in Europe and in Asia; skill outside that band, or a null percentile outside the 20th-70th, refutes this.
+- Verdict: GATE_FAIL — train skill -0.07 <= 0.0: over 1997-2017 the book's Sharpe did not beat the equal-weight eligible pool's (0.524) on the same days; validation sharpe 0.371 <= the random-selection null's 90% quantile 0.379 (median 0.311; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.45, ann_ret +10.0%, maxDD -65.9%, turnover 1.2x, skill vs pool -0.07
+- Validation: sharpe +0.37, ann_ret +7.3%, maxDD -40.0%, turnover 1.6x, skill vs pool +0.03
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.03, 90% CI [-0.11, +0.16]; at 2x costs +0.03; with a 30% delisting haircut +0.03; train -0.07 (1997-2008 -0.04, 2009-2017 -0.17)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 88% percentile of 200 random-selection replicas (median +0.31, 90% +0.38); equal-weight eligible pool +0.34, information ratio vs it +0.34
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: **THE CLOSEST ANY `range-variance` OBJECT HAS COME TO THE NULL GATE IN THE v3
+  RECORD — 88th PERCENTILE, 0.008 OF SHARPE SHORT OF THE BAR — AND THE REASON IS A
+  SELECTION TERM OF +0.060 SITTING BEHIND A *NEGATIVE* COMPOSITION TERM.** Validation Sharpe
+  0.371 against the region-matched null's 90% bar 0.379, null median 0.311, pool +0.337.
+  Decomposed with the standing identity `skill = selection + (null_median - pool)`:
+  skill **+0.034 = selection +0.060 + composition -0.026**. The composition term is negative,
+  so the book's own geography and depth mix is a drag against the whole pool and the score is
+  doing **more** work than the recorded skill shows. For contrast, tonight's other object
+  (`#62`) decomposed to selection +0.006 and composition +0.010 — ten times less selection on
+  a nominally similar skill. **Two gates refused it independently:** the null bar, and train
+  skill **-0.079** (train Sharpe 0.45 against the pool's 0.524, maxDD -65.9%).
+  **P9 splits: its skill clause lands and its null clause is refuted, and that is now the
+  SECOND TIME TONIGHT the same way round.** I registered skill in [-0.10, +0.06] (measured
+  **+0.034**, lands) and a null percentile between the 20th and 70th (measured **88th**,
+  refuted). `#62` did the same thing: skill inside the band, null percentile above it.
+  **Filed as a calibration defect of mine, not as two coincidences: I was pre-registering the
+  null percentile as if it tracked skill, and the decomposition says it cannot** — the null
+  median moves with the book's own composition, independently of the pool, so a book with
+  negative composition reads HIGH against its null at LOW skill. The rule that follows:
+  pre-register the null percentile from a forecast of `selection`, never from a forecast of
+  `skill`.
+  **P10 lands and is the honest half of the risk screen; the other half I failed to
+  pre-register and it is unfavourable.** Registered: the entry set's mean 126-day volatility
+  within 1.15x of the live set's (grounds: score-level rank rho to 126-day vol only +0.114).
+  Measured **0.937x** — it is not a volatility sort in costume. But the same holdings carry a
+  mean 252-day pool beta of **1.210x** the live set's, and `learnings.md` (2026-10-09/10 and
+  2026-10-17/18) has Sharpe flat in beta on this panel across five reproductions, so a 1.21x
+  beta tilt is expected to earn in proportion to its risk. **I registered the volatility leg
+  of the standing triple and not the beta leg, on a book whose source mechanism is a risk
+  premium. That is my omission and it is the reading that most limits the +0.060.**
+  **P11 lands** (validation turnover 1.6x against a registered 1.0x-3.0x; tenth consecutive
+  turnover pre-registration to land). **P12 landed on the clustering side (M1) and, exactly as
+  pre-registered, discriminates nothing**: the 2026-11-06/07 law
+  `act_rho = +0.113 + 0.654*rank_rho` at the measured rank rho +0.598 to `#54` forecast
+  +0.504 with a residual sd of 0.284, i.e. a coin flip about the +0.50 boundary, and it was
+  labelled as such before the run rather than after.
+  **`#558` IS DISCHARGED AS A SOFT FAIL AND MUST BE QUOTED THAT WAY.** Its stated closure
+  condition is landing where `bN - bM-` landed (rank rho +0.842 / Jaccard 0.68). Measured on
+  validation: **+0.598 / 0.192** to `#54`'s wedge `z(bN) - z(bM-)`, **+0.417 / 0.088** to
+  `bN`, **-0.565 / 0.008** to `bM-`, **+0.114 / 0.036** to 126-day volatility, **+0.125 /
+  0.064** to `#62`'s tail-state loading. So the object is not already graded by its own
+  threshold, and D2 does not fire either — but ~36% of its rank variance is shared with an
+  object the region-matched null refused at the 18th percentile, and the +0.598 reading is
+  the main standing argument against this score.
+  **What is NOT yet attributed, and the control follows immediately:** whether the +0.060 of
+  selection belongs to the dependence statistic or to the within-market operator Block A
+  validated. Trial `#64` varies that one node and nothing else.
+
+## 2026-12-04T00:51:32+00:00 — rv_global_ltd_control — **GATE_FAIL**
+- Candidate: `strategies/candidates/rv_global_ltd_control.py` (family: range-variance, track: scout, trial #0)
+- Hypothesis: Replacing the conditioning leg of #63 rv_market_ltd_quota's Clayton lower-tail-dependence score -- the leave-one-out average of the name's own trailing-trading-calendar peer group -- with the GLOBAL leave-one-out equal-weight average of all eligible printing names, with every other node of the book byte-identical, RAISES validation skill above #63's +0.034 while LOWERING the region-matched null percentile below its 88th, because Block A measured the global-leg score at rank rho -0.440 to an Asia indicator and +0.360 to a US one against +0.044 and -0.109 for the domestic leg, so the global version is a US tilt; a geography tilt cannot beat a null that replicates the book's own region composition, while skill is measured against the whole pool, where a US tilt paid over 2018-2023. Skill at or below +0.034, or a null percentile at or above the 88th, refutes this.
+- Verdict: GATE_FAIL — train skill -0.079 <= 0.0: over 1997-2017 the book's Sharpe did not beat the equal-weight eligible pool's (0.524) on the same days; validation sharpe 0.334 <= the random-selection null's 90% quantile 0.353 (median 0.297; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.45, ann_ret +9.8%, maxDD -65.7%, turnover 1.3x, skill vs pool -0.08
+- Validation: sharpe +0.33, ann_ret +6.6%, maxDD -40.3%, turnover 1.8x, skill vs pool -0.00
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation -0.00, 90% CI [-0.18, +0.14]; at 2x costs -0.01; with a 30% delisting haircut -0.00; train -0.08 (1997-2008 -0.04, 2009-2017 -0.20)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 82% percentile of 200 random-selection replicas (median +0.30, 90% +0.35); equal-weight eligible pool +0.34, information ratio vs it +0.19
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: **THE FIRST BOOK-LEVEL PRICE OF A SESSION-CONFOUND OPERATOR IN THIS LAB: SWAPPING
+  THE DOMESTIC LEG FOR THE GLOBAL POOL COSTS +0.023 OF SHARPE IN *SELECTION*, AND MY
+  PRE-REGISTERED MECHANISM FOR WHY WAS CONTRADICTED BY MY OWN CONSTRUCTION.** One node
+  different from `#63`; everything else byte-identical. Paired readings, with the standing
+  decomposition at pool +0.337:
+
+      leg            val Sh   skill   null med   null pct   selection   composition   train sk
+      within-market   0.371  +0.034     0.311      88%       +0.060       -0.026       -0.079
+      global pool     0.334  -0.003     0.297      82%       +0.037       -0.040       -0.079
+
+  **Selection falls +0.060 -> +0.037.** That is the operator's book-level value: +0.023 of
+  Sharpe, on the same estimator, the same window, the same quota and the same sleeves, and it
+  is the first time `#557`'s free score-level finding (Asia loading +0.044 within-market
+  against **-0.440** global) has been carried through to a scored book anywhere in this
+  record. Block A's screen therefore **transports**, which is the useful half of the night.
+  **P13 IS REFUTED AND P14 SPLITS, AND THE ERROR IN BOTH IS THE SAME ERROR.** I registered
+  HIGHER skill (point +0.07; measured **-0.003**, refuted) with a LOWER null percentile
+  (measured 82nd, lands), and under P14 a composition term turning POSITIVE (point +0.03;
+  measured **-0.040**, refuted) with selection falling below +0.060 (point +0.04; measured
+  **+0.037**, lands almost exactly). My mechanism was that the global score's -0.440 Asia /
+  +0.360 US loadings would make the book a US tilt, and that the tilt would raise skill
+  against the whole pool while the region-matched null absorbed it. **That reasoning is
+  inconsistent with the book I wrote: the (calendar peer x depth tercile) quota neutralises
+  the region axis AT ENTRY, which is the entire reason it is mandatory.** A score's region
+  loading cannot reach a quota'd book's composition — so the -0.440-versus-+0.044 difference
+  had to appear as SELECTION, which is exactly where it appeared. The available amendment was
+  to read my own construction before pre-signing a composition move; I did not write it.
+  **Third instance of the 2026-12-03(c) shape** (P4 unamended after a free screen had already
+  refuted its premise), and the first where the contradicting evidence was not a measurement
+  at all but the candidate's own code.
+  **The standing rule that follows, and it is general:** under a peer quota, a score's
+  geography loading is priced in the SELECTION term and not in `null_median - pool`. Any
+  prediction about a quota'd book's composition must come from the quota's own axes (here:
+  peer group and depth tercile), never from the score's correlation with a region indicator.
+  **What the pair closes.** The dependence statistic carries +0.037 of selection with the
+  confounded leg and +0.060 with the clean one, and **neither clears the null bar or the
+  train-skill gate** (train skill -0.079 for both, train Sharpe 0.45 against the pool's
+  0.524, maxDD -66%). **P15 lands** (validation turnover 1.8x against a registered 1.0x-3.0x;
+  eleventh consecutive turnover pre-registration).
+  **Anti-candidates travelling with this pair:** the GLOBAL-leg lower-tail-dependence score
+  at any window or construction on this panel (it is the confounded leg and it is now priced
+  as strictly worse in selection); and the volatility-decile exclusion as a route to rescuing
+  either leg (`#563`(c) requires both the measurement-error and the confound argument, and
+  the US source's GARCH-filter robustness supplies only one). What stays OPEN and is the one
+  thing this pair did not settle: the within-market leg at the FAITHFUL five-parameter copula
+  estimator, which is ~70,000 MLEs per call and outside the protocol's time budget — so it is
+  open in principle and unreachable in practice, and should be recorded as unreachable rather
+  than untried.
+
