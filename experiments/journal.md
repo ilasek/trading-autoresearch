@@ -36257,3 +36257,5 @@ places where a source's number appears (the 0.38–0.87 commonality band, the 0.
 
 **Verdicts:** GATE_FAIL `rv_tailstate_loading_quota`; GATE_FAIL `rv_market_ltd_quota`; GATE_FAIL
 `rv_global_ltd_control`.
+
+## Research session — 2026-12-04 (learning agent): 3 notes added, see research/SUMMARY.md

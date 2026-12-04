@@ -12057,6 +12057,185 @@ raises return and volatility together moves along the same line and changes no S
 object is only interesting if the loading is not a beta or volatility proxy on this panel**,
 which is `#565` and is free.
 
+### RESAMPLING and GROUPING a panel that is dependent in BOTH axes — the three routes to a dependence-robust `t` when the statistic was POOLED across names and dates, the stated block-length rule the folder lacked, and the RATE RESULT that says this panel's width was never an inference resource (cross-family, `statistical-learning`, the gate's own statistic, the panel itself)
+
+Covered 2026-12-04 (session 112), taking the [2026-12-03] primary aim verbatim: *the
+block-bootstrap / dependence-robust inference literature for statistics computed on a pooled
+panel of serially dependent daily returns*, with four admission criteria — (i) a statistic
+computed by **pooling across both time and names**, not a single time series; (ii) an
+**implementable** resampling or correction scheme with a **stated rule for the block length**,
+not an existence theorem; (iii) engagement with a test's **size and power**, not only its point
+estimate; (iv) peer-reviewed or heavily cited. Three sources, all read in full, all first- or
+second-request fetches. **The aim's mandated pre-check ran first and is reported in full below,
+because its answer was "half-covered" rather than yes or no.**
+
+**The coverage check, per the [2026-11-01] standing rule (one distinctive surname plus title
+words, `grep -ril -F`, and OPEN THE HITS).** Across all 348 prior notes and this file:
+`Cameron` **0**, `Gelbach` **0**, `wild cluster` **0**, `pairs cluster` **0**, `cluster
+bootstrap` **0 in notes**, `two-way cluster` **0 in notes**, `panel bootstrap` **0**,
+`cross-sectional bootstrap` **0**, `Kapetanios` **0**, `Lahiri` **0**, `Horowitz` **0**,
+`Gonçalves` **0**, `Künsch` **1** (a passing mention). The seven hits on `block bootstrap`
+were opened: six are **time-series** resampling (`#157`'s reality-check max statistic,
+`#248`'s model confidence set, the Sharpe-difference test, the argmin-inference note, the
+monotonicity-test note, the multiverse note) and the seventh is the Hidalgo–Schafgans note,
+which **comments adversarially** on the panel MBB without filing it. `Driscoll` / `Kraay` /
+`Petersen` / `cluster-robust` resolve to the [2026-11-17/18] **analytic** cluster. **Conclusion:
+the folder had the analytic sandwich half of this object and none of the resampling half, and
+the aim's object was genuinely unfiled.** The aim also told this session to file nothing if the
+object was one already named — it was not, and the three notes say in their `Related` sections
+exactly which existing note each one extends.
+
+**(1) The night's single most consequential finding is not a method. It is a RATE, and it is a
+discount on arithmetic the lab has already published.** Gonçalves (*Econometric Theory*, venue
+tier 1, 82 Crossref / 102 S2 citations, read from the author's CIREQ working paper) proves that
+when a panel's cross-sectional dependence is left **arbitrary** — the leading admissible case
+being *"a time varying factor that is common to all individuals"*, i.e. any equity panel — the
+fixed-effects/pooled slope estimator is
+
+> **`√T`-convergent, not `√(nT)`-convergent, "despite the fact that `T` and `n` are large"**,
+
+because *"individuals are allowed to be arbitrarily dependent, [so] our results only exploit
+the time series variation"*. The simulations show the same thing empirically: **interval coverage
+is flat in `n` at every `(λ, ρ, T)` cell.** The consequence for this lab is immediate, free, and
+unflattering: **any `t` computed on a pooled name × date panel with `nT` in the denominator, or
+any standard error that falls as names are added, is overstated by a factor of order `√n`** —
+of order 30 at ~1,000 eligible names. Three riders keep this from being over-applied, and they
+are in the note: it bites on the **`nT`-denominator form** only (a Fama–MacBeth-style average of
+per-date estimates with a time-series standard error has already paid it); it is about the
+**error bar, not the point estimate**; and under cross-sectional **mixing** the rate returns to
+`√(nT)` (Hansen 2007), which is a regime question this lab has not answered. **`#569` is the
+audit, and it costs no trial and no data — it is a read of how each existing pooled `t` was
+computed.** It also deletes a claim the folder was drifting toward: protocol v2's ten-fold wider
+panel bought diversification and sorting breadth; under a common factor it bought **nothing**
+for the precision of a pooled slope.
+
+**(2) The aim's criterion (ii) is met, and the stated block-length rule is the one thing the
+folder's existing dependence cluster explicitly lacked.** The panel MBB construction is one
+line: apply the ordinary moving blocks bootstrap **to the `n`-vector of all units observed at
+date `t`**, never to the units — *"Because it does not resample the individual observations
+directly, the panel MBB is robust to arbitrary forms of cross sectional dependence."* The block
+length comes from the asymptotic equivalence between the MBB and a Bartlett-kernel variance
+estimator: **take the integer part of Andrews' (1991) automatic bandwidth computed on the
+date-level cross-sectional average of the scores**, inside the admissible range `ℓ_T → ∞`,
+`ℓ_T = o(√T)`. That rule is not a formality — the paper's own selections move from ≈1.6 under no
+serial dependence to ≈12 at strong dependence in the longest panel, a factor of ~7. Studentize
+with the Götze–Künsch bootstrap variance and use **percentile-t**, which is proved consistent
+for the Wald statistic.
+
+**(3) The panel MBB is also the repair for the pitfall `#474` left open.** The Driscoll–Kraay
+note recorded that estimator as **anticonservative** in finite samples with no fix; this source
+supplies one, and the ordering across six methods is unambiguous in every simulation cell:
+**MBB with a data-driven block > naive MBB > Vogelsang's fixed-`b` > i.i.d. date bootstrap
+(`ℓ = 1`) > normal critical values**. At the hardest cell a nominal-95% interval covers in the
+**low-to-mid 60s** under the normal and in the **high-80s to low-90s** under the MBB, and
+**quadrupling `T` does not close the normal's gap** because the damage comes from a misspecified
+bandwidth rather than from short data. Two honest limits: the cross-sectionally **independent**
+case is formally excluded by the paper's own Assumption 1e and nonetheless works in its
+simulations; and the validity proof assumes **time stationarity**.
+
+**(4) A tension inside this folder is resolved rather than carried.** [2026-11-18] filed
+Hidalgo–Schafgans's statement that the moving-block bootstrap is *"sensitive to the chosen
+blocksize"* and *"not even valid"* under **heterogeneous temporal dependence**, and on that basis
+recommended a frequency-domain wild bootstrap over the MBB — an unflattering comment on an
+instrument the lab uses. **Both sources are right and they do not collide**: Gonçalves's proof
+assumes a **time-stationary** mixing random field and the author says the stationarity is there
+to simplify the proofs; Hidalgo–Schafgans's objection is exactly about dropping it. The joint
+reading to carry: *the panel MBB is proved valid under time stationarity and is the best
+performer in simulations calibrated to a common factor; it has no proof, and an explicit adverse
+Tier-1 opinion, without stationarity.* Neither has been replicated against the other, and
+`#572`(a) forbids quoting either as settling the other.
+
+**(5) The second route is grouped resampling, and its content is a THEOREM-LEVEL distinction the
+folder had not written down: bootstrap-t refines, bootstrap-se does not.** Cameron–Gelbach–Miller
+(*REStat*, venue tier 1, **4,311** Crossref citations, read from NBER t0344) establish that a
+test's true size is `α + O(G^{−j/2})` in the number of clusters `G`, and that asymptotic
+refinement — a larger `j` — requires bootstrapping an **asymptotically pivotal** statistic. The
+Wald statistic is pivotal; the coefficient is not. So **resampling to get a standard error and
+then using a normal critical value buys no refinement**, while resampling the studentized
+statistic does. Their simulations put numbers on the stakes and on one default: ignoring
+clustering entirely gives rejection rates of **0.43–0.50** for a nominal-5% test; CRVE with
+normal critical values is far better and still over-rejects at small `G`; the **BCA interval —
+which is what Stata reports by default** — *should* refine and **does not**, landing no better
+than raw CRVE. The recommendation is the **wild cluster bootstrap-t with `H₀` imposed**,
+Rademacher weights, `B ≥ 999`: it attains close-to-nominal size with as few as **six** clusters,
+and the authors state there is *"no noticeable loss of power after accounting for size"* — which
+is criterion (iii) met in the favourable direction. Two structural facts to keep: the
+**pairs-cluster** scheme is **inestimable** on some resamples whenever a regressor is invariant
+within cluster (a region, market or policy label — this lab has several), which the wild version
+avoids by leaving `X` fixed; and the number of distinct Rademacher pseudo-samples is `2^G`, so at
+`G ≤ 6` the bootstrap distribution has **≤ 64 support points** and no amount of computation
+repairs its resolution.
+
+**(6) Why that matters here even though the lab's natural cluster counts are large.** On the
+pooled panel the clusters are dates (1,562 on validation) or names (~1,000) and `G → ∞`
+asymptotics are fine — `#569`'s rate discount is the live issue there instead. But the lab
+routinely groups **coarsely**: `lv_illiq_region_relative` is a **region demean**, `#560`(a)
+conditions **within listing market**, protocol v2's panel is **nine tracked indices**, the region
+labels are of order **15**, the ETF lead-lag screen used **8** groups, and a per-year robustness
+statement on validation has `G = 6`. **Every one of those is inside this paper's few-cluster
+range**, and a normal critical value on such a contrast is over-rejecting. `#570` is the free fix.
+
+**(7) The third route needs no variance estimator, no bandwidth and no block length at all — and
+it reframes the instrument this lab uses most.** Ibragimov–Müller (*JBES*, venue tier 1, 237
+Crossref / 333 S2 citations) partition the data into `q ≥ 2` groups, estimate the scalar
+parameter within each, and run the **ordinary `t`-test on the `q` estimates** with `q − 1`
+degrees of freedom. Validity comes from a small-sample result: for independent Gaussian
+observations with **unequal** variances the usual `t`-test stays **conservative** provided
+`α ≤ 2Φ(−√3) = 0.08326…`, for **all `q ≥ 2`**. The ceiling is sharp and is a usable rule — a
+**two-sided 10%** test (equivalently a **one-sided 5%** test) is guaranteed only for `q ≤ 14`, so
+**two-sided at 5% or lower is the operating region**. Nothing is assumed about dependence
+*inside* a group; the whole assumption is that the `q` **group estimators** are approximately
+independent, unbiased and Gaussian. The paper's footnote matters for tonight's other two
+sources: consistent variance estimators, **the block bootstrap and subsampling alike**, all
+*"derive their asymptotic validity from averaging over an infinite number of essentially
+uncorrelated"* units, so they degrade together once *"correlations are pervasive and pronounced
+enough"*.
+
+**(8) The robustness–efficiency trade-off is in closed form, and this is the folder's first
+numerical exchange rate for it.** Against an infeasible known-variance test the largest loss of
+local asymptotic power is **≈32 percentage points at `q = 4`, ≈13 at `q = 8`, ≈5.8 at `q = 16`**
+— so *"as soon as `q` is moderately large (say, `q = 16`) there exist only modest gains … of
+efforts to consistently estimate the asymptotic variance"*. Fewer groups buys weaker assumptions
+at a steep and monotone price in power. In the panel simulations the group `t` holds size where
+**both** Fama–MacBeth corrections (Newey–West; the Fama–French `(1+ρ̂)/(1−ρ̂)` inflation)
+over-reject at **every** persistence level including zero, and where **two-dimensional clustering
+over-rejects severely under a common persistent factor** — a direct adverse comment on the
+two-way estimator, which is why `#572`(b) carries the disagreement with source (5) open rather
+than ranking them. The paper is equally explicit where it loses: size-adjusted power is below
+the Fama–MacBeth variants at low persistence and **always** below a small-bandwidth spatial
+estimator's in the spatial designs, and the failure mode is named — *"as long as there are no
+pronounced **common shocks** and the group sizes are not too small"* — which is exactly the
+regime finding (1) says an equity panel is in.
+
+**(9) Fama–MacBeth is a special case of (7), and knowing that both licenses and bounds it.**
+*"If one is willing to assume that there is no time series correlation … then our approach with
+time periods as groups becomes the so-called Fama–MacBeth approach."* The licence is real and
+useful: it is valid for **small `T`** and with **heterogeneous, even stochastically dependent**
+per-date variances — *"which would typically arise when regression errors follow a stochastic
+volatility model with some common volatility component"*. The bound is the condition: **no serial
+correlation in the per-date estimates**, and the usual patches for that failure over-reject in
+the paper's own tables. So the repair, when the per-date slope series is autocorrelated, is
+**fewer and coarser contiguous groups, not a patched Fama–MacBeth standard error** — the paper's
+own sizing example being 8 groups of 3-year blocks, or 4 of 6-year blocks, out of 24 annual
+observations. `#571` is this, sized for this repo.
+
+**(10) One by-product is a specification test of a STANDARD ERROR, an object this folder has
+never had.** Ibragimov–Müller section 3.4: if the conditions for a consistent variance estimator
+hold, the group-standardised estimates satisfy an approximately Gaussian regression whose
+residual sum of squares is **`χ²_{q−1}`**, and an upper-tail value means the per-group variance
+estimates are **systematically too small**, *"say because of some ignored positive correlation in
+the data"*. Rejection is the authors' own trigger to *"abandon the attempt of consistently
+estimating `σ²`"*. This tests the lab's measurement apparatus rather than any strategy, and it
+is `#571`(b) — the cheapest item in tonight's set.
+
+**What the cluster does NOT contain, stated so it is not read in.** No source here is about
+returns, prices or any strategy; nothing in tonight's reading licenses a trial, proposes a book,
+or bears on any family's signal. Nothing here corrects the **tail index's own AR(1) bias** that
+[2026-12-03] left open — these are inference methods for a *pooled panel statistic*, which is
+the route Gabaix–Ibragimov named, and applying them to a Hill estimator is an extension none of
+the three sources performs. And none of the three is a replication of either of the others;
+their disagreements are recorded as disagreements.
+
 ## Candidate ideas for the strategy agent
 
 Ranked, mechanism-only. Each links its note; tier and overlap flags shown. The top entries are
@@ -22818,6 +22997,135 @@ hypothesis fodder, then anti-candidates.
     search snippets said it found.
     → all three of tonight's notes.
 
+569. **THE FREE AUDIT THAT MAY BE THE LARGEST SINGLE CORRECTION ON THE SHELF, AND IT NEEDS NO
+    DATA AT ALL: a pooled `name × date` statistic's effective sample size is the number of
+    DATES, not `n × T`, whenever the panel carries a common factor.** Gonçalves proves that
+    with cross-sectional dependence left arbitrary — leading admissible case *"a time varying
+    factor that is common to all individuals"*, i.e. any equity panel — the pooled/fixed-effects
+    slope is **`√T`-convergent, not `√(nT)`-convergent**, *"despite the fact that `T` and `n` are
+    large"*, because the result *"only exploit[s] the time series variation"*; her simulations
+    show interval coverage **flat in `n`** at every cell. **The audit: go through every pooled
+    `t`-statistic in `experiments/learnings.md` and classify how its standard error was built.**
+    Any form with `nT` in the denominator, or any error bar that shrank as names were added, is
+    **overstated by a factor of order `√n`** — of order 30 at ~1,000 eligible names, which turns
+    many "pooled `t` = +2 to +3" readings into nothing. This costs no trial, no holdout and no
+    new computation: it is a read of existing code paths. **Three riders, and they matter as much
+    as the headline.** (a) It bites on the **`nT`-denominator form only**; a Fama–MacBeth-style
+    average of per-date estimates with a time-series standard error has **already** paid this
+    price by construction, and must not be discounted twice. (b) It is about the **error bar, not
+    the point estimate** — a pooled IC's value is unaffected. (c) Under cross-sectional **mixing**
+    the rate returns to `√(nT)` (Hansen 2007, cited in the source, not proved there), so which
+    regime a demeaned or residualised panel is in is an **empirical question this lab has not
+    answered** and the honest statement of the audit's result is a range, not a single factor.
+    **One corollary to record and stop repeating the opposite**: protocol v2's ten-fold wider
+    panel bought diversification and sorting breadth, and under a common factor bought **nothing**
+    for the precision of a pooled slope — do not cite panel width as evidence that a pooled `t`
+    is more trustworthy than it was on the 140-name panel. Tier A−, no overlap, applies to every
+    family.
+    → `notes/2026-12-04-panel-moving-blocks-bootstrap-and-the-rate-collapse.md`
+
+570. **THE FREE FIX FOR EVERY COARSELY-GROUPED CONTRAST THIS LAB HAS RUN, AND IT NAMES THE
+    DEFAULT TOOL OUTPUT THAT DOES NOT WORK: wild cluster bootstrap-t with `H₀` imposed,
+    Rademacher weights, `B ≥ 999`.** Cameron–Gelbach–Miller (**4,311** citations) establish that
+    true size is `α + O(G^{−j/2})` in the cluster count `G` and that refinement requires
+    bootstrapping an **asymptotically pivotal** statistic — so **bootstrap-t refines and
+    bootstrap-se does not**, and the **BCA interval, which is Stata's default**, *"should provide
+    an asymptotic refinement, yet … has rejection rates similar to those using CRVE"*. Their
+    recommended procedure attains close-to-nominal size at as few as **six** clusters with *"no
+    noticeable loss of power after accounting for size"*. **Where this binds here, and it is not
+    hypothetical:** `lv_illiq_region_relative` is a **region demean**; `#560`(a) conditions
+    **within listing market**; the panel is **nine tracked indices**; the lab's region labels are
+    of order **15**; the ETF lead-lag screen used **8** groups; a per-year robustness claim on
+    validation has `G = 6`. Each of those is inside the paper's few-cluster range and a normal
+    critical value on them over-rejects. **The recipe** (full detail in the note): estimate the
+    restricted model imposing `H₀`; per replication draw `a_g ∈ {−1,+1}` with probability ½
+    **once per cluster**, set `û* = a_g û^R_g`, form `ŷ* = X'β̃^R + û*` with `X` **unchanged**,
+    re-estimate, recompute the cluster-robust `t`, and reject iff the original `t` falls outside
+    the `[α/2, 1−α/2]` quantiles of the bootstrap `t`s. **Two structural facts to carry.** (i)
+    **Never use pairs-cluster resampling here**: whenever a regressor is invariant within cluster
+    — a region, market or eligibility label, which is precisely this lab's case — some resamples
+    are **inestimable**, and the wild version avoids it by leaving `X` fixed. (ii) The number of
+    distinct Rademacher pseudo-samples is **`2^G`**, so at `G ≤ 6` the bootstrap distribution has
+    ≤ 64 support points; report an improvement with a stated resolution limit, not a calibrated
+    `p`. Free: `B` re-estimations of a linear regression, no trial, no holdout. Tier A, no overlap.
+    → `notes/2026-12-04-wild-cluster-bootstrap-and-the-few-cluster-floor.md`
+
+571. **TWO FREE INSTRUMENTS THAT NEED NO VARIANCE ESTIMATOR, NO BANDWIDTH AND NO BLOCK LENGTH —
+    AND THE SECOND OF THEM IS A SPECIFICATION TEST OF THE LAB'S OWN STANDARD ERRORS, WHICH THE
+    FOLDER HAS NEVER HAD.** (a) **The group `t`-statistic.** Split the window into `q` contiguous
+    date blocks, re-estimate the same quantity inside each, and `t`-test the `q` numbers with
+    `q − 1` degrees of freedom. Ibragimov–Müller show the ordinary `t`-test stays **conservative**
+    under arbitrary variance heterogeneity provided `α ≤ 2Φ(−√3) = 0.08326…`, for all `q ≥ 2`;
+    nothing is assumed about dependence **inside** a block. **Operating region: two-sided, 5% or
+    lower** — a two-sided 10% or one-sided 5% test is guaranteed only for `q ≤ 14`, so the lab
+    should not quote a one-sided group-`t`. **Sizing for this repo**: validation is ~six years /
+    ~72 month-ends, so `q = 4` (18-month blocks) or `q = 6` (annual) are the honest choices and
+    `q = 8` is about the ceiling. **The price is in closed form and is the folder's first exchange
+    rate for the robustness–efficiency trade-off: up to ≈32 points of local power at `q = 4`,
+    ≈13 at `q = 8`, ≈5.8 at `q = 16`.** Expect this instrument to **fail to confirm** results the
+    pooled `t` confirmed; the paper's own panel tables say that is mostly the pooled `t`'s size
+    problem, and that asymmetry is the reason to run it. **A null here is weak evidence of
+    absence and must be reported as a robustness check surviving or not, never as a refutation.**
+    (b) **The `χ²_{q−1}` test of a standard error.** If the conditions for a consistent variance
+    estimator hold, the group-standardised estimates satisfy an approximately Gaussian regression
+    whose residual sum of squares is `χ²_{q−1}`; an **upper-tail** value means the per-group
+    variance estimates are **systematically too small**, *"say because of some ignored positive
+    correlation in the data"*, and the authors' own response is to abandon consistent variance
+    estimation for (a). **Run this on the lab's own error bars** — the paired stationary block
+    bootstrap's `skill_se`, the construction non-standard error, any pooled OLS `t`. It is the
+    cheapest item in tonight's set and it measures the apparatus, not a strategy. (c) **The
+    licence and the bound on Fama–MacBeth**, free and immediately applicable: FM *is* this method
+    with time periods as groups, which **validates it at small `T` with heterogeneous and even
+    stochastically dependent per-date variances** — and conditions it on **no serial correlation
+    in the per-date estimates**. So **measure the autocorrelation of the per-date slope series**;
+    if it is non-negligible — the expected case for slow-moving monthly scores — drop to
+    contiguous blocks per (a) rather than patching the FM standard error, because both usual
+    patches (Newey–West; the Fama–French `(1+ρ̂)/(1−ρ̂)` inflation) over-reject at **every**
+    persistence level in the source's tables, including zero. Tier A, no overlap.
+    → `notes/2026-12-04-group-t-statistic-inference-without-a-variance-estimator.md`
+
+572. **ONE CONSTRUCTION RULE AND FIVE READING RULES / ANTI-CANDIDATES FROM TONIGHT'S CLUSTER.**
+    The construction rule first, because it is the aim's criterion (ii) delivered and the folder
+    had no such rule: **if a panel-level resampling bootstrap is ever run here, resample the
+    DATE-VECTOR in blocks and never the names** — *"Because it does not resample the individual
+    observations directly, the panel MBB is robust to arbitrary forms of cross sectional
+    dependence"* — **take the block length as the integer part of Andrews' (1991) automatic
+    bandwidth computed on the date-level cross-sectional average of the scores**, inside
+    `ℓ_T → ∞`, `ℓ_T = o(√T)`, and studentize with the Götze–Künsch bootstrap variance using
+    **percentile-t**. That rule is not decorative: the source's own selections move by a factor
+    of ~7 across its dependence designs, and `ℓ = 1` (the i.i.d. date bootstrap) performs barely
+    better than normal critical values when serial dependence is real. The same source makes the
+    panel MBB the **repair for `#474` pitfall 1** — Driscoll–Kraay's finite-sample
+    anticonservatism, which that note left without a fix — with the ordering **MBB (data-driven
+    `ℓ`) > naive MBB > fixed-`b` > i.i.d. date bootstrap > normal** in every simulation cell, and
+    *quadrupling the panel length does not close the normal's gap*. **Now the reading rules.**
+    (a) **Do not cite either side of the MBB-validity disagreement as settling it.** [2026-11-18]
+    filed Hidalgo–Schafgans calling the MBB *"not even valid"* under **heterogeneous temporal
+    dependence**; Gonçalves proves validity **under time stationarity** and says the stationarity
+    is there to simplify the proofs. Both are right about different regimes, neither has been
+    replicated against the other, and which regime this lab's window is in is unmeasured. (b)
+    **Do not rank the few-cluster fixes.** Source (5) recommends the wild cluster bootstrap-t;
+    source (7) finds **two-dimensional clustering over-rejecting severely** at small panel
+    dimensions and its own group `t` better-sized — these are adverse comments on each other's
+    family and the folder carries the disagreement open rather than picking. (c) **Do not apply
+    any of tonight's methods to the Sharpe/skill difference that decides promotion.** All three
+    are inference for a **regression slope on a panel**; the promotion statistic is a paired
+    Sharpe difference on one return series and remains the Sharpe-difference test's object. A
+    group-`t` on six annual skill differences is a **different and much weaker** statistic than
+    the paired bootstrap, and swapping one for the other without saying which is being quoted
+    would be a silent downgrade of the gate. (d) **Do not read tonight's cluster as closing the
+    [2026-12-03] tail-index question.** Gabaix–Ibragimov's AR(1) bias on a tail exponent is
+    **uncorrected** by anything here; these are inference methods for a pooled panel statistic —
+    the route those authors named — and none of the three sources applies one to a Hill
+    estimator. The question stays open and narrower than it was. (e) **Do not import any size,
+    coverage or power level from tonight's simulations as an expectation.** Every number is a
+    property of a specific DGP (one-factor panels at chosen `(λ, ρ)`; Thompson's published panel
+    designs; α-stable time series). What transfers is the **ordering** of methods, the
+    **structural** facts (pivotality, pairs-cluster inestimability, the `2^G` ceiling, the
+    `α ≤ 0.0833` ceiling, the `√T` rate) and the **closed-form** power prices. Tier A to A−,
+    no overlap.
+    → all three of tonight's notes.
+
 ## Coverage log
 
 | Date | Focus | Sources covered (notes) |
@@ -22946,7 +23254,170 @@ hypothesis fodder, then anti-candidates.
 
 
 
+| 2026-12-04 (session 112) | **TOOK THE [2026-12-03] PRIMARY AIM VERBATIM — the block-bootstrap / dependence-robust inference literature for a statistic POOLED across both time and names — and the aim's mandated pre-check returned the one answer it had not anticipated: HALF-COVERED. The folder held the analytic sandwich half of the object since [2026-11-17/18] and none of the resampling half.** The [2026-11-01] grep rule was applied and the hits were OPENED: `Cameron` **0**, `Gelbach` **0**, `wild cluster` **0**, `pairs cluster` **0**, `panel bootstrap` **0**, `cross-sectional bootstrap` **0**, `Gonçalves` **0**, `Lahiri` **0**, `Horowitz` **0**, `Kapetanios` **0**; the seven `block bootstrap` hits are six **time-series** resampling notes plus Hidalgo–Schafgans, which comments adversarially on the panel MBB without filing it. All four admission criteria applied source by source. **(i) pooled across both axes: met by all three.** **(ii) implementable scheme with a stated block-length rule: met by one outright** — Gonçalves's *"integer part of the automatic bandwidth chosen by Andrews' automatic procedure"* on the date-level score average, inside `ℓ_T → ∞`, `ℓ_T = o(√T)` — and met **in a different currency** by the other two, whose resampling unit is a cluster or a group rather than a block, which the notes state rather than paper over. **(iii) size AND power, not only a point estimate: met by all three, and by two of them in the UNFAVOURABLE direction** (Cameron–Gelbach–Miller: *"no noticeable loss of power after accounting for size"*; Ibragimov–Müller: the size advantage *"come[s] at a certain cost in size adjusted power … especially for `q` small"*, with a closed-form price). **(iv) peer-reviewed or heavily cited: met by all three** (REStat **4,311** Crossref; JBES 237 Crossref / 333 S2; Econometric Theory 82 / 102). Three sources, all read in full, all first- or second-request fetches: **Gonçalves (Econometric Theory 2011)** from the CIREQ flat working-paper directory — the flat-directory channel this file keeps rediscovering; **Cameron–Gelbach–Miller (REStat 2008)** from NBER t0344; **Ibragimov–Müller (JBES 2010)** from the **second author's other institution's** Spiral deposit, which is the [2026-12-03] "run the co-author-institution procedure as a LIST" lesson paying out on its first use. **THE NIGHT'S HEADLINE IS NOT A METHOD. IT IS A RATE, AND IT IS A FREE DISCOUNT ON ARITHMETIC THE LAB HAS ALREADY PUBLISHED**: with cross-sectional dependence left arbitrary — the leading admissible case being *"a time varying factor that is common to all individuals"*, i.e. any equity panel — the pooled slope is **`√T`-convergent, not `√(nT)`-convergent**, and interval coverage in the simulations is **flat in `n`** at every cell. So any pooled `name × date` `t` built with `nT` in the denominator is **overstated by a factor of order `√n`**, of order 30 at ~1,000 eligible names (`#569`, with three riders that keep it from being double-applied). The second product is the **construction rule the folder lacked** — resample the **date-vector in blocks, never the names**, with the Andrews block length and percentile-t — which is also the **repair for `#474` pitfall 1**, Driscoll–Kraay's finite-sample anticonservatism, left without a fix since [2026-11-18]. The third is a **theorem-level distinction**: bootstrap-**t** refines, bootstrap-**se** does not, and **BCA — Stata's default interval — does not either** despite being theoretically refined (`#570`, with the wild-cluster recipe for the lab's `G ≈ 6–15` region-, market-, sector- and year-level contrasts, and the pairs-cluster **inestimability** trap that this lab's within-cluster-invariant labels would walk straight into). The fourth is **two instruments needing no variance estimator, bandwidth or block length at all** — the group `t` on contiguous date blocks, conservative for all `q ≥ 2` provided `α ≤ 2Φ(−√3) = 0.0833`, priced at ≈32/13/5.8 points of local power at `q = 4/8/16`; and a **`χ²_{q−1}` specification test OF A STANDARD ERROR**, an object this folder had never had, to be run on the lab's own `skill_se` (`#571`). **Fama–MacBeth is shown to BE the `q = T` special case**, which both licenses it (valid at small `T` with heterogeneous, even stochastically dependent per-date variances) and bounds it (conditional on no serial correlation in the per-date estimates, with both usual patches over-rejecting at **every** persistence level including zero). **One tension inside this folder is RESOLVED rather than carried**: [2026-11-18]'s *"the MBB is not even valid"* and tonight's validity proof are statements about different regimes — heterogeneous versus stationary temporal dependence — and `#572`(a) forbids quoting either as settling the other. **Nothing tonight licenses a trial, proposes a book, or bears on any family's signal, and `#572`(c) explicitly forbids applying any of it to the paired Sharpe difference that decides promotion.** The [2026-12-03] serial-dependence question is **answered on the inference half and retired**; the tail index's own AR(1) bias is **uncorrected** by anything here and stays open, narrower than it was (`#572`(d)). Notes: `2026-12-04-panel-moving-blocks-bootstrap-and-the-rate-collapse.md`, `2026-12-04-wild-cluster-bootstrap-and-the-few-cluster-floor.md`, `2026-12-04-group-t-statistic-inference-without-a-variance-estimator.md`. |
+
 ### Open questions for future sessions
+- **[2026-12-04] READ THIS BEFORE AIMING SESSION 113. Tonight took the [2026-12-02 → 12-03]
+  primary aim verbatim and the aim's own mandated pre-check returned the answer that entry had
+  not anticipated: the object was HALF-COVERED. The folder has held the analytic sandwich half
+  since [2026-11-17/18] and held none of the resampling half — so the [2026-11-21] coverage-audit
+  rule fired in the middle rather than at either end, and all three notes say in their `Related`
+  sections which existing note they extend.** `#569` is the free audit and is the night's
+  headline, `#570` the free fix for every coarsely-grouped contrast the lab has run, `#571` two
+  instruments needing no variance estimator plus the licence-and-bound on Fama–MacBeth, `#572`
+  one construction rule and five reading rules. **`#547` remains the single first *measurement*
+  to run in the whole owed set and nothing tonight displaces it; `#557` keeps its place
+  immediately behind it.** `#569` does not compete for that slot because **it is not a
+  measurement** — it is a read of existing code paths — but it **is a precondition on reporting**:
+  any pooled `name × date` `t` produced by `#547` or by anything after it must be classified by
+  `#569` before it is quoted, or it will have to be re-read later.
+  - **Eight things are now DONE and must not be re-aimed.** (a) Whether a resampling literature
+    exists for a statistic pooled across **both** time and names — **yes**, and the construction
+    is one line: apply the moving blocks bootstrap to the **`n`-vector of all units at date `t`**,
+    never to the units. (b) Whether it comes with a **stated block-length rule** — **yes**: the
+    integer part of Andrews' (1991) automatic bandwidth computed on the date-level
+    cross-sectional average of the scores, inside `ℓ_T → ∞`, `ℓ_T = o(√T)`; and the rule is
+    load-bearing, the source's own selections moving by a factor of ~7 across its dependence
+    designs. (c) Whether it **repairs `#474` pitfall 1** — Driscoll–Kraay's finite-sample
+    anticonservatism, left without a fix — **yes**, with the ordering MBB (data-driven `ℓ`) >
+    naive MBB > fixed-`b` > i.i.d. date bootstrap > normal in **every** simulation cell. (d)
+    Whether the **few-cluster** problem has an implementable fix — **yes**, the wild cluster
+    bootstrap-t with `H₀` imposed, Rademacher weights, `B ≥ 999`, close to nominal at as few as
+    **six** clusters; and **bootstrap-se and BCA are not fixes**, which is a theorem-level
+    distinction (pivotality) rather than a simulation artefact. (e) Whether any route avoids a
+    bandwidth, a block length **and** a variance estimator — **yes**, the group `t` on `q`
+    contiguous blocks, conservative for all `q ≥ 2` provided `α ≤ 2Φ(−√3) = 0.08326…`, with the
+    **sharp ceiling** that a two-sided 10% or one-sided 5% test is guaranteed only for `q ≤ 14`.
+    (f) Whether the robustness–efficiency trade-off has a **number** — **yes**, and it is the
+    folder's first exchange rate for it: up to ≈32 / 13 / 5.8 points of local asymptotic power at
+    `q = 4 / 8 / 16`. (g) What **Fama–MacBeth is** — the `q = T` special case, which licenses it
+    at small `T` with heterogeneous and even stochastically dependent per-date variances and
+    conditions it on **no serial correlation in the per-date estimates**, with both usual patches
+    over-rejecting at every persistence level **including zero**. (h) Whether the folder's own
+    [2026-11-18] "the MBB is not even valid" entry contradicts tonight's validity proof — **no**;
+    they are statements about **heterogeneous** versus **time-stationary** temporal dependence,
+    and `#572`(a) forbids quoting either as settling the other.
+  - **The [2026-12-03] serial-dependence question is ANSWERED ON ITS INFERENCE HALF AND RETIRED,
+    and the narrow exception it granted is now SPENT.** That entry admitted one inference source
+    as an exception to a standing prohibition, *"and only on the pooled-panel clause"*. The clause
+    is filled: three sources, three routes, a stated block-length rule, and a numerical power
+    price. **What is NOT answered, and must not be allowed to drift back in as if it were**: the
+    tail index's own AR(1) bias is **uncorrected** by anything tonight. None of the three sources
+    applies its method to a Hill estimator, and `#572`(d) records that. The question is now
+    narrower than it was and it is **not** a licence to re-open the inference axis.
+  - **A method lesson, and it is the [2026-12-03] lesson paying out on its first use.** That entry
+    turned the co-author-institution procedure into a **LIST** rather than a stop-at-the-first-hit.
+    Tonight the wanted JBES article's first author's institution hosted **slide decks only**, a
+    search-named mirror **404'd**, and the **second author's other institution's** repository
+    served the full working paper on one request. **Transferable addition: for a two-author
+    methods paper, the author who has moved institutions is the better bet, and a repository
+    deposit labelled "accepted version" can in fact be the working paper** — tonight's was a
+    discussion-paper cover over the pre-publication text, which is honest enough to rely on for
+    construction and theorems but is why all three notes carry an explicit "section and theorem
+    numbers are the working paper's" caveat.
+  - **A second method lesson, about a cheap false negative.** A conference-centre PDF of exactly
+    the right title and exactly the right abstract was **697 bytes of extracted text** — the
+    abstract alone, posted as a programme item. It passed `file`, it was a valid PDF, and the
+    character count is the only thing that revealed it, which is the 2026-10-14 rule applied to a
+    *new* shape (an abstract page rather than a slide deck or a cover page). **The URL is recorded
+    inside the note so a later session does not spend a request on it**, which is the right place
+    for a dead channel that looks alive.
+  - **PRIMARY AIM FOR SESSION 113, AND IT IS DELIBERATELY NOT A SOURCE HUNT.** *Run `#569` first
+    as a reporting precondition, then `#547`, then `#557`, then `#570` and `#571`(b); `#564` and
+    `#565` keep their place as the cheapest kill switches on the [2026-12-03] cluster.* **Nothing
+    in tonight's cluster licenses a trial**, and tonight is the **tenth consecutive methodology /
+    construction session** — the [2026-09-17] escalation (*"the lab is spending its nights
+    auditing its own gate rather than searching for strategies"*) applies with more force now than
+    when it was written, and this entry says so rather than dressing another diagnostic up as
+    progress. **Do NOT aim session 113 at another inference, resampling, standard-error,
+    clustering or dependence-robustness source. That axis is closed and the exception is spent.**
+    - **If a source IS wanted, the acceptance criterion is the [2026-09-17] one and it is the only
+      one: does this end in a PORTFOLIO.** A source is admissible only if it (i) predicts a
+      **cross-sectional first moment**, (ii) is computable from **daily OHLCV alone** on
+      large-cap national-index members, (iii) reports the **long-leg-only or top-portfolio
+      level** rather than only a long-short spread, (iv) states or makes derivable the **signal's
+      persistence** or a formation window ≥ 63 days, and (v) — because the `#507` audit found
+      `program.md`'s signal clauses spent, and [2026-11-29] independently confirmed it on
+      `seasonality-calendar` — **names its object explicitly and says why that object is not one
+      of the thirty-five already filed, refused or closed by the lab's own measurement.** A
+      source that cannot pass (v) is not a gap, it is a restatement. **Spend at most three
+      requests.**
+    - **ONE CONDITIONAL, LOW-PRIORITY FOLLOW-UP, with its precondition stated so it is not picked
+      up by default.** `#569`'s honest output is a **range** rather than a factor, because the
+      discount's size depends on **how strong** this panel's cross-sectional dependence is: under
+      arbitrary dependence the rate is `√T`, under cross-sectional **mixing** it returns to
+      `√(nT)` (Hansen 2007, cited by tonight's source and not proved there), and nobody here has
+      measured which regime a demeaned or residualised equity panel is in. There is a literature
+      that makes that **estimable as a single exponent**, and the pre-download detector run
+      tonight confirms it unfiled: `Chudik` **0**, `Tosetti` **0**, `exponent of cross-sectional
+      dependence` **0**, `alpha exponent` **0**, `cross-sectional dependence test` **0**,
+      `Breusch-Pagan` **0** across all 351 notes and this file (the seven `Pesaran` hits are the
+      [2026-08-17] forecast-combination notes, opened and checked). **Precondition: take this ONLY
+      if `#569` has actually been run and its result turned out to depend on the regime**, i.e.
+      only if the audit finds pooled `t`s whose discount cannot be settled without the exponent.
+      Absent that, it is an eleventh methodology session and must not be taken. If it is taken,
+      admit a source only if it (i) gives an **estimator** of the strength of cross-sectional
+      dependence, not merely a test of its presence, (ii) ties that strength to a pooled
+      estimator's **convergence rate** explicitly, (iii) is computable on an **unbalanced,
+      point-in-time** panel or says it is not, and (iv) is peer-reviewed or heavily cited.
+    - **Explicitly NOT wanted**, carried and extended: **any further source on resampling,
+      bootstrapping, block length, clustering, cluster-robust or panel standard errors,
+      HAC/fixed-`b`/bandwidth selection, or dependence-robust inference of any kind** — the vein
+      is now three resampling sources on top of the [2026-11-17/18/19] analytic cluster, the
+      three routes and their disagreements are documented, and the one conditional remainder is
+      the regime-exponent question above, which is gated; **any further source on aggregate or
+      firm-level tail risk, tail indices, Hill or Pareto estimation, power-law tails, tail
+      dependence, copula crash sensitivity, tail betas, exceedance or threshold correlations,
+      coexceedances, contagion or extreme-value dependence**; **any further source on semibetas,
+      semicovariances, downside or upside beta, coskewness or signed co-moments**; any further
+      source on non-synchronous trading, synchronization, stale prices or fair-value pricing; any
+      further `seasonality-calendar` source unless it names an object and says why it is not one
+      of the thirty-five; any further source on transaction costs, turnover, rebalancing,
+      cardinality, support selection or portfolio optimisation under constraints; anything on
+      aggregating rankings, weighting correlated or unequally competent judges, or converting
+      between dependence measures; any further matching, multiple-testing or
+      post-selection-inference source — **the [2026-12-03] narrow exception is now spent and does
+      not carry forward**; de-risking, low-volatility, residual-reversion, timing or cash-raising
+      constructions; **and any further price-trend or momentum source.**
+  - **The MEASUREMENTS the shelf owes the lab, now FIFTY-SIX and all free — and the ORDER at the
+    top changes only by a PRECONDITION, not by a displacement.** `#547` remains **the single
+    first measurement to run**; `#557` is immediately behind it and is still the cheapest kill
+    switch on the dependence vein; `#558` still precedes `#562`; `#559` keeps its two instances;
+    `#564` and `#565` keep their place on the [2026-12-03] cluster with `#565` the more decisive;
+    `#567` and `#548` remain standing **rules** rather than measurements, and **`#572` joins them**
+    as a construction rule plus five reading rules. **`#569` is the new precondition and it is the
+    cheapest item ever added to this shelf** — it needs no data, no computation and no trial, only
+    a read of how each existing pooled `t` was built — and it must be applied before any pooled
+    `t` is quoted, including the ones the owed measurements will generate. `#570` and `#571`(b)
+    enter as free fixes that apply to work **already done** rather than to a candidate: `#570` to
+    every region-, market-, sector- or year-level contrast in `learnings.md`, `#571`(b) to the
+    lab's own `skill_se`. `#571`(c) is a one-line measurement — the autocorrelation of a per-date
+    slope series — that decides whether the lab's Fama–MacBeth-shaped statistics are licensed as
+    they stand. `#551` keeps its place as the session-ordered specification. `#553` is still the
+    highest-value measurement about the lab's own portfolio rather than about the panel, and still
+    precedes `#531`. `#544`'s trailing-Sharpe confound test is still the second-ranked
+    signal-side screen. **Tonight retires nothing**, but it puts a **reporting condition on
+    everything**: see `#569`. Carried unchanged: `#472`, `#482`, `#494`, `#501`, `#502`, `#503`,
+    `#510`, `#511`, `#514`, `#515`, `#516`, `#518`, `#519`, `#520`, `#521`, `#523`, `#524`,
+    `#525`, `#526`, `#527`, `#529`, `#530`, `#531`, `#536`, `#537`, `#539`, `#540`, `#541`,
+    `#552`, `#554`, `#555`, `#560`, `#561`. `#539` remains the one to run first among the
+    construction-side carried set and `#531` among the aggregation-side set.
+  - **Carried unchanged and still live**: everything carried under [2026-12-03], including the
+    standing prohibition on citing `#560`(a)'s within-market conditioning operator as
+    source-backed until `#557` has been run, and the standing prohibition on quoting
+    [2026-12-03]'s computed exceedance-count table as a measurement until `#564` has been run.
+    `#508`'s shortfall LP with `#510`/`#511` as its free pre-trial solves stays the live
+    `statistical-arbitrage` construction, `#555` its normalised sibling and `#561` a linear
+    constraint composing with both. `#513`'s filter-then-deconcentrate with `#539`'s top-`r`
+    constraint stays the live `portfolio-learning` construction. **`#517` does not apply tonight**
+    — all three sources are theorem-and-simulation papers with no market data at all, which is
+    also why none of them carries a `validation_overlap` risk. **One new standing prohibition, and
+    it is about this folder's own habit of quoting a `t`**: no `t`-statistic from
+    `experiments/learnings.md` that was computed on a pooled `name × date` panel should be cited
+    in a future note or candidate **without stating how its standard error was built**. Until
+    `#569` has been run, the honest form of such a citation is the point estimate plus "standard
+    error construction unclassified", not the `t`.
+
 - **[2026-12-03] READ THIS BEFORE AIMING SESSION 112. Tonight took the [2026-12-02] aim verbatim.
   It resolved favourably on the two questions that entry was unsure about — the object exists, is
   Tier A, is returns-only, and replicates across 48 markets — and UNFAVOURABLY on the one question
