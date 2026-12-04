@@ -35886,3 +35886,82 @@ null is not worth a trial at this deflator.
 **Verdicts:** GATE_FAIL `sl_micro_span_q5`; GATE_FAIL `sl_micro_span_q21`.
 
 ## Research session — 2026-12-03 (learning agent): 3 notes added, see research/SUMMARY.md
+## 2026-12-04T00:32:59+00:00 — rv_tailstate_loading_quota — **GATE_FAIL**
+- Candidate: `strategies/candidates/rv_tailstate_loading_quota.py` (family: range-variance, track: scout, trial #0)
+- Hypothesis: A long-only book holding the 100 highest predictive loadings on the AGGREGATE LEFT-TAIL STATE of the cross-section -- one pooled Hill estimate per month at a 5th-percentile threshold, each name's next-month return regressed on the current state over a rolling 120 months with a 36-month minimum, entered under a mandatory (calendar-peer x depth-tercile) quota and held in six overlapping monthly sleeves -- earns NEGATIVE validation skill against the equal-weight eligible pool and sits below the 50th percentile of its region-matched null, because the source's risk-premium direction (high loading, high return) is the direction this session's free screen already measured at -18.6 bps per month on exactly this slice, and because the state the loading is estimated against has an AR(1) of +0.073 here against the source's 0.927 at a split-half reliability of 0.935 and reads HIGH in calm, rising months -- so it is a concentration statistic rather than a crash-risk state; positive skill at or above +0.02, or a null percentile at or above the 50th, refutes this.
+- Verdict: GATE_FAIL — validation sharpe 0.353 <= the random-selection null's 90% quantile 0.405 (median 0.347; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.60, ann_ret +11.8%, maxDD -53.7%, turnover 1.0x, skill vs pool +0.08
+- Validation: sharpe +0.35, ann_ret +6.7%, maxDD -36.9%, turnover 1.3x, skill vs pool +0.02
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.02, 90% CI [-0.14, +0.14]; at 2x costs +0.01; with a 30% delisting haircut +0.02; train +0.08 (1997-2008 +0.06, 2009-2017 +0.02)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 56% percentile of 200 random-selection replicas (median +0.35, 90% +0.41); equal-weight eligible pool +0.34, information ratio vs it +0.20
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: **ALL THREE OF `#566`'s OWN EXPECTED FAILURES ARE MEASURED AND NOT ONE OF THEM
+  FIRES — AND THE BOOK STILL CARRIES ~+0.006 OF SELECTION. MY PRE-REGISTERED PREDICTION IS
+  REFUTED, AND THE PREMISE I BUILT IT ON WAS AN ARITHMETIC ERROR OF MINE.**
+  **The three gating free screens, run before this file existed (see
+  `experiments/prereg-2026-12-04.md`, amendment 1), and none of them closed the object.**
+  `#557`: the within-market Clayton LTD score reads rank rho **+0.044** to an Asia (JP+HK)
+  indicator on validation (above |0.20| on 3% of 72 dates) while the IDENTICAL score against
+  the global pool reads **-0.440** (92% of dates) — the within-market conditioning operator
+  is real, and the folder's own inference about it is confirmed. `#564`: the three bloc
+  tail-exponent series correlate at a mean pairwise **+0.503** on validation, inside the
+  source's own 0.38-0.87 band, and no bloc series correlates above **+0.230** with its own
+  bloc's realised cross-sectional dispersion — so expected failure (iii), "the pooled state
+  is a regional-volatility index", does not fire, and the fixed-quantile threshold's claim to
+  track tail SHAPE rather than SCALE is confirmed here for free. `#565`: the loading's mean
+  validation rank rho is **+0.045** to 252-day pool beta, **-0.059** to Garman-Klass
+  volatility and **-0.059** to price-history depth, with top-100 Jaccards 0.087 / 0.086 /
+  0.034 against a ~0.057 random-overlap floor — expected failure (i) does not fire, and this
+  is the cleanest novelty profile in the v3 record. Expected failure (ii), "the quota removes
+  the result", does not fire either: the quota moves the predictive slice screen by **+0.2
+  bps/month** (+13.8 unquota'd -> +14.0 quota'd), which is what orthogonality to depth
+  predicts.
+  **P6 IS REFUTED, through its null-percentile clause.** I pre-registered validation skill in
+  [-0.15, +0.02] with a point forecast of **-0.06** and a null percentile **below the 50th**.
+  Measured: skill **+0.016** (inside the range but with the wrong sign against the point
+  forecast) and the null's **56th** percentile, which fires the refutation as written.
+  **AND MY OWN ERROR, REPORTED, BECAUSE IT IS THE PREMISE P6 RESTED ON.** Block C's slice
+  screen indexed next-month returns with `mret.loc[t]`, which is the return OF month `t` —
+  the CONTEMPORANEOUS month, not the next one. It read **-18.6 bps/month** and I wrote the
+  pessimistic forecast on it. The corrected predictive screen (Block E) reads **+13.8
+  bps/month, t +0.91** unquota'd and **+14.0, t +0.80** quota'd, and the engine's own
+  verdict agrees with the corrected number, not with mine. **Method rule, and it is the same
+  class as the 2026-12-03 OLS-residual error: a predictive screen must assert that its return
+  index is strictly LATER than its score's date before any column of it is read.** One line.
+  **WHAT ACTUALLY REFUSED THE BOOK, and it is the null gate rather than any of the folder's
+  three.** Validation Sharpe **0.353** against the region-matched null's 90% quantile
+  **0.405** (null median 0.347, pool 0.337). Decomposed with the 2026-12-01/12-02 identity
+  `skill = selection + (null_median - pool)`: skill **+0.016** = selection **+0.006** +
+  composition **+0.010**. **The score contributes about six thousandths of a Sharpe.** The
+  construction, not the score, is what the stress columns are showing: this is the 5th of 62
+  recorded v3 objects positive on all six of {validation skill, 2x-cost skill, delisting
+  haircut, train skill, train 1997-2008, train 2009-2017} — and the other four are three
+  variants of one `price-trend` old-half score plus `#19`. It also prints **1.29x**
+  validation and **0.98x** train turnover, the 2nd-lowest and the LOWEST in the v3 record.
+  **P7 lands** (registered 0.3x-2.0x; ninth consecutive turnover pre-registration to land).
+  **THE FINDING THAT IS NOT ABOUT THE BOOK AT ALL, and it is the night's sharpest.** The
+  state the loading is estimated against has a monthly **AR(1) of +0.073** on validation
+  (+0.281 on train) against the source's reported **0.927** — and that gap is NOT estimation
+  noise: two disjoint random halves of the same month's cross-section give estimates
+  correlating at **+0.877** (Spearman-Brown reliability **0.935**), so the error-corrected
+  AR(1) is **+0.078**. The state is measured well and genuinely does not persist here. Its
+  sign is also backwards for a crash-risk variable: corr(lambda, the pool's own monthly
+  return) **+0.532**, corr(lambda, the pool's realised monthly vol) **-0.402**. Mechanically
+  it reads HIGH when a few names blow up in a calm market and LOW when everything falls
+  together, i.e. it is a **concentration** statistic, not a crash-risk state. `#566`'s single
+  favourable argument was "the state has a monthly AR(1) near 0.93"; that argument is gone,
+  although the SCORE keeps its low churn because the loading is a 120-month average and
+  inherits none of the state's persistence.
+  **THE SELF-APPLIED CONTROL, from the 2026-12-03 standing rule.** This book is positive in
+  **5 of 6** leave-one-year-out windows at the **15th percentile** of the board's active
+  risk, which reads as robustness — and the risk-scaled version refuses it: LOO spread per
+  unit of active risk **4.56** against a board median of **2.79**. The rule bites on tonight's
+  own object, which is the right test of a rule.
+  **Anti-candidates travelling with this entry:** the aggregate-tail-state loading at any
+  estimation window on this panel (the state is non-persistent here at a measured reliability
+  of 0.935, so a longer window averages a near-white-noise regressor and a shorter one is the
+  source's own declared deviation); and any further point on the pooled-exponent profile.
+  `#562`'s 42-ETF LTD sort was declined BEFORE measurement under D6 + D3 (2026-11-02/03
+  closes the ETF sleeve as a traded unit; 42 names leaves the region-matched null nothing to
+  randomise over).
+
