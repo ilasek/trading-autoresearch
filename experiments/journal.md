@@ -36080,3 +36080,180 @@ null is not worth a trial at this deflator.
   open in principle and unreachable in practice, and should be recorded as unreachable rather
   than untried.
 
+
+## Session summary — 2026-12-04 (nightly) — 3 scored trials of 8; `#557`, `#564`, `#565` and `#558` all DISCHARGED, the within-market operator priced at book level, and three of my own pre-registered predictions refuted with one arithmetic error behind two of them
+
+**Step 0 — integrity.** `git fetch origin --prune` clean; `git branch -r --no-merged origin/main`
+**empty**, so all 25 prior remote `main-*`/`claude/*` branches are merged and nothing was awaiting
+recovery. The container again opened on a per-run branch (`main-clwara`) sitting at exactly
+`origin/main`'s commit, and the SessionStart hook again reported "on main" while `git status -sb`
+showed the per-run branch — the same situation every entry from 2026-09-06 records.
+`git checkout main` moved no content. `trials.jsonl` **171 records on entry → 174 out** (62 scored
+v3 on entry, 65 out). Engine green (**92 passed in 44.2s**). Store's last bar **2026-12-03**,
+current.
+
+**Budget and allocation.** 3 scored trials of 8, **all three `track: "scout"`**, so the champion
+was never compared and **no holdout, forward or incubation file was opened**; the v3 seat is still
+empty and the stored card is still the v1 champion's. **0 in `price-trend`** (cap is 2), 3 in
+`range-variance`, which the per-family cap permits — `distinct_mechanisms` is 6, above
+`program.md`'s threshold of four, so that cap is lifted by its own wording — and no family has
+zero trials. **Why 3 and not 8:** `research/SUMMARY.md`'s primary aim for this session names the
+order verbatim (`#547`, then `#557`, then `#564` and `#565`) and states that "nothing in tonight's
+cluster licenses a trial". The three owed free screens were run FIRST and **not one fired on its
+stated ground**, so by the folder's own rule a trial was owed; the 2026-11-22 method entry ("a lab
+whose only instrument is one it has measured to be uninformative should spend trials, not screens")
+then forbade declining the second object on a forecast, and the second object's result could not
+be attributed without its one-node control. That is the whole chain, and it stopped there because
+nothing after it was owed by anything.
+
+**Method.** `experiments/prereg-2026-12-04.md` was written BEFORE any candidate file existed and
+before any Sharpe, skill, IC, loading, tail exponent or null percentile was computed for anything
+tonight, in the 2026-11-22 → 12-03 form (refusal grounds D1–D6 only, **no threshold on any train
+signal statistic in either direction**), with three amendments each written before the candidate it
+governs. `protocol.static_check` was run on all three files before any run (the 2026-11-24 rule);
+all clean. Eight free blocks (A, B, B2, C, C2, E, F, H) carried the rest of the night.
+**Of twelve pre-registered predictions, seven landed, three were refuted and two were labelled
+before the run as discriminating nothing** — and the two labels were honest, because both landed
+on the side a coin flip would have picked.
+
+**Best finding — `#557` DISCHARGED AT BOTH LEVELS, AND IT IS THE FIRST BOOK-LEVEL PRICE OF A
+SESSION-CONFOUND OPERATOR IN THIS RECORD.** `learnings.md` (2026-12-01) puts an Asia tilt on every
+same-dated statistic on this panel, because a US close is ~15h after a Tokyo close of the same
+date. Score level (one-parameter Clayton LTD from Kendall's tau, 252 days, 72 validation
+month-ends): the within-market version reads rank rho **+0.044** to an Asia indicator — above
+|0.20| on 3% of dates — while the IDENTICAL score against the global pool reads **-0.440**, above
+|0.20| on 92%. Carried to two books differing in that one node and nothing else, decomposed with
+`skill = selection + (null_median - pool)` at pool +0.337:
+
+    leg            val Sh   skill   null med   null pct   selection   composition   train sk
+    within-market   0.371  +0.034     0.311      88%       +0.060       -0.026       -0.079
+    global pool     0.334  -0.003     0.297      82%       +0.037       -0.040       -0.079
+
+**Selection +0.060 → +0.037: the operator is worth +0.023 of Sharpe, and the free screen
+transports.** `#63` is the closest `range-variance` object to the null gate in the v3 record,
+**0.008 of Sharpe short of the 90% bar**, and is now the family's recorded best. Neither book
+clears the null bar or the train-skill gate.
+
+**Second — THE LAW THAT FELL OUT OF THE PAIR, AND IT REFUTES MY OWN PRE-REGISTERED MECHANISM.**
+**Under a peer quota, a score's geography loading is priced in the SELECTION term and NOT in
+`null_median - pool`.** I pre-signed the global book as a US tilt (+0.360 to a US indicator) that
+would raise skill against the whole pool while the region-matched null absorbed it. Both books'
+composition terms are negative and the global one's is MORE negative. The quota neutralises the
+region axis at entry — which is the entire reason it is mandatory — so the score's region loading
+cannot reach a quota'd book's composition. **My P13/P14 mechanism was inconsistent with the book I
+wrote**, which is the third instance of the 2026-12-03(c) shape and the first where the
+contradicting evidence was the candidate's own code rather than a measurement.
+
+**Third — `#564` DISCHARGED, ITS OWN HEADLINE PROPERTY REFUTED HERE, AND A GENERAL INSTRUMENT OUT
+OF IT.** The pooled monthly tail exponent is **not** a regional-volatility index: mean pairwise
+bloc correlation **+0.503** on validation, inside the source's own 0.38–0.87 band, and no bloc
+series correlates above **+0.230** with its own bloc's dispersion — so the fixed-quantile
+threshold's claim to track tail SHAPE rather than SCALE is confirmed here for free, and `#566`'s
+expected failure (iii) does not fire. **What does fire is a property the folder treated as given:**
+AR(1) **+0.073** on validation against a reported **0.927**, and a split-half reliability
+measurement proves that is not noise — two disjoint random halves of the same month agree at
+**+0.877** (Spearman-Brown **0.935**), so the error-corrected AR(1) is **+0.078**. `1/sqrt(K)` =
+0.032 would have predicted ~8% attenuation; the measured attenuation is ~92%. **The transferable
+part: a split-half reliability estimate on a pooled cross-sectional statistic is strictly better
+than `#567`'s `1/sqrt(K)` and answers a question the arithmetic cannot** — it separates "does not
+persist" from "is noise". And the state's sign is backwards for a crash-risk variable:
+corr(lambda, pool monthly return) **+0.532**, corr(lambda, pool realised vol) **-0.402** — it is a
+**concentration** statistic.
+
+**Fourth — `#565` DISCHARGED: THE MOST ORTHOGONAL CHARACTERISTIC IN THIS RECORD CARRIES +0.006 OF
+SELECTION.** The tail-state loading reads rank rho **+0.045** to 252-day pool beta, **-0.059** to
+Garman-Klass vol, **-0.059** to price-history depth, Jaccards **0.087 / 0.086 / 0.034** against a
+~0.057 random floor, and **+0.444 / +0.205** to loadings on the two substitute regressors, so
+neither `#565` nor D2 fires. Scored (`#62`): skill **+0.016 = selection +0.006 + composition
++0.010**, 56th null percentile, **its own mechanism M17**, and the 5th of 62 v3 objects positive on
+all six of {val skill, 2x cost, delist30, train skill, train 1997-2008, train 2009-2017} at the
+**lowest train turnover in the record** (0.98x). None of that is selection. **All three of `#566`'s
+stated expected failures are measured and not one fires, and the object still carries six
+thousandths of a Sharpe.**
+
+**Fifth — `#558` DISCHARGED AS A SOFT FAIL, QUOTED AS ONE.** Its closure condition is landing where
+`bN - bM-` landed (rho +0.842 / Jaccard 0.68). Measured: **+0.598 / 0.192** to `#54`'s wedge,
++0.417 / 0.088 to `bN`, **-0.565** / 0.008 to `bM-`, +0.114 / 0.036 to 126-day volatility, +0.125 /
+0.064 to `#62`'s loading. It does not fire and D2 does not fire — but ~36% of the score's rank
+variance is shared with an object the region-matched null refused at the 18th percentile, and that
+is the standing argument against it.
+
+**Sixth — THE 2026-12-03 HANDOVER'S CARRIED FREE IDEA (i), DISCHARGED AND REFUTED, WITH A GENERAL
+REPLACEMENT.** 2022's cross-sectional dispersion is rank **17 of 27** years at **0.91x** the median
+and **second-narrowest of the six validation years**, so the board's shared 2022 drift is not a
+dispersion artifact. The replacement finding is general and corroborates block B2 from a different
+statistic: `spearman(dispersion, pool return)` **+0.499**, `spearman(dispersion, pool vol)`
+**+0.253** — **on this panel the cross-section spreads when the market rises and compresses when it
+falls**, so any score whose premise is that bad months widen the opportunity set has its sign
+backwards here.
+
+**MY OWN ERRORS, FOUR, ALL REPORTED AND ALL FILED AS RULES.** (a) **An arithmetic error that
+produced a pre-registration.** Block C indexed "next-month" returns with `mret.loc[t]`, the return
+OF month `t`; it read **-18.6 bps/month** and I wrote `#62`'s pessimistic P6 on it. The corrected
+screen reads **+13.8 / +14.0 bps/month** and the engine agrees with the correction, not with me.
+Rule: a predictive screen must assert its return index is strictly later than its score's date
+before any column of it is read. (b) **A calibration defect, twice in one night the same way
+round:** both `#62` and `#63` landed their skill band and had their null-percentile band refuted
+upward (56th against "below 50th"; 88th against "20th–70th"). Rule: pre-register a null percentile
+from a forecast of `selection`, never of `skill`. (c) **P4 was innumerate, not merely wrong:** I
+forecast "at most 4 of 59" on a MEDIAN split crossed with a ~50% condition, which gives ~15 by
+construction; measured **18 of 60**. The usable version needs an absolute bar (1/3/6 objects at
+spread-per-risk < 1.5/2.0/2.5). (d) **The self-applied control bites:** `#62` is positive in 5 of 6
+leave-one-year-out windows at the 15th percentile of active risk, and its spread-per-risk is
+**4.56** against a board median of **2.79** — the 2026-12-03 rule refusing tonight's own object.
+
+**Nothing frozen was touched.** No change to `engine/`, `scripts/`, `tests/`, `data/`, `program.md`
+or `CLAUDE.md`, and **no existing file in `strategies/lib/` was edited** — `tail_state.py`,
+`market_ltd.py` and `global_ltd.py` are all new, and each later one was written as a new file
+precisely because the earlier one had become the source of a recorded trial.
+
+**For the human owner — three items, two of them carried.** (1) **Carried for the fourth night:**
+the board's five highest-skill objects are net negative outside 2022 and `rank_trials.py` shows
+this nowhere; an ex-best-year or per-sub-period column would put it where sessions read it. (2)
+**Carried for the fourth night and it bit visibly again:** `leaderboard.json`'s family-best rule is
+blind to the null percentile and to the train gate, so `range-variance`'s displayed best is tonight's
+`#63`, a GATE_FAIL. It is at least a more honest display than the 18th-percentile object it
+replaced. (3) **New:** `experiments/leaderboard.json`'s `distinct_mechanisms` (6) and
+`rank_trials.py`'s all-trials clustering (now 17 labels over 65 trials) still use different sets and
+different label spaces; raised 2026-12-03, unchanged.
+
+**Ideas for next session** — none informed by any holdout or forward number; none of those files
+was opened.
+ (i) **The compression finding is the one with reach and it is free to extend.** Block H measured
+   `spearman(annual dispersion, pool return)` = +0.499 on 27 years and block B2 measured
+   `corr(pooled tail exponent, pool monthly return)` = +0.532 on 72 months — two different
+   statistics saying the cross-section compresses in falls. The untested implication is about the
+   BOARD: if a selective book's active risk scales with dispersion, then every object's active vol
+   should be lowest in exactly the years the pool fell, and the 2026-12-03 "LOO spread is ~linear
+   in active risk" rule would then be a statement about the calendar rather than about books. One
+   `groupby` over the 65 stored return series by year, crossed with block H's dispersion column.
+ (ii) **The split-half reliability instrument should be run on the lab's OWN screens.** It is new
+   tonight and it is general: any statistic this lab computes by pooling a panel (the rank-IC
+   screens, the region-matched null's own median, `calendar_peers`' grouping) has a reliability
+   that can be measured by splitting the names at random and comparing. `#567`'s `1/sqrt(K)` is
+   measurably the wrong number for this (it predicted 8% attenuation where 92% was measured). Free,
+   and it would put error bars on instruments the lab currently quotes without any.
+ (iii) **`#63`'s 0.008-of-Sharpe miss is NOT an invitation to tune it.** K, breadth and the sleeve
+   count are standing anti-candidates as routes to the null gate (2026-11-08/09, measured), the
+   volatility-decile exclusion is refused by `#563`(c) for want of the second argument, and the
+   faithful copula estimator is ~70,000 MLEs per call. The honest statement is that the object is
+   **unreachable at a better estimator**, not untried — recorded so nobody re-derives it.
+ (iv) Carried and still unrun: the 2026-11-28 displaced pair's **-0.068 common level**; research
+   `#559`'s coverage screen, `#551`, `#553`, `#531`, `#544`, `#539`, and `#566`'s remaining
+   framings (now closed on this panel by tonight's `#62`).
+
+**Provenance from `research/SUMMARY.md`.** **Tonight took the folder's PRIMARY AIM FOR SESSION 112
+verbatim and in its stated order, and that is the whole reason the session has this shape.**
+`#557`, `#564`, `#565` and `#558` are the folder's four free screens; `#566` is its one named legal
+candidate shape; `#560`(b) supplied the cheap Clayton estimator and the instruction to label it as a
+different estimator from the sources'; `#563`(c) refused the volatility-decile exclusion; `#567`
+supplied the `1/sqrt(K)` precision arithmetic that tonight measured to be the wrong instrument for
+this question. `#562` (the 42-ETF LTD sort) was **declined before measurement** under D6 + D3 and the
+declination is recorded in the pre-registration. **No performance expectation was imported from the
+folder into any hypothesis or lesson:** every magnitude above is arithmetic on this lab's own panel,
+its own 65 records, its own stored returns and its own `benchmarks.random_null_v3`, and the two
+places where a source's number appears (the 0.38–0.87 commonality band, the 0.927 AR(1)) appear as
+**benchmarks this panel was tested against**, one of which it met and one of which it refuted.
+
+**Verdicts:** GATE_FAIL `rv_tailstate_loading_quota`; GATE_FAIL `rv_market_ltd_quota`; GATE_FAIL
+`rv_global_ltd_control`.

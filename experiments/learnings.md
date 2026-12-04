@@ -10484,3 +10484,173 @@ across experiments; prune entries that later evidence contradicts.
   family bests only and neither arm is one. The two use different sets and different label spaces
   (the leaderboard calls `statistical-learning`'s best M5 where `rank_trials` calls it M7), so a
   mechanism label means nothing without the file that produced it.
+
+- **[Measured 2026-12-04, nightly — trials `#63`/`#64`, A ONE-NODE PAIR; RESEARCH `#557`
+  DISCHARGED AT BOTH LEVELS AND IT IS THE FIRST BOOK-LEVEL PRICE OF A SESSION-CONFOUND
+  OPERATOR IN THIS RECORD] CONDITIONING A DEPENDENCE STATISTIC ON A NAME'S OWN DOMESTIC
+  MARKET INSTEAD OF A GLOBAL POOL REMOVES THE REGION LOADING AT SCORE LEVEL AND IS WORTH
+  **+0.023 OF SHARPE IN SELECTION** AT BOOK LEVEL — AND UNDER A PEER QUOTA IT BUYS NOTHING
+  IN COMPOSITION, BY CONSTRUCTION.** `#557` asked, for free, whether the within-market
+  operator removes the tilt `learnings.md` [2026-12-01] puts on every same-dated statistic on
+  this panel (a US close is ~15h after a Tokyo close of the same date). Score level, one-
+  parameter Clayton LTD from Kendall's tau over 252 days, 72 validation month-ends, true
+  listing regions:
+
+      leg             rho(score, Asia)   dates |rho| >= 0.20   rho(score, US)   mean LTD
+      within-market        +0.044               3%                 -0.109        0.601
+      global pool          -0.440              92%                 +0.360        0.437
+
+  (train: -0.042 and -0.460; the two scores agree at rank rho +0.728 on validation, +0.886 on
+  train, so this is a different book and not a relabelling.) **The operator is real.** Carried
+  to a scored book — identical estimator, window, overlap floor, zero-pinning, leave-one-out
+  leg, three-month refresh, (calendar peer x depth tercile) quota, K=100, six overlapping
+  sleeves — and decomposed with `skill = selection + (null_median - pool)` at pool +0.337:
+
+      leg            val Sh   skill   null med   null pct   selection   composition   train sk
+      within-market   0.371  +0.034     0.311      88%       +0.060       -0.026       -0.079
+      global pool     0.334  -0.003     0.297      82%       +0.037       -0.040       -0.079
+
+  **Selection +0.060 -> +0.037: the operator's book-level value is +0.023**, and `#557`'s free
+  score-level screen therefore TRANSPORTS. `#63` is the closest `range-variance` object to the
+  null gate in the v3 record (0.008 of Sharpe short of the 90% bar) and is the family's best
+  recorded result; **neither book clears the null bar or the train-skill gate** (train skill
+  -0.079 both, train Sharpe 0.45 against the pool's 0.524, maxDD -66%). **THE LAW THAT FELL
+  OUT, AND IT REFUTES MY OWN PRE-REGISTERED MECHANISM: under a peer quota a score's geography
+  loading is priced in the SELECTION term and NOT in `null_median - pool`.** I pre-signed the
+  global book as a US tilt that would raise skill against the whole pool while the
+  region-matched null absorbed it; both books' composition terms are negative and the global
+  one's is MORE negative. The quota neutralises the region axis at entry — which is the entire
+  reason it is mandatory — so a score's region loading cannot reach a quota'd book's
+  composition. **Any prediction about a quota'd book's composition must be made from the
+  quota's own axes, never from the score's correlation with a region indicator.**
+  **Anti-candidates travelling with this pair:** the GLOBAL-leg lower-tail-dependence score at
+  any window or construction on this panel (now priced as strictly worse in selection); the
+  volatility-decile exclusion as a route to rescuing either leg (`#563`(c) needs both the
+  measurement-error and the confound argument, and the US source's GARCH-filter robustness
+  supplies only one). **Recorded as UNREACHABLE rather than untried:** the within-market leg at
+  the faithful five-parameter convex-copula MLE, ~70,000 fits per `generate_weights` call.
+
+- **[Measured 2026-12-04, nightly — FREE, research `#564` DISCHARGED AND ITS OWN HEADLINE
+  PROPERTY REFUTED ON THIS PANEL] THE POOLED MONTHLY TAIL EXPONENT IS *NOT* A REGIONAL-
+  VOLATILITY INDEX AND THE FIXED-QUANTILE THRESHOLD DOES WHAT THE SOURCE CLAIMS — BUT THE
+  STATE'S AR(1) IS +0.073 HERE AGAINST A REPORTED 0.927, AT A MEASURED RELIABILITY OF 0.935,
+  AND ITS SIGN IS BACKWARDS FOR A CRASH-RISK VARIABLE.** Kelly-Jiang's estimator (threshold at
+  the 5th percentile of the pooled cross-section of all eligible names' daily returns inside
+  the month, `lambda = mean(ln(R_k/u))` over the exceedances), per complete month, 1997-2023,
+  reported with the exceedance count behind every estimate per `#567`:
+
+      window        series   mean lam   sd      median K   1/sqrt(K)   corr(lam, own dispersion)
+      validation    POOL      +0.334   0.039       964       0.032            +0.050
+      validation    US        +0.341   0.053       477       0.046            -0.107
+      validation    EU        +0.324   0.050       216       0.068            +0.096
+      validation    ASIA      +0.322   0.045       271       0.061            +0.230
+
+  Mean pairwise bloc correlation **+0.503** on validation (+0.415 on train), **inside** the
+  source's own 0.38-0.87 benchmark band across disjoint partitions of one market, and no bloc
+  series correlates above **+0.230** with its own bloc's realised cross-sectional dispersion.
+  **So `#566`'s expected failure (iii) does not fire and the threshold's claim to track tail
+  SHAPE rather than SCALE is confirmed here for free.** **What does fire is a property the
+  folder treated as given.** Monthly AR(1) is **+0.073** on validation (+0.281 on train)
+  against the source's reported **0.927** — and that is NOT estimation noise: two disjoint
+  random halves of the same month's cross-section give estimates correlating at **+0.877**
+  (Spearman-Brown reliability **0.935**; train +0.762 / 0.865), so the error-corrected AR(1) is
+  **+0.078**. The state is measured well and genuinely does not persist here. **And its sign is
+  backwards:** corr(lambda, the pool's own monthly return) **+0.532**, corr(lambda, the pool's
+  realised monthly vol) **-0.402** on validation. Mechanically it reads HIGH when a few names
+  blow up in a calm market and LOW when everything falls together — a **concentration**
+  statistic, not a crash-risk state. **THE GENERAL INSTRUMENT, and it is the transferable part:
+  a SPLIT-HALF reliability estimate on a pooled cross-sectional statistic is strictly better
+  than `#567`'s `1/sqrt(K)` and answers a question the arithmetic cannot** — it prices every
+  source of estimation error, not only the exceedance count, and it is what separates "the
+  series does not persist" from "the series is noise". Here `1/sqrt(K)` = 0.032 would have
+  predicted at most ~8% attenuation of an AR(1); the measured attenuation was ~92%.
+
+- **[Measured 2026-12-04, nightly — trial `#62`, FREE screens `#565`; A THIRD INSTANCE OF A
+  STANDING RULE AND THE CLEANEST ONE] THE MOST ORTHOGONAL CHARACTERISTIC IN THIS LAB'S v3
+  RECORD CARRIES +0.006 OF SELECTION. ORTHOGONALITY IS NECESSARY AND IS NOT CLOSE TO
+  SUFFICIENT.** The aggregate-tail-state loading (each name's next-month return on the current
+  pooled `lambda`, rolling 120 months, 36-month minimum) measured on validation against this
+  panel's three standing confounds: rank rho **+0.045** to 252-day pool beta, **-0.059** to
+  Garman-Klass volatility, **-0.059** to price-history depth, with top-100 Jaccards **0.087 /
+  0.086 / 0.034** against a ~0.057 random-overlap floor — and **+0.444 / 0.219** and **+0.205 /
+  0.143** against loadings on the two substitute regressors (the pool's own monthly return;
+  minus its realised vol), so D2 does not fire either. `#565`'s closure condition does not
+  fire and the family does not close on the folder's stated ground. Scored: skill **+0.016 =
+  selection +0.006 + composition +0.010**, validation Sharpe 0.353 against the null's 90% bar
+  0.405 (56th percentile), **its own mechanism label M17**. It is also the 5th of 62 recorded
+  v3 objects positive on all six of {validation skill, 2x cost, delisting haircut, train skill,
+  train 1997-2008, train 2009-2017} — the other four are three variants of one `price-trend`
+  old-half score plus `#19` — and prints **1.29x** validation / **0.98x** train turnover, the
+  2nd-lowest and the LOWEST in the v3 record. **None of that is selection.** The quota moves
+  its predictive slice screen by **+0.2 bps/month** (+13.8 unquota'd -> +14.0 quota'd), which
+  is what orthogonality to depth at -0.059 predicts, so `#566`'s expected failure (ii) does not
+  fire either. **All three of `#566`'s stated expected failures are measured and not one fires,
+  and the object still carries six thousandths of a Sharpe.** Anti-candidate travelling with
+  this entry: the aggregate-tail-state loading at any estimation window on this panel (a longer
+  window averages a regressor measured non-persistent at reliability 0.935; a shorter one is
+  the source's own declared deviation), and any further point on the pooled-exponent profile.
+
+- **[Method, 2026-12-04 — FOUR RULES, ALL FOUR FROM DEFECTS OF MINE IN THE SAME NIGHT]**
+  **(a) A PREDICTIVE SLICE SCREEN MUST ASSERT THAT ITS RETURN INDEX IS STRICTLY LATER THAN ITS
+  SCORE'S DATE, BEFORE ANY COLUMN OF IT IS READ.** Block C indexed "next-month" returns with
+  `mret.loc[t]`, which is the return OF month `t`. It read **-18.6 bps/month** and I wrote
+  `#62`'s pessimistic pre-registration on it; the corrected screen reads **+13.8 bps/month,
+  t +0.91** unquota'd and **+14.0, t +0.80** quota'd, and the engine's own verdict agrees with
+  the corrected number. Same class as the 2026-12-03 OLS-residual error: a one-line identity
+  check on a derived column would have caught both. **(b) PRE-REGISTER A NULL PERCENTILE FROM A
+  FORECAST OF `selection`, NEVER FROM A FORECAST OF `skill`.** Both of tonight's first two
+  trials did the same thing: the skill band landed (+0.016 inside [-0.15,+0.02]; +0.034 inside
+  [-0.10,+0.06]) and the null-percentile band was refuted in the same direction (56th against
+  "below 50th"; 88th against "20th-70th"). The decomposition says why — the null median moves
+  with the book's own composition, independently of the pool, so a book with negative
+  composition reads HIGH against its null at LOW skill. Two refutations, one cause, and it is a
+  calibration defect rather than two coincidences. **(c) A STABILITY SCREEN BUILT ON A MEDIAN
+  SPLIT CANNOT HAVE A SMALL COUNT, AND MY P4 FORECAST WAS INNUMERATE RATHER THAN MERELY WRONG.**
+  I forecast "at most 4 of 59" objects below the board median spread-per-risk AND above the
+  50th null percentile; two near-independent ~50% conditions on 60 objects give ~15 by
+  construction, and the measurement was **18 of 60**. The 2026-12-03 entry's finding was about
+  the far tighter "positive in all six LOO windows" (3 of 57), and I imported its count onto a
+  median split. The usable version takes an ABSOLUTE bar: `spread/active vol < 1.5 / 2.0 / 2.5`
+  with null percentile >= 50th and skill > 0 gives **1 / 3 / 6** of 60 objects (`#23`; plus
+  `#28`, `#47`; plus `#32`, `#35`, `#50`). `spearman(LOO spread, active vol)` re-measures at
+  **+0.653** on 60 objects (2026-12-03 recorded +0.690 on 57). **(d) THE RISK-SCALED STABILITY
+  RULE BITES ON TONIGHT'S OWN OBJECT, WHICH IS THE RIGHT TEST OF A RULE.** `#62` is positive in
+  **5 of 6** leave-one-year-out windows at the **15th percentile** of the board's active risk,
+  which reads as robustness — and its LOO spread per unit of active risk is **4.56** against a
+  board median of **2.79**, i.e. worse than typical. **(e) A process rider, third instance of
+  the 2026-12-03(c) shape and the first where the contradicting evidence was the candidate's
+  own code rather than a measurement:** `#64`'s P13/P14 mechanism assumed a score's region
+  loading would flow into the book's composition, while the book I wrote carries the very quota
+  that prevents it. The amendment was available by reading my own construction.
+
+- **[Measured 2026-12-04, nightly — FREE, one pass over the panel; DISCHARGES THE 2026-12-03
+  HANDOVER'S IDEA (i) AND REFUTES IT, AND THE REPLACEMENT FINDING IS GENERAL] 2022 IS THE
+  SECOND-*NARROWEST* OF THE SIX VALIDATION YEARS IN CROSS-SECTIONAL DISPERSION, SO THE BOARD'S
+  SHARED 2022 ACTIVE DRIFT IS NOT A DISPERSION ARTIFACT — AND ON THIS PANEL CROSS-SECTIONAL
+  SPREAD IS A RISING-MARKET PHENOMENON, NOT A CRASH ONE.** The handover asked whether "any
+  selective book mechanically earns most of its active drift [in 2022]" because dispersion
+  peaked there. Dispersion (sd of annual returns across names eligible and printing >= 150 days
+  that year), 1997-2023, 27 years:
+
+      year       2018   2019   2020   2021   2022   2023     median of all 27
+      dispersion 0.209  0.249  0.314  0.301  0.249  0.317         0.272
+      rank /27     26     16     10     11     17      6
+      pool return -11.9% +25.2% +13.0% +21.0% -11.7% +19.0%
+
+  **2022 is rank 17 of 27 at 0.91x the all-year median, and second-narrowest of the six
+  validation years.** The conjecture is refuted in the form proposed; the 2026-12-03 attribution
+  (2022 is the POOL's worst year and the only year the average recorded object beat it) stands
+  unchanged and is the explanation. **The general replacement finding:
+  `spearman(dispersion, pool return)` = **+0.499** and `spearman(dispersion, pool vol)` =
+  **+0.253** — the widest years are 1999, 2009, 2000, 1998 and the narrowest include 2018 and
+  2008, i.e. **the cross-section spreads when the market rises and compresses when it falls.**
+  That independently corroborates the same night's tail-state measurement (corr(pooled left-tail
+  exponent, pool monthly return) **+0.532**, corr with pool realised vol **-0.402**) from a
+  completely different statistic, and it is the mechanism behind it: in a fall everything moves
+  together so the extreme sits close to the 5th percentile, while in a rise a few names blow up
+  idiosyncratically. **Standing consequence: on this panel a "crisis" is a COMPRESSION of the
+  cross-section, so any score whose premise is that bad months widen the opportunity set has its
+  sign backwards here.** **Caveat, stated:** the panel's width goes 147 names (1997) -> 342
+  (2008) -> 727 (2009, when eight non-US indices join) -> 1020 (2023), and dispersion depends on
+  composition, so cross-year comparisons spanning the 2009 boundary are confounded. The
+  validation years are internally comparable and the 2022 reading above rests on those six.
