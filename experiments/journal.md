@@ -36259,3 +36259,16 @@ places where a source's number appears (the 0.38–0.87 commonality band, the 0.
 `rv_global_ltd_control`.
 
 ## Research session — 2026-12-04 (learning agent): 3 notes added, see research/SUMMARY.md
+## 2026-12-05T00:32:08+00:00 — pl_slow_crossfamily_mix — **FAMILY_LEAD**
+- Candidate: `strategies/candidates/pl_slow_crossfamily_mix.py` (family: portfolio-learning, track: scout, trial #63)
+- Hypothesis: A book scored by the mean of the within-eligible cross-sectional percentile ranks of two SLOW legs from different families -- the negated mean monthly return over months -120..-61 (trial #58's score, train skill +0.057 at 1.32x churn) and the averaged normal score of log(mean share volume over the last r months / mean over the o months before) across the six (r, o) pairs with r >= 24, negated to buy falling turnover (trial #19's score, train skill +0.042 at 1.07x churn, rank rho -0.164 to the first leg) -- with the hundred highest scores quota-allocated across (trailing-trading-calendar peer group x price-history-depth tercile x instrument type) cells and held in six overlapping monthly sleeves, earns train skill above zero and sits above the 90th percentile of its own region-matched null on validation, because every recorded portfolio-learning composite failed the train gate on its cost bill rather than on its selection -- all seven carry a fast leg at 4.6-13.6x churn against a board-wide price of +111 bps of Sharpe per 1x -- and both legs here are slow enough to be held in sleeves at a bill of about 0.005. Landing below the 90th null percentile instead would show that a leg with positive standalone train skill is negatively valued inside a rank mix, which closes the rank-mix operator on this panel.
+- Verdict: FAMILY_LEAD — best result yet in family 'portfolio-learning': validation sharpe 0.418 > 0.406 (DSR 0.0148, skill +0.081 vs the equal-weight pool, 90% CI [-0.04, +0.23]; 172 trials across all protocol versions, 46 effective after clustering at rho 0.95)
+- Train: sharpe +0.59, ann_ret +11.1%, maxDD -51.7%, turnover 1.2x, skill vs pool +0.07
+- Validation: sharpe +0.42, ann_ret +7.4%, maxDD -36.8%, turnover 1.6x, skill vs pool +0.08
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.08, 90% CI [-0.04, +0.23]; at 2x costs +0.07; with a 30% delisting haircut +0.08; train +0.07 (1997-2008 +0.05, 2009-2017 +0.12)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 97% percentile of 200 random-selection replicas (median +0.32, 90% +0.38); equal-weight eligible pool +0.34, information ratio vs it +0.42
+- Deflated skill prob: 0.0148 (bar from 172 trials of this validation window across all protocol versions, 46 effective)
+- Scout track: family best before this trial +0.41; the champion was not compared and the holdout was not read
+- Frozen for forward incubation: `strategies/incubating/20261205T003208Z_pl_slow_crossfamily_mix.py` (scored only on data after today; see `scripts/incubation_report.py`)
+- Lesson: _(fill in after reflection)_
+

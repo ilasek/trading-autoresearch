@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:55:04+00:00",
+  "generated_at": "2026-12-05T00:33:40+00:00",
   "protocol_version": 3,
   "champion": null,
   "families": {
@@ -30,29 +30,29 @@
       "mechanism": 1
     },
     "portfolio-learning": {
-      "name": "pl_third_fast_2leg",
-      "candidate": "strategies/candidates/pl_third_fast_2leg.py",
+      "name": "pl_slow_crossfamily_mix",
+      "candidate": "strategies/candidates/pl_slow_crossfamily_mix.py",
       "track": "scout",
-      "verdict": "GATE_FAIL",
-      "ts": "2026-11-26T00:42:23+00:00",
-      "n_trials": 6,
+      "verdict": "FAMILY_LEAD",
+      "ts": "2026-12-05T00:32:08+00:00",
+      "n_trials": 7,
       "rho_to_champion": null,
       "validation": {
-        "sharpe": 0.406,
-        "ann_return": 0.073,
-        "max_drawdown": -0.3643,
-        "ann_turnover": 11.69,
-        "avg_positions": 161.98,
-        "skill": 0.069,
-        "skill_cost2x": -0.061,
-        "skill_delist30": 0.069
+        "sharpe": 0.418,
+        "ann_return": 0.0745,
+        "max_drawdown": -0.3675,
+        "ann_turnover": 1.63,
+        "avg_positions": 142.98,
+        "skill": 0.081,
+        "skill_cost2x": 0.07,
+        "skill_delist30": 0.081
       },
-      "train_sharpe": 0.396,
+      "train_sharpe": 0.589,
       "skill_ci90": [
-        -0.123,
-        0.242
+        -0.038,
+        0.231
       ],
-      "train_skill": -0.128,
+      "train_skill": 0.066,
       "mechanism": 1
     },
     "statistical-learning": {
@@ -79,7 +79,7 @@
         0.199
       ],
       "train_skill": -0.057,
-      "mechanism": 5
+      "mechanism": 6
     },
     "range-variance": {
       "name": "rv_market_ltd_quota",
@@ -105,7 +105,7 @@
         0.163
       ],
       "train_skill": -0.07,
-      "mechanism": 3
+      "mechanism": 4
     },
     "liquidity-volume": {
       "name": "lv_volume_shock_gkm_band",
@@ -131,7 +131,7 @@
         0.159
       ],
       "train_skill": -0.124,
-      "mechanism": 1
+      "mechanism": 3
     },
     "seasonality-calendar": {
       "name": "sc_overnight_return_control",
@@ -157,7 +157,7 @@
         0.18
       ],
       "train_skill": 0.025,
-      "mechanism": 4
+      "mechanism": 5
     },
     "statistical-arbitrage": {
       "name": "sa_resid_rev63_band",
@@ -209,9 +209,9 @@
         -0.185
       ],
       "train_skill": 0.008,
-      "mechanism": 6
+      "mechanism": 7
     }
   },
-  "distinct_mechanisms": 6,
+  "distinct_mechanisms": 7,
   "mechanism_rho": 0.5
 }
