@@ -36283,3 +36283,14 @@ places where a source's number appears (the 0.38–0.87 commonality band, the 0.
 - Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
 - Lesson: _(fill in after reflection)_
 
+## 2026-12-05T00:38:50+00:00 — pl_slow_threeleg — **GATE_FAIL**
+- Candidate: `strategies/candidates/pl_slow_threeleg.py` (family: portfolio-learning, track: scout, trial #0)
+- Hypothesis: Adding a third slow leg -- the log 126-day Amihud illiquidity level lagged 21 trading days, trial #3's score, which holds the board's highest recorded train skill at +0.084 and scored the 0th percentile of its own null on validation on a geography bet the quota is built to remove -- to pl_slow_crossfamily_mix's percentile-rank mix, with the old-half reversal leg, the falling-share-turnover leg, K = 100, the (calendar peer group x price-history-depth tercile x instrument type) quota and the six overlapping monthly sleeves all byte-identical, raises train skill to +0.075 (range [+0.050, +0.100]) and validation skill to +0.040 (range [-0.010, +0.090]) above the 90th null percentile, because learnings.md measured LEG COUNT to be inert only in the fast-leg regime where every recorded composite churned 4.6-13.6x, while tonight's #65/#66 pair measured a slow leg's content to be worth +0.058 of train skill through its sign alone. Landing within 0.008 of #65 on both splits would instead transport the leg-count inertness result out of the fast regime and close this axis at two legs.
+- Verdict: GATE_FAIL — validation sharpe 0.339 <= the random-selection null's 90% quantile 0.381 (median 0.313; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.61, ann_ret +11.8%, maxDD -55.9%, turnover 1.3x, skill vs pool +0.09
+- Validation: sharpe +0.34, ann_ret +6.3%, maxDD -40.5%, turnover 1.6x, skill vs pool +0.00
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.00, 90% CI [-0.15, +0.18]; at 2x costs -0.01; with a 30% delisting haircut +0.00; train +0.09 (1997-2008 +0.04, 2009-2017 +0.16)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 66% percentile of 200 random-selection replicas (median +0.31, 90% +0.38); equal-weight eligible pool +0.34, information ratio vs it +0.11
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: _(fill in after reflection)_
+
