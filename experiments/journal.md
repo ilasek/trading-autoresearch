@@ -36272,3 +36272,14 @@ places where a source's number appears (the 0.38–0.87 commonality band, the 0.
 - Frozen for forward incubation: `strategies/incubating/20261205T003208Z_pl_slow_crossfamily_mix.py` (scored only on data after today; see `scripts/incubation_report.py`)
 - Lesson: _(fill in after reflection)_
 
+## 2026-12-05T00:35:08+00:00 — pl_slow_crossfamily_negleg — **GATE_FAIL**
+- Candidate: `strategies/candidates/pl_slow_crossfamily_negleg.py` (family: portfolio-learning, track: scout, trial #0)
+- Hypothesis: Flipping the sign of the second leg of pl_slow_crossfamily_mix -- so the book buys names whose multi-year share turnover is RISING rather than falling, with the old-half reversal leg, the percentile-rank mix, K = 100, the (calendar peer group x price-history-depth tercile x instrument type) quota and the six overlapping monthly sleeves all byte-identical -- drops train skill to at or below +0.030 and the validation null percentile below the 90th, from +0.066 and the 97th, because the falling-turnover leg's cross-sectional CONTENT is what the mix is earning: learnings.md records that leg's standalone train skill at +0.050 signed against -0.075 negated, and two averaged rankings should land near the mean of their legs' content. Landing at or above +0.050 of train skill and at or above the 90th percentile instead would show the second leg's content is irrelevant and the gain is variance reduction from averaging in any cheap orthogonal ranking -- which would make trial #65 evidence about the mix OPERATOR rather than about share turnover, and is the outcome that matters more even though I expect it less.
+- Verdict: GATE_FAIL — validation sharpe 0.365 <= the random-selection null's 90% quantile 0.389 (median 0.327; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.53, ann_ret +10.9%, maxDD -61.9%, turnover 1.3x, skill vs pool +0.01
+- Validation: sharpe +0.36, ann_ret +6.7%, maxDD -36.3%, turnover 1.5x, skill vs pool +0.03
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.03, 90% CI [-0.24, +0.30]; at 2x costs +0.02; with a 30% delisting haircut +0.03; train +0.01 (1997-2008 +0.04, 2009-2017 -0.09)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 77% percentile of 200 random-selection replicas (median +0.33, 90% +0.39); equal-weight eligible pool +0.34, information ratio vs it +0.12
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: _(fill in after reflection)_
+
