@@ -12236,6 +12236,112 @@ the route Gabaix–Ibragimov named, and applying them to a Hill estimator is an 
 the three sources performs. And none of the three is a replication of either of the others;
 their disagreements are recorded as disagreements.
 
+### The COLUMN THAT STARTED LATE — the estimation problem this panel creates by construction, a theorem against the obvious fix and a theorem against the other obvious fix, and a free matrix diagnostic that is a precondition on four constructions already on the shelf (cross-family, `portfolio-learning`, `statistical-learning`, the panel itself)
+
+**Why this section exists.** The [2026-12-04] entry closed the inference axis, forbade an
+eleventh methodology session on it, and said that if a source were wanted at all it had to end
+in a portfolio and to name an object that is not one of the thirty-five the `#507` audit found
+filed, refused or closed. The pre-download detector was run before any request, over all 351
+prior notes and this file, and returned: `histories differ` **0**, `unequal histories` **0**,
+`differ in length` **0**, `minimum history` **0**, `monotone missing` **0**, `Stambaugh 1997`
+**0**, `unequal sample sizes` **0**, `Higham` **0**, `nearest correlation` **0**,
+`pairwise deletion` **0**, `pairwise complete` **0**, `matrix repair` **0**. The nonzero hits
+were opened per the [2026-11-21] standing amendment and all resolve elsewhere: `unbalanced
+panel` **2** (the Driscoll–Kraay/Hoechle *standard-error* note and the 2026-12-04 panel
+bootstrap — a different object), `short history` **2** (passing), `backfill` **2**
+(discovery-sample decay; same-calendar-month), `eigenvalue clipping` **1** (the
+Marchenko–Pastur *denoising* null, which asks which eigenvalues are signal, not which matrix
+is admissible), and the whole shrinkage vein (`Bayes-Stein` **6**, `Ledoit` **11**,
+`James–Stein` **3**, `Efron` **4**) which shrinks every estimate toward a **common target**
+rather than transferring information across assets of **unequal sample size**. Five
+alternative aims were deleted by the same detector before a request was spent — parametric
+portfolio policies (filed, 3 notes), the complexity/ridgeless vein (filed, 3 notes),
+international data screens (filed, `2026-10-03-international-panel-screens-datastream.md`),
+country-versus-industry decomposition (filed), MAX/lottery and idiosyncratic skewness (filed).
+
+**The object, and it is the lab's own situation rather than an import.** Under protocol v2 a
+column appears in `prices` *only once its name has been eligible*, and a name can leave on
+delisting or loss of eligibility. So on every rebalance date the eligible panel has ragged
+starts **and** ragged ends, and any candidate with a formation window must choose between
+truncating to names with full history and computing on whatever is there. **Nothing in this
+folder or in `learnings.md` has ever examined that choice**, and three sources — all read in
+full, all first- or second-request fetches, all with `validation_overlap: false` and
+`published_post_2018: false`, because two are pre-2014 and the third contains no return sample
+at all — say it is consequential in both directions.
+
+**(1) Truncating is the worse of the two obvious choices, and the correction is one line.**
+Stambaugh (*JFE* 1997, 205 S2 / 154 Crossref, Tier A): with `N₁` long-history and `N₂`
+short-history assets and `S` overlapping periods, the combined-sample MLE corrects the short
+assets' mean to `Ê₂ = Ê₂,S + B̂(Ê₁ − Ê₁,S)`, where `B̂` is the regression of short on long
+estimated on the overlap alone, and corrects their second moments by `V̂₂₁ = B̂V̂₁₁`,
+`V̂₂₂ = Σ̂ + B̂V̂₁₁B̂'`. Every input is causal under v3. The author's own conclusion is that it
+is *"neither necessary nor desirable to truncate the sample so that the lengths of all return
+series are determined by the length of the shortest series"*, and his repeated-sample
+experiment orders the methods combined-Bayesian ≈ combined-MLE ≫ truncated-Bayesian >
+truncated-MLE, with the gloss that *"ignoring estimation risk … is not as costly as truncating
+the sample."* **The property that matters most to this lab is not the efficiency gain.** It is
+that the correction is affine, not a shrinkage toward the middle, and the paper states that
+`Ê₂ − Ê₁` can carry a **different sign** from `Ê₂,S − Ê₁,S` whenever `B̂ > 1`. A lab that
+ranks a cross-section and holds a band is exposed to that directly.
+→ `notes/2026-12-05-investments-whose-histories-differ-in-length.md`
+
+**(2) But "just use all the data" is NOT safely better than truncating, and that is a
+theorem.** Lynch–Wachter (*JFQA* 2013, 38 S2 / 28 Crossref, Tier B on replication and
+single-application gaps rather than on venue) formalise four estimators — short (truncate),
+long (feed in everything naively), adjusted-moment, over-identified — in GMM under mixing and
+stationarity, so **without** Stambaugh's i.i.d.-normal assumption and for an arbitrary moment
+condition rather than specifically a mean. Theorem 1: adjusted-moment ≡ over-identified
+asymptotically, and both beat short **and** long. The negative half is the transferable one:
+`S − S^L` *"will generally not be positive semi-definite"*, i.e. *"it is not sufficient to
+simply include the full data in the estimation. The non-overlapping part of the sample must be
+introduced in precisely the right way to produce a gain in efficiency."* Their fix is
+Stambaugh's correction with the spectral density in place of the i.i.d. covariance:
+`g₂,T^A = g₂,λT + B̂₂₁(g₁,T − g₁,λT)` with `B₂₁ = S₂₁S₁₁⁻¹`. **Their section 4 extends it to
+series differing at both ends**, which is the route around the one blocking limitation of
+Stambaugh's closed form — it needs the coverage periods to be **nested** (Little–Rubin
+monotone data), and this panel's are not, so Stambaugh himself sends the non-monotone case to
+EM or Gibbs.
+→ `notes/2026-12-05-gmm-with-unequal-length-samples.md`
+
+**(3) The night's cheapest product, and it is a precondition rather than a hypothesis.**
+Stambaugh notes in passing that the two shortcut combined-sample estimators (paste the
+full-sample block into the truncated-sample matrix; the same on correlations) *"need not be
+positive definite"*. Higham (*IMA JNA* 2002, **746** Crossref, Tier A) is the other end of that
+sentence, and his motivating paragraph is a description of this panel: *"on any day when an
+observation is made data are rarely available for all the stocks of interest. One way to deal
+with this problem is to compute the sample correlations of pairs of stocks using data drawn
+only from the days on which both stocks have data available. The resulting matrix of
+correlations will be only an approximate correlation matrix, because it has been built from
+inconsistent data sets."* That "one way" is **pairwise-complete deletion, which is what a
+dataframe correlation call does by default**, and the result can have negative eigenvalues — so
+it is the covariance structure of no random vector, and a Cholesky factor, a whitening step, an
+HRP `√(2(1−ρ))` distance, a precision matrix or an optimiser built on it is undefined or
+silently solving a different problem. His real-data example is **`n = 1399`** — this panel's
+width — *"dense with dimensions in the thousands"* and low-rank because *"relatively few
+vectors of observations are available"*, with **1245 non-positive eigenvalues, hence rank at
+most 154**.
+→ `notes/2026-12-05-nearest-correlation-matrix-from-pairwise-complete-data.md`
+
+**What the cluster licenses and what it does not.** It licenses one free diagnostic (`#573`),
+one free census (`#574`) and one construction with a stated refusal attached (`#575`), plus
+five reading rules (`#576`). It licenses **no trial, no book and no signal**: none of the three
+sources predicts a cross-sectional first moment, and this file says so rather than dressing an
+estimation result up as hypothesis fodder. The [2026-09-17] escalation therefore still stands
+and is now in its **eleventh** consecutive session — with the one mitigation that this cluster
+is about **constructing the book on this panel**, which the `#507` audit named as the remaining
+room, rather than about the gate's own inference, which [2026-12-04] closed.
+
+**The refusal that keeps `#575` honest.** Stambaugh's identifying assumption is that the start
+date may be endogenous *provided it does not depend on the short-history asset's own returns
+before `s`* — returns not in the sample — and he names a real violation: Goetzmann–Jorion
+(1996) argue the IFC's decision to add a country to its emerging-markets list depends on that
+country's previous returns. **This lab's `eligible` panel is point-in-time index membership,
+and admission to a large-cap national index depends on the candidate's own prior price, size
+and liquidity history.** The panel is therefore in the violating case in the documented form,
+which is the source's own limitation and not an objection invented here. He separately records
+that inclusion is *"by construction, conditioned on the survival of that asset through period
+T"* and that the methods *"do not incorporate survival probabilities"*.
+
 ## Candidate ideas for the strategy agent
 
 Ranked, mechanism-only. Each links its note; tier and overlap flags shown. The top entries are
@@ -23126,6 +23232,87 @@ hypothesis fodder, then anti-candidates.
     no overlap.
     → all three of tonight's notes.
 
+573. **THE CHEAPEST ITEM ON THIS SHELF AFTER `#569`, AND LIKE IT A PRECONDITION RATHER THAN A
+    HYPOTHESIS: the pairwise-complete correlation matrix of this panel is probably not a
+    correlation matrix, and four constructions already on the shelf consume one.** Higham's
+    motivating case is literally this panel — *"on any day when an observation is made data are
+    rarely available for all the stocks of interest … the resulting matrix of correlations will
+    be only an approximate correlation matrix, because it has been built from inconsistent data
+    sets"* — and his real example is `n = 1399` with **1245 non-positive eigenvalues, rank at
+    most 154**, low-rank because few complete observation vectors exist. Pairwise deletion is
+    what a dataframe correlation call does by default. **The measurement: on one
+    train-or-validation rebalance date, build the trailing-window correlation matrix of the
+    eligible names and report (a) its smallest eigenvalue and (b) the count of non-positive
+    eigenvalues.** No trial, no holdout, no model. If (b) is large, then every present or
+    proposed construction that factorises, inverts or metrises a correlation matrix on the raw
+    panel — HRP and the clustering vein, the precision-matrix vein, PCA-residual constructions,
+    the shortfall LP and any decorrelation screen — has been operating on a matrix that is the
+    covariance structure of no random vector, and that is upstream of every signal question
+    those constructions were built to answer. Tier A, no overlap.
+    → `notes/2026-12-05-nearest-correlation-matrix-from-pairwise-complete-data.md`
+
+574. **THE CENSUS A MINIMUM-HISTORY SCREEN OWES, AND THE REASON TO EXPECT IT IS NOT NEUTRAL.**
+    Every candidate with a formation window silently imposes one. **The measurement: on a
+    typical validation rebalance date, count how many eligible names a 252-day and a 63-day
+    minimum-history requirement drops, and compare the dropped set's realised forward return
+    with the kept set's.** Free, train/validation only. The reason this is not a formality is
+    that the folder already holds `notes/2026-09-13-listing-age-as-a-level-effect.md`: listing
+    age is a level effect, so the set a history screen removes is **selected on a
+    characteristic the folder has measured to matter**, and the screen is therefore a signal
+    decision disguised as a data-hygiene decision. Stambaugh's theorem says the screen is also
+    the *less* efficient of the two obvious choices. Tier A, no overlap.
+    → `notes/2026-12-05-investments-whose-histories-differ-in-length.md`,
+      `notes/2026-09-13-listing-age-as-a-level-effect.md`
+
+575. **THE COMBINED-SAMPLE CORRECTION AS A CONSTRUCTION — one line, causal under v3, able to
+    REVERSE a ranking — WITH A REFUSAL ATTACHED THAT THIS PANEL EARNS BY CONSTRUCTION.** For a
+    short-history name, `Ê₂ = Ê₂,S + B̂(Ê₁ − Ê₁,S)` with `B̂` the regression of the short name on
+    the long-history names estimated on the overlap alone; second moments correct as
+    `V̂₂₁ = B̂V̂₁₁` and `V̂₂₂ = Σ̂ + B̂V̂₁₁B̂'`, and the resulting `V̂` is positive definite whenever
+    `V̂₁₁` and `Σ̂` are — which the shortcut estimators are not. **The free measurement: for one
+    existing lead, recompute its score three ways (truncate, use-everything-naively,
+    adjusted-moment) and report how many names change band membership.** The point of three
+    rather than two is Lynch–Wachter's negative theorem — "use everything" is **not** safely
+    better than truncating — so if the second and third differ materially the lab has been
+    using the estimator that carries no guarantee. **THE REFUSAL, and it must travel with any
+    use of this:** Stambaugh's correction is unbiased only if the start date does not depend on
+    the short-history asset's own pre-start returns, he names Goetzmann–Jorion (1996) on IFC
+    emerging-market additions as a real violation, and **this panel's admission rule — index
+    membership, which keys on a name's own prior price, size and liquidity — is in exactly that
+    violating form.** So this is admissible as a construction and as a diagnostic and **not** as
+    a warranted bias fix, and a candidate that cites it must say which. Two further binding
+    limits: the closed form needs **nested** coverage periods, which this panel fails because
+    names exit, and the fallbacks are Lynch–Wachter's multi-interval over-identified form,
+    EM/Gibbs, or a nested sub-panel; and `B̂` is estimated on the overlap, so it is noisiest
+    exactly for the names the correction exists for. Tier A / Tier B, no overlap.
+    → `notes/2026-12-05-investments-whose-histories-differ-in-length.md`,
+      `notes/2026-12-05-gmm-with-unequal-length-samples.md`
+
+576. **FIVE READING RULES FROM THE UNEQUAL-HISTORY CLUSTER, all of the "do not" kind.**
+    (a) **Do not treat "use all the available data" as safely better than truncating.**
+    `S − S^L` is generally not positive semi-definite; more data used carelessly can cost
+    precision. This is the opposite of the intuition a `min_periods` argument encourages.
+    (b) **Do not call a clip-and-rescale the nearest correlation matrix.** Clipping negative
+    eigenvalues and rescaling the diagonal yields a *valid* correlation matrix cheaply, but not
+    the nearest one, so the perturbation applied to the data is larger than necessary and
+    unquantified. Higham's Algorithm 3.3 (Dykstra-corrected alternating projections) is the one
+    that is nearest, and plain alternating projection without the correction *"can converge to
+    non-optimal points"*. Doing the cheap thing is defensible; describing it as the expensive
+    thing is not.
+    (c) **Do not plan on the overlap-count weighting.** Weighting each matrix entry by how many
+    days the pair actually shares is exactly what Higham's `H`-norm is for, and **no closed-form
+    projection onto the PSD set is known for it** — only the diagonal `W`-norm algorithm exists.
+    The idea is closed, not open.
+    (d) **Do not import Stambaugh's certainty-equivalent loss levels.** They are properties of a
+    calibration to a pre-1996 three-asset example. What transfers is the **ordering** of the
+    four methods, per this file's standing rule on simulation levels.
+    (e) **Do not read this cluster as reopening the inference axis [2026-12-04] closed.** The
+    long-run covariance in `B₂₁ = S₂₁S₁₁⁻¹` enters as a **plug-in inside a point estimator**,
+    not as a standard error, and nothing in these three notes bears on any `t`-statistic, on
+    `skill_se`, or on the paired Sharpe difference that decides promotion. Tier A to B,
+    no overlap.
+    → all three of tonight's notes.
+
 ## Coverage log
 
 | Date | Focus | Sources covered (notes) |
@@ -23255,8 +23442,113 @@ hypothesis fodder, then anti-candidates.
 
 
 | 2026-12-04 (session 112) | **TOOK THE [2026-12-03] PRIMARY AIM VERBATIM — the block-bootstrap / dependence-robust inference literature for a statistic POOLED across both time and names — and the aim's mandated pre-check returned the one answer it had not anticipated: HALF-COVERED. The folder held the analytic sandwich half of the object since [2026-11-17/18] and none of the resampling half.** The [2026-11-01] grep rule was applied and the hits were OPENED: `Cameron` **0**, `Gelbach` **0**, `wild cluster` **0**, `pairs cluster` **0**, `panel bootstrap` **0**, `cross-sectional bootstrap` **0**, `Gonçalves` **0**, `Lahiri` **0**, `Horowitz` **0**, `Kapetanios` **0**; the seven `block bootstrap` hits are six **time-series** resampling notes plus Hidalgo–Schafgans, which comments adversarially on the panel MBB without filing it. All four admission criteria applied source by source. **(i) pooled across both axes: met by all three.** **(ii) implementable scheme with a stated block-length rule: met by one outright** — Gonçalves's *"integer part of the automatic bandwidth chosen by Andrews' automatic procedure"* on the date-level score average, inside `ℓ_T → ∞`, `ℓ_T = o(√T)` — and met **in a different currency** by the other two, whose resampling unit is a cluster or a group rather than a block, which the notes state rather than paper over. **(iii) size AND power, not only a point estimate: met by all three, and by two of them in the UNFAVOURABLE direction** (Cameron–Gelbach–Miller: *"no noticeable loss of power after accounting for size"*; Ibragimov–Müller: the size advantage *"come[s] at a certain cost in size adjusted power … especially for `q` small"*, with a closed-form price). **(iv) peer-reviewed or heavily cited: met by all three** (REStat **4,311** Crossref; JBES 237 Crossref / 333 S2; Econometric Theory 82 / 102). Three sources, all read in full, all first- or second-request fetches: **Gonçalves (Econometric Theory 2011)** from the CIREQ flat working-paper directory — the flat-directory channel this file keeps rediscovering; **Cameron–Gelbach–Miller (REStat 2008)** from NBER t0344; **Ibragimov–Müller (JBES 2010)** from the **second author's other institution's** Spiral deposit, which is the [2026-12-03] "run the co-author-institution procedure as a LIST" lesson paying out on its first use. **THE NIGHT'S HEADLINE IS NOT A METHOD. IT IS A RATE, AND IT IS A FREE DISCOUNT ON ARITHMETIC THE LAB HAS ALREADY PUBLISHED**: with cross-sectional dependence left arbitrary — the leading admissible case being *"a time varying factor that is common to all individuals"*, i.e. any equity panel — the pooled slope is **`√T`-convergent, not `√(nT)`-convergent**, and interval coverage in the simulations is **flat in `n`** at every cell. So any pooled `name × date` `t` built with `nT` in the denominator is **overstated by a factor of order `√n`**, of order 30 at ~1,000 eligible names (`#569`, with three riders that keep it from being double-applied). The second product is the **construction rule the folder lacked** — resample the **date-vector in blocks, never the names**, with the Andrews block length and percentile-t — which is also the **repair for `#474` pitfall 1**, Driscoll–Kraay's finite-sample anticonservatism, left without a fix since [2026-11-18]. The third is a **theorem-level distinction**: bootstrap-**t** refines, bootstrap-**se** does not, and **BCA — Stata's default interval — does not either** despite being theoretically refined (`#570`, with the wild-cluster recipe for the lab's `G ≈ 6–15` region-, market-, sector- and year-level contrasts, and the pairs-cluster **inestimability** trap that this lab's within-cluster-invariant labels would walk straight into). The fourth is **two instruments needing no variance estimator, bandwidth or block length at all** — the group `t` on contiguous date blocks, conservative for all `q ≥ 2` provided `α ≤ 2Φ(−√3) = 0.0833`, priced at ≈32/13/5.8 points of local power at `q = 4/8/16`; and a **`χ²_{q−1}` specification test OF A STANDARD ERROR**, an object this folder had never had, to be run on the lab's own `skill_se` (`#571`). **Fama–MacBeth is shown to BE the `q = T` special case**, which both licenses it (valid at small `T` with heterogeneous, even stochastically dependent per-date variances) and bounds it (conditional on no serial correlation in the per-date estimates, with both usual patches over-rejecting at **every** persistence level including zero). **One tension inside this folder is RESOLVED rather than carried**: [2026-11-18]'s *"the MBB is not even valid"* and tonight's validity proof are statements about different regimes — heterogeneous versus stationary temporal dependence — and `#572`(a) forbids quoting either as settling the other. **Nothing tonight licenses a trial, proposes a book, or bears on any family's signal, and `#572`(c) explicitly forbids applying any of it to the paired Sharpe difference that decides promotion.** The [2026-12-03] serial-dependence question is **answered on the inference half and retired**; the tail index's own AR(1) bias is **uncorrected** by anything here and stays open, narrower than it was (`#572`(d)). Notes: `2026-12-04-panel-moving-blocks-bootstrap-and-the-rate-collapse.md`, `2026-12-04-wild-cluster-bootstrap-and-the-few-cluster-floor.md`, `2026-12-04-group-t-statistic-inference-without-a-variance-estimator.md`. |
+| 2026-12-05 (session 113) | **DID NOT TAKE THE [2026-12-04] PRIMARY AIM, BECAUSE THAT AIM WAS NOT A SOURCE HUNT — it ordered `#569`, `#547`, `#557`, `#570` and `#571`(b), which are MEASUREMENTS for the strategy session and two of which require reading code paths this agent may not read. The entry's fallback door was taken instead: a source hunt under the [2026-09-17] acceptance criterion, at most three requests, which it predicted would fail on criterion (v).** It half-failed in the predicted way and that is the honest headline: **no admissible SIGNAL source exists.** The detector was run over all 351 prior notes and this file before any request and deleted five candidate aims for free — parametric portfolio policies (filed, 3 notes), the virtue-of-complexity / ridgeless vein (filed, 3 notes), international Datastream panel screens (filed), country-versus-industry decomposition (filed), MAX/lottery and idiosyncratic skewness (filed) — and independently confirmed the `#507` audit's conclusion by finding every price-only cross-sectional predictor it probed already filed, refused or closed. **What it did find is a CONSTRUCTION object, which is where the `#507` audit said a session with no admissible signal should look, and it is the lab's own structural situation rather than an import: the panel admits a column only once its name is eligible and lets it leave on delisting, so every formation window faces ragged starts AND ragged ends, and nothing in this folder or in `learnings.md` had ever examined that.** Pre-download detector, all zero: `histories differ`, `unequal histories`, `differ in length`, `minimum history`, `monotone missing`, `Stambaugh 1997`, `unequal sample sizes`, `Higham`, `nearest correlation`, `pairwise deletion`, `pairwise complete`, `matrix repair`; nonzero hits all opened and resolved elsewhere (`unbalanced panel` **2** = the Driscoll–Kraay/Hoechle *standard-error* object; `eigenvalue clipping` **1** = the Marchenko–Pastur *denoising* null; the whole `Bayes-Stein`/`Ledoit`/`James–Stein`/`Efron` vein shrinks toward a **common target** rather than transferring information across **unequal sample sizes**). Three sources, all read in full, all first- or second-request fetches, **all three with `validation_overlap: false` and `published_post_2018: false`** — two are pre-2014 and the third contains no return sample at all, so this cluster carries no lookahead risk by construction. **(1) Stambaugh (*JFE* 1997, 205 S2 / 154 Crossref, Tier A): truncating to the shortest series is the worse of the two obvious choices and the correction is one causal line, `Ê₂ = Ê₂,S + B̂(Ê₁ − Ê₁,S)` — and crucially it is AFFINE, not a shrinkage, so it can REVERSE the estimated ranking between a short- and a long-history name whenever `B̂ > 1`, which bears directly on a lab that ranks a cross-section and holds a band.** **(2) Lynch–Wachter (*JFQA* 2013, 38 S2 / 28 Crossref, Tier B): the OTHER obvious choice is also wrong, and that is a theorem — `S − S^L` is generally not PSD, so *"it is not sufficient to simply include the full data in the estimation"*; their adjusted-moment estimator is Stambaugh's correction with the spectral density in place of the i.i.d. covariance, needs only mixing and stationarity, applies to any moment condition, and their section 4 covers series differing at BOTH ends — the route around the one limitation that blocks Stambaugh here, whose closed form needs NESTED coverage periods that this panel fails because names exit.** **(3) Higham (*IMA JNA* 2002, 746 Crossref, Tier A) is the night's cheapest product and a PRECONDITION rather than a hypothesis: his motivating paragraph describes this panel verbatim, his real example is `n = 1399` with 1245 non-positive eigenvalues and rank at most 154, and pairwise-complete deletion — what a dataframe correlation call does by default — therefore yields a matrix that is the covariance structure of no random vector, on which HRP/clustering, the precision-matrix vein, PCA-residual constructions, the shortfall LP and any decorrelation screen are undefined or silently solving a different problem (`#573`).** **THE REFUSAL THAT TRAVELS WITH THE CONSTRUCTION, and the panel earns it by construction:** Stambaugh's correction is unbiased only if the start date does not depend on the short asset's own pre-start returns; he names Goetzmann–Jorion (1996) on IFC emerging-market additions as a real violation; **index membership keys on a name's own prior price, size and liquidity, so this panel is in exactly that violating form** — so `#575` is admissible as a construction and a diagnostic and NOT as a warranted bias fix. **Access: three channels, two of them earning their place, and one 'looks like an answer' mode confirmed.** `repository.upenn.edu/server/api/core/bitstreams/<uuid>/content` served the typeset NBER working paper of a closed *JFE* article where the `/download` form of the SAME uuid returned **HTTP 404 with a 199-byte JSON body** — so on DSpace 7 try `/content` before concluding a bitstream is absent — and the landing page's second bitstream was a **7 KB thumbnail JPEG**, the 2026-10-10 caution reconfirmed. `www.maths.manchester.ac.uk/~higham/narep/narep369.pdf` served the **typeset published version** of the IMA JNA article, journal header and all, from a flat numerical-analysis-report directory — the 2026-10-13 `robjhyndman.com/papers/` lesson again, and for a methods paper the author's own site beat the publisher. **Negative: `nber.org/papers/w5918.pdf` is a 52-page SCAN with an EMPTY font table that extracted 52 characters** — the pre-1997 NBER series behaves like the pre-1995 scans this file already records, and the UPenn deposit of the same working paper is the cheap way around it rather than 52 image reads. Also negative and recorded so no request is spent on it: **Page (2013), *FAJ* 69(1) 45–52, `10.2469/faj.v69.n1.3`, 8 Crossref — OpenAlex reports `oa_status: closed` with `any_repository_has_fulltext: false` and names only the DOI and a RePEc handle**, i.e. both channels dark, so the 2026-10-15 rule was applied and the budget spent on Higham instead; the cluster is better for having the repair operator than a third recipe. **New: `#573`–`#576`. No lab measurement was taken, the holdout was not read, and NOTHING tonight licenses a trial or proposes a book — this is the ELEVENTH consecutive methodology/construction session and this row says so.** | Stambaugh 1997, *JFE* 45(3) 285–331, `10.1016/S0304-405X(97)00020-2`, **205** S2 / **154** Crossref (`2026-12-05-investments-whose-histories-differ-in-length.md`, read in full from NBER w5918 via UPenn ScholarlyCommons); Lynch & Wachter 2013, *JFQA* 48(1) 277–307, `10.1017/S0022109013000070`, **38** S2 / **28** Crossref (`2026-12-05-gmm-with-unequal-length-samples.md`, read in full from NBER w14411); Higham 2002, *IMA Journal of Numerical Analysis* 22(3) 329–343, `10.1093/imanum/22.3.329`, **746** Crossref (`2026-12-05-nearest-correlation-matrix-from-pairwise-complete-data.md`, read in full) |
 
 ### Open questions for future sessions
+- **[2026-12-05] READ THIS BEFORE AIMING SESSION 114. Tonight did NOT take the [2026-12-04]
+  primary aim, and the reason is structural rather than a judgement call: that aim ordered
+  `#569`, `#547`, `#557`, `#570` and `#571`(b), which are MEASUREMENTS for the strategy
+  session — and `#569`, the one it put first, requires reading how each existing standard
+  error was built, i.e. reading `engine/`, which this agent is forbidden to do. A research
+  session cannot discharge a measurement aim. The entry's own fallback door was taken
+  instead — a source hunt under the [2026-09-17] acceptance criterion, at most three requests
+  — and it HALF-FAILED IN EXACTLY THE PREDICTED WAY, which is the night's most useful
+  output: criterion (v) could not be passed by any signal object, independently reconfirming
+  the `#507` audit at the level of the individual predictor rather than the family.** The
+  detector deleted five candidate aims for free before a request was spent (parametric
+  portfolio policies, the complexity/ridgeless vein, international Datastream panel screens,
+  country-versus-industry decomposition, MAX/lottery and idiosyncratic skewness — all filed),
+  and what it found instead is a **construction** object, which is where `#507` point 3 said
+  a session with no admissible signal should look.
+  - **Four things are now DONE and must not be re-aimed.** (a) Whether a literature exists on
+    estimating moments when assets' histories differ in length — **yes**, and the correction
+    is one causal line, `Ê₂ = Ê₂,S + B̂(Ê₁ − Ê₁,S)`, with second moments following. (b)
+    Whether truncating to the shortest series is defensible — **no**, *"neither necessary nor
+    desirable"*, with a repeated-sample ordering behind it. (c) Whether the opposite fix —
+    feed in all the data — is safely better — **no, and it is a theorem**: `S − S^L` is
+    generally not PSD. (d) Whether the matrix that pairwise deletion produces is usable —
+    **no**: it can be the covariance structure of no random vector, the nearest admissible
+    one is Higham's alternating-projection fixed point, and the cheap clip-and-rescale is
+    feasible but **not** nearest (`#576`(b)).
+  - **ONE THING IS OPEN AND IT IS A BOUNDARY, NOT A GAP.** Stambaugh's closed form needs
+    **nested** coverage periods and this panel fails that because names exit; Lynch–Wachter's
+    section 4 covers the general pattern but under a stated condition that **the number of
+    blocks stays fixed asymptotically**, which ~1,400 distinct admission dates violate. The
+    adaptation this folder proposes — bucket names into a few history-length cohorts and
+    treat each cohort as one block — is **not in either source**, and neither source prices
+    the cohort count. **Do not cite it as source-backed.** If a later session wants it
+    closed, the admissible source must (i) treat a panel with many distinct start dates,
+    (ii) give a rule for grouping or a result that does not need one, and (iii) be
+    peer-reviewed or heavily cited. **This is low priority and explicitly NOT the aim for
+    session 114** — it is a twelfth methodology session if taken on its own.
+  - **PRIMARY AIM FOR SESSION 114, AND IT IS A SOURCE HUNT, UNLIKE TONIGHT'S.** The
+    measurement shelf is now **sixty** items and every one of them belongs to the strategy
+    session, not here; a research session that keeps writing preconditions for measurements
+    nobody runs is the [2026-09-17] escalation in its purest form, and tonight is the
+    **eleventh** consecutive methodology/construction session. So: **aim session 114 at a
+    MECHANISM, accept that criterion (v) will probably refuse it, and if it does, write the
+    refusal up as the result and add NO notes rather than substituting another construction
+    cluster.** A zero-note session whose output is "the program's signal space is spent, here
+    is the fourth independent confirmation" is a better contribution than a twelfth
+    methodology cluster, and this entry authorises it explicitly so that a later session does
+    not read a short night as a failure.
+    - **The acceptance criterion is unchanged and is still the only one: does this end in a
+      PORTFOLIO.** A source is admissible only if it (i) predicts a **cross-sectional first
+      moment**, (ii) is computable from **daily OHLCV alone** on large-cap national-index
+      members, (iii) reports the **long-leg-only or top-portfolio** level, (iv) states or
+      makes derivable a formation window ≥ 63 days, and (v) **names its object and says why
+      it is not one of the thirty-five** filed, refused or closed. **Spend at most three
+      requests.** Tonight's probes add these to the deletion list, all confirmed filed:
+      parametric portfolio policies, virtue-of-complexity / ridgeless / random features,
+      international panel data screens, country-versus-industry decomposition, MAX/lottery,
+      idiosyncratic skewness, De Bondt–Thaler long-term reversal, price delay, beta herding,
+      global-versus-local beta, and the whole mean-shrinkage vein.
+    - **Explicitly NOT wanted**, carried from [2026-12-04] unchanged and extended by tonight:
+      everything on that list — resampling, bootstrapping, block length, clustering,
+      cluster-robust or panel standard errors, HAC/fixed-`b`/bandwidth selection or
+      dependence-robust inference of any kind; tail risk, tail indices, Hill/Pareto
+      estimation, power-law tails, tail dependence, copula crash sensitivity, tail betas,
+      exceedance or threshold correlations, coexceedances, contagion, extreme-value
+      dependence; semibetas, semicovariances, downside/upside beta, coskewness, signed
+      co-moments; non-synchronous trading, synchronization, stale prices, fair-value pricing;
+      `seasonality-calendar` unless it names an object and says why it is not one of the
+      thirty-five; transaction costs, turnover, rebalancing, cardinality, support selection,
+      portfolio optimisation under constraints; rank aggregation, weighting correlated or
+      unequally competent judges, converting between dependence measures; matching,
+      multiple-testing or post-selection inference; de-risking, low-volatility,
+      residual-reversion, timing or cash-raising constructions; price-trend or momentum
+      — **plus, newly closed tonight: any further source on unequal-length samples, missing
+      or incomplete panels, monotone-missing estimation, data augmentation / EM / Gibbs for
+      moment estimation, matrix nearness, positive-definiteness repair, or shrinkage of means
+      and covariances.** That vein is three sources deep, its two theorems point in opposite
+      directions and are both recorded, and its one remainder is the gated boundary above.
+  - **The MEASUREMENTS the shelf owes the lab, now SIXTY, and the ORDER AT THE TOP CHANGES.**
+    `#573` **joins `#569` at the front as a precondition**, and it is cheaper than anything
+    except `#569` itself: two numbers off one correlation matrix on one date, no model and no
+    trial, and it decides whether four constructions already on the shelf (`#513`'s
+    filter-then-deconcentrate, `#508`'s shortfall LP, the precision-matrix vein, the
+    clustering/HRP vein) have been consuming a matrix that is not a correlation matrix.
+    **`#569` still precedes it** because it is free in a stricter sense. `#547` remains the
+    single first *measurement on data* to run and `#557` stays immediately behind it; `#574`
+    and `#575` enter behind those as free train/validation censuses; `#576` joins `#567`,
+    `#548` and `#572` as standing **rules** rather than measurements. Carried unchanged:
+    `#472`, `#482`, `#494`, `#501`, `#502`, `#503`, `#510`, `#511`, `#514`, `#515`, `#516`,
+    `#518`, `#519`, `#520`, `#521`, `#523`, `#524`, `#525`, `#526`, `#527`, `#529`, `#530`,
+    `#531`, `#536`, `#537`, `#539`, `#540`, `#541`, `#551`, `#552`, `#553`, `#554`, `#555`,
+    `#558`, `#559`, `#560`, `#561`, `#562`, `#564`, `#565`, `#570`, `#571`. `#539` remains
+    the one to run first among the construction-side carried set and `#531` among the
+    aggregation-side set; `#553` still precedes `#531`.
+  - **Carried unchanged and still live**: everything carried under [2026-12-04], including the
+    standing prohibition on citing `#560`(a)'s within-market conditioning operator as
+    source-backed until `#557` has been run, the prohibition on quoting [2026-12-03]'s
+    computed exceedance-count table until `#564` has been run, and `#569`'s reporting
+    condition on every pooled `name × date` `t`. **One new standing prohibition, and it is
+    the refusal `#575` carries:** no candidate or note may cite the combined-sample
+    correction as a **bias fix** on this panel. Index membership keys on a name's own prior
+    price, size and liquidity, which is precisely the start-date endogeneity Stambaugh
+    excludes and names Goetzmann–Jorion (1996) as a real instance of, so the honest form of
+    any use is "construction and diagnostic, assumption violated in the documented
+    direction", never "corrects the short-history bias".
 - **[2026-12-04] READ THIS BEFORE AIMING SESSION 113. Tonight took the [2026-12-02 → 12-03]
   primary aim verbatim and the aim's own mandated pre-check returned the answer that entry had
   not anticipated: the object was HALF-COVERED. The folder has held the analytic sandwich half

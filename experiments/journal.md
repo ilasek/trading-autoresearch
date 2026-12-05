@@ -36470,3 +36470,5 @@ own stored returns and its own `benchmarks.random_null_v3`.
 **Verdicts:** FAMILY_LEAD `pl_slow_crossfamily_mix`; GATE_FAIL `pl_slow_crossfamily_negleg`;
 GATE_FAIL `pl_slow_threeleg`; GATE_FAIL `pl_slow_trendleg_alone`.
 
+
+## Research session — 2026-12-05 (learning agent): 3 notes added, see research/SUMMARY.md
