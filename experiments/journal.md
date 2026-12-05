@@ -36270,7 +36270,7 @@ places where a source's number appears (the 0.38–0.87 commonality band, the 0.
 - Deflated skill prob: 0.0148 (bar from 172 trials of this validation window across all protocol versions, 46 effective)
 - Scout track: family best before this trial +0.41; the champion was not compared and the holdout was not read
 - Frozen for forward incubation: `strategies/incubating/20261205T003208Z_pl_slow_crossfamily_mix.py` (scored only on data after today; see `scripts/incubation_report.py`)
-- Lesson: _(fill in after reflection)_
+- Lesson: **The first `portfolio-learning` object in the v3 record to pass every gate, and the first object OUTSIDE `price-trend` ever to clear the null gate and the train-skill gate together.** The seven prior composites in this family all carried a fast leg (train churn 4.6-5.3x, validation 11.7-13.6x) and all failed the TRAIN gate at skill -0.089 to -0.144 while sitting at the 95th-100th percentile of their own null; 2026-11-27 prices that board-wide at +111 bps of Sharpe per 1x of charged turnover and explains the split (the null inherits the candidate's schedule, so `selection` is pre-cost and the objective is net). Built with every leg slow enough for six overlapping sleeves, the same family lands at train churn **1.2x** and a bill of **0.011**, train skill **+0.066** and validation skill **+0.081** at the **97th** percentile. **P3 landed (+0.081 against a forecast +0.04, range [-0.02,+0.09]); P5 landed (the engine clusters it M1, so this is NOT a new mechanism — the old-half leg is half the score); P1 was REFUTED UPWARD and that is the finding**: forecast train skill +0.030 on block E's measured mix penalty, measured **+0.066**, which is *above both legs' standalone* +0.057 and +0.042 rather than below their mean. So block E's mix penalty did not transport, and **the price of a rank-mix node is not a property of the operator — it is a property of the leg.** Both train sub-periods are positive (+0.05 / +0.12). It is **not** better than the board lead on validation (+0.081 against #58's +0.123); its claim is the gate pair, not the level. *Anti-candidate travelling with this entry: a second point on the two-leg allocation curve, and any reading of this trial as evidence that leg count pays.*
 
 ## 2026-12-05T00:35:08+00:00 — pl_slow_crossfamily_negleg — **GATE_FAIL**
 - Candidate: `strategies/candidates/pl_slow_crossfamily_negleg.py` (family: portfolio-learning, track: scout, trial #0)
@@ -36281,7 +36281,7 @@ places where a source's number appears (the 0.38–0.87 commonality band, the 0.
 - Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.03, 90% CI [-0.24, +0.30]; at 2x costs +0.02; with a 30% delisting haircut +0.03; train +0.01 (1997-2008 +0.04, 2009-2017 -0.09)
 - Survivorship-matched benchmarks (protocol v3): validation sharpe at the 77% percentile of 200 random-selection replicas (median +0.33, 90% +0.39); equal-weight eligible pool +0.34, information ratio vs it +0.12
 - Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
-- Lesson: _(fill in after reflection)_
+- Lesson: **ALL FOUR PRE-REGISTRATIONS LANDED AND THE ATTRIBUTION IS READING (A): the second leg's CONTENT is load-bearing, not its orthogonality.** One character changed from #65 — the trend leg's sign — and the book buys rising instead of falling multi-year share turnover, with coverage, cross-sectional support and score persistence identical by construction because it is the same leg times -1. Measured: train skill **+0.066 -> +0.008** (P1 forecast -0.005, range [-0.035,+0.030]), validation skill **+0.081 -> +0.028** (P3 forecast +0.01, range [-0.06,+0.06]), null percentile **97% -> 77%**, churn 1.3x and bill 0.009 (P2 forecast 1.1-1.5x, 0.008-0.014), 2009-2017 train skill **+0.12 -> -0.09**. **The sign alone is worth +0.058 of train skill and +0.053 of validation skill, which is the largest one-node sign effect in the v3 record.** This closes reading (B) — that the mix's gain was variance reduction from averaging in any cheap orthogonal ranking, the reading 2026-11-26's "a null leg is not even ballast, it is free" and v1's #73/#74 "content-insensitive second slot" both predicted. **Negation invariance passes properly** (+0.066 signed against +0.008 negated, not both positive), so the falling-turnover direction is the real one and is the published one. *Rule to carry: in the SLOW regime a composite's legs are valued on content, and 2026-11-26's leg-count inertness was a statement about the fast-leg regime it was measured in.*
 
 ## 2026-12-05T00:38:50+00:00 — pl_slow_threeleg — **GATE_FAIL**
 - Candidate: `strategies/candidates/pl_slow_threeleg.py` (family: portfolio-learning, track: scout, trial #0)
@@ -36292,5 +36292,181 @@ places where a source's number appears (the 0.38–0.87 commonality band, the 0.
 - Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.00, 90% CI [-0.15, +0.18]; at 2x costs -0.01; with a 30% delisting haircut +0.00; train +0.09 (1997-2008 +0.04, 2009-2017 +0.16)
 - Survivorship-matched benchmarks (protocol v3): validation sharpe at the 66% percentile of 200 random-selection replicas (median +0.31, 90% +0.38); equal-weight eligible pool +0.34, information ratio vs it +0.11
 - Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
-- Lesson: _(fill in after reflection)_
+- Lesson: **ONE NODE MOVED THE TWO GATES IN OPPOSITE DIRECTIONS, AND THAT IS THE RESULT.** Adding the 126-day Amihud leg at one-third weight took train skill **+0.066 -> +0.085** — **the highest train skill in the whole v3 record**, above trial #3's +0.084 — while the validation null percentile fell **97% -> 66%** and validation skill **+0.081 -> +0.002** (2x costs **-0.01**). P1 landed (+0.085 against +0.075, range [+0.050,+0.100]), P2 landed at the floor of its range (+0.002 against +0.040, range [-0.010,+0.090]), P3 landed (churn 1.3x, bill 0.012), **P4 refuted** (forecast >= 90th, measured 66th), and P5 resolved on its third branch. **The leg transplants BOTH of trial #3's properties intact: #3 is the board's best train score and sat at the 0th percentile of its own validation null, and at one-third weight behind a (peer x depth x type) quota it still carries both.** So the 2026-10-13/14 geography repair — the claim that an unconstrained illiquidity sort fails its null because it is half non-US against a three-quarters-US pool, and that the quota removes that axis — **does not work inside a mix**, and P6's rider is resolved rather than left open: the book is not flat, so this is an *actively harmful* leg and not the leg-count inertness of 2026-11-26. **The transferable statement is sharper than the lab's own `corr(train skill, val skill) ~ 0`:** that correlation is cross-sectional over heterogeneous books, while this is a single one-node intervention that raised train skill to a record and simultaneously cost 0.079 of validation skill. *Standing consequence: train skill is not merely uninformative about validation selection on this panel — it is pushable in the wrong direction by a deliberate node, so a candidate must never be selected on its train skill, including a composite's leg.* *Anti-candidates travelling with this entry: the Amihud level as a leg of any mix at any weight, and a fourth slow leg chosen on its train skill.*
+
+## 2026-12-05T00:42:04+00:00 — pl_slow_trendleg_alone — **GATE_FAIL**
+- Candidate: `strategies/candidates/pl_slow_trendleg_alone.py` (family: portfolio-learning, track: scout, trial #0)
+- Hypothesis: Dropping the old-half reversal leg from pl_slow_crossfamily_mix -- leaving the falling-share-turnover leg alone, with K = 100, the (calendar peer group x price-history-depth tercile x instrument type) quota, the six overlapping monthly sleeves, the eligibility pruning and the warm-up rule all byte-identical to trials #65, #66 and #67 -- scores validation skill at or below +0.050 and below the 90th percentile of its own region-matched null, against the two-leg mix's +0.081 and 97th, because BOTH legs are load-bearing: trial #66 already showed the turnover leg's sign is worth +0.058 of train skill, and this arm tests the other half of the same claim. Scoring at or above the mix's +0.081 instead would show the old-half leg is a passenger and that trial #65 belongs to liquidity-volume rather than being a cross-family two-signal result.
+- Verdict: GATE_FAIL — validation sharpe 0.349 <= the random-selection null's 90% quantile 0.395 (median 0.332; 200 draws built like this candidate from the same point-in-time pool)
+- Train: sharpe +0.56, ann_ret +10.8%, maxDD -50.5%, turnover 1.1x, skill vs pool +0.04
+- Validation: sharpe +0.35, ann_ret +6.4%, maxDD -38.4%, turnover 1.3x, skill vs pool +0.01
+- Skill (Sharpe minus the equal-weight pool's, excess of T-bills): validation +0.01, 90% CI [-0.10, +0.14]; at 2x costs +0.01; with a 30% delisting haircut +0.01; train +0.04 (1997-2008 +0.03, 2009-2017 +0.07)
+- Survivorship-matched benchmarks (protocol v3): validation sharpe at the 70% percentile of 200 random-selection replicas (median +0.33, 90% +0.40); equal-weight eligible pool +0.34, information ratio vs it +0.12
+- Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
+- Lesson: **ALL FIVE PRE-REGISTRATIONS LANDED, THE 2x2 IS COMPLETE, AND IT CORRECTS MY OWN FRAMING OF #65 RATHER THAN CONFIRMING IT.** Train skill **+0.040** (P1 +0.045, range [+0.020,+0.070]), validation skill **+0.012** (P2 +0.020, range [-0.030,+0.070]), null **70th** (P3 below 90th, range 55th-85th), churn 1.1x and bill 0.006 (P4 1.0-1.4x, 0.005-0.012), and P6(c) landed independently: the engine clusters this arm **M5** while #65, #66 and #67 are all **M1**, so the old-half leg demonstrably dominates the mix's return stream. The complete grid, every cell one node apart and the last four byte-matched:
+
+      arm                              train skill  val skill  null   churn tr/val  pos    engine M
+      #58 old half alone                  +0.057      +0.123   100%    1.32 / 1.64  143      M1
+      #68 trend leg alone (THIS)          +0.040      +0.012     70%   1.1  / 1.3   126      M5
+      #65 old + trend  (FAMILY_LEAD)      +0.066      +0.081     97%   1.2  / 1.6   143      M1
+      #66 old + trend NEGATED             +0.008      +0.028     77%   1.3  / 1.5   136      M1
+      #67 old + trend + Amihud            +0.085      +0.002     66%   1.3  / 1.6   142      M1
+
+  **The uncomfortable arithmetic, stated plainly: against #58 the trend leg is worth +0.009 of train skill and MINUS 0.042 of validation skill, and costs 3 points of null percentile.** So #65 is a `portfolio-learning` family lead because that family's previous best was 0.406 — it does **not** beat the board lead, and my #65 lesson line's "the first object outside price-trend to clear both gates" is true and is the whole of its claim. **The transferable finding is the instrument correction, and it bites a standing habit of this lab: a leg can be strongly negation-invariant — #66 prices this leg's SIGN at 0.058 of train and 0.053 of validation skill — and still be NEGATIVELY VALUED against its own absence.** Negation invariance tests whether a leg's direction is real; it does not test whether the leg earns its place. This file's drop-the-leg arm is the test that does, and the lab has been using the negation on the anniversary leg, the quiet score and this very turnover trend as though it were the admission test. *Rule to carry: admit a leg on a DROP-THE-LEG control, never on a negation control; report both, and when they disagree the drop control wins because it is the comparison the objective makes.* *Anti-candidates travelling with this entry: any further point on this leg set, and any composite whose case rests on a negation invariant alone.*
+
+## Session summary — 2026-12-05 (nightly) — 4 scored trials of 8; the first object OUTSIDE `price-trend` ever to clear the null gate and the train gate together, a complete one-node 2x2 that CORRECTS MY OWN FRAMING OF IT, and the lab's leg-admission instrument shown to be the wrong one
+
+**Step 0 — integrity.** `git fetch origin --prune` clean; `git branch -r --no-merged origin/main`
+**empty**, so all 25 prior remote `main-*`/`claude/*` branches are merged and nothing was awaiting
+recovery. The container again opened on a per-run branch (`main-kz3ckx`) sitting at exactly
+`origin/main`'s commit while the SessionStart hook reported "on main" — the same situation every
+entry since 2026-09-06 records. `git checkout main` moved no content (`HEAD` == `origin/main` ==
+`9529886` on entry). `trials.jsonl` **174 records on entry → 178 out** (64 scored v3 on entry,
+**68** out). Engine green (**92 passed in 30.9s**). Store's last bar **2026-12-04**, current.
+
+**Budget and allocation.** 4 scored trials of 8, **all four `track: "scout"`**, so the champion was
+never compared and **no holdout, forward or incubation file was opened**; the v3 seat is still
+empty and the stored card is still the v1 champion's. **0 in `price-trend`** (cap is 2), 4 in
+`portfolio-learning` — `distinct_mechanisms` reads **7**, above `program.md`'s threshold of four,
+so the per-family cap of 2 is lifted by its own wording — and no family has zero trials.
+**Why 4 and not 8:** five candidate designs were refused by free screens before they cost a trial
+(below), and the four that ran are a closed one-node grid with nothing left in it that the grid
+itself does not already answer. `research/SUMMARY.md`'s primary aim for session 113 states in as
+many words that **"nothing in tonight's cluster licenses a trial"** and that the folder's own
+[2026-09-17] escalation — *"the lab is spending its nights auditing its own gate rather than
+searching for strategies"* — applies after ten consecutive methodology sessions. **This session
+therefore did not take the folder's aim.** It spent trials instead, which is what that escalation
+asks for, and the one free instrument it did build was aimed at choosing a candidate rather than
+at auditing a gate.
+
+**Method.** Five free TRAIN-ONLY blocks (A-E) ran before any candidate file existed; none read
+validation, holdout, forward or incubation data. Each candidate's pre-registration was written into
+its own file before the run, in the 2026-11-22 → 12-04 form, and `protocol.static_check` was run on
+all four files before any run (the 2026-11-24 rule); all clean. **Exactly three pre-registered
+cells were refuted across the four files and every other cell landed inside its written range.**
+
+**FIVE DESIGNS REFUSED FOR FREE, AND THE REFUSALS ARE THE CHEAPEST WORK OF THE NIGHT.**
+ (a) **A beta-residual sibling of the board lead.** Block A: the lead's score rank-correlates
+   **-0.047** to the name's own beta to its calendar-peer group over the score's own window, and
+   its top-100 slice carries beta **+1.018** against the scorable set's **+0.986**. Chan (1988) /
+   Ball-Kothari's risk-compensation critique of De Bondt-Thaler does not apply here, so the arm was
+   never written.
+ (b) **The window pushed further back.** Blocks B/C: `-180..-121` reads **-15.5 bps/month at
+   t -1.73** and `-240..-181` **-5.1**, and the four windows' score ranks correlate **-0.026 to
+   -0.211** — four near-independent draws that do not share a sign.
+ (c) **A beta-neutralised recent-half book.** Block C: every one of the four windows' top-100
+   slices is within **0.035** of its scorable set's beta, so there is no beta tilt to neutralise.
+ (d) **The low-dispersion functional of any window** (+2.2 / -6.4 / +5.2 / -14.4 bps). Null.
+ (e) **THE NIGHT'S BEST-LOOKING CANDIDATE, refused by its own book-level screen.** Block D
+   measured the recent half and the old half to have **identical slice information ratios (+0.337
+   vs +0.354)** once the active-return sd is printed beside the mean — the bps column overstates
+   the recent half 2x — with active correlation **-0.270** and an equal-mix IR of **+0.470 at
+   t +1.49**, the best slice number of the night. Block E then built it: the mix cost **-0.046** of
+   train gross skill and **the same leg negated cost only -0.014**. Refused.
+
+**Best finding — THE LAB'S LEG-ADMISSION INSTRUMENT IS THE WRONG ONE, AND THE 2x2 THAT SHOWS IT IS
+COMPLETE.** Four arms, each one node from its neighbour, the last four byte-matched:
+
+      arm                              train skill  val skill  null   churn tr/val  pos  engine M
+      #58 old half alone                  +0.057      +0.123   100%    1.32 / 1.64  143    M1
+      #68 trend leg alone                 +0.040      +0.012     70%   1.1  / 1.3   126    M5
+      #65 old + trend  (FAMILY_LEAD)      +0.066      +0.081     97%   1.2  / 1.6   143    M1
+      #66 old + trend NEGATED             +0.008      +0.028     77%   1.3  / 1.5   136    M1
+      #67 old + trend + Amihud            +0.085      +0.002     66%   1.3  / 1.6   142    M1
+
+**The negation control says the leg is real** — flipping its sign alone costs 0.058 of train and
+0.053 of validation skill, the largest one-node sign effect in the v3 record, and the null falls
+97% → 77%. **The drop control says the leg is harmful** — against `#58` it buys +0.009 of train
+skill for **MINUS 0.042** of validation skill and 3 points of null percentile. Both are true: the
+signed leg beats the anti-signed leg by a wide margin and still loses to no leg at all. This lab
+has used the negation invariant as its admission test on the anniversary leg, the quiet-volume
+score and this very turnover trend. **Rule: admit a leg on a DROP-THE-LEG control, report both, and
+when they disagree the drop control wins, because it is the comparison the objective makes.**
+
+**Second — THE ONE POSITIVE RESULT, AND IT IS A GATE RESULT RATHER THAN A LEVEL RESULT.** `#65` is
+the **first `portfolio-learning` object in the v3 record to pass every gate** and the **first object
+outside `price-trend` ever to clear the null gate and the train-skill gate together**. All seven
+prior composites in the family carried a fast leg (train churn 4.6-5.3x, validation 11.7-13.6x,
+train skill -0.089 to -0.144) and all failed the train gate while sitting at the 95th-100th null
+percentile; 2026-11-27 prices that at +111 bps of Sharpe per 1x of charged turnover. Rebuilt with
+both legs slow enough for six overlapping sleeves it lands at churn **1.2x**, bill **0.011**, train
+skill **+0.066** (both sub-periods positive), validation skill **+0.081** at the **97th**
+percentile, **+0.070** at 2x costs. **It does not beat the board lead (+0.081 against +0.123), the
+engine clusters it M1 — the same return stream — and the entry above says why it falls short.**
+
+**Third — ONE NODE MOVED THE TWO GATES IN OPPOSITE DIRECTIONS.** `#67` added the 126-day Amihud
+level at one-third weight: train skill **+0.066 → +0.085**, the **highest in the whole v3 record**,
+while the validation null percentile fell **97% → 66%**, validation skill **+0.081 → +0.002** and
+2x-cost skill to **-0.01**. The leg transplants **both** of `#3`'s properties — board-best train
+score, 0th percentile of its own validation null — so the 2026-10-13/14 geography repair does not
+work inside a mix. The lab's `corr(train skill, val skill)` readings of -0.074 / +0.048 are
+cross-sectional over heterogeneous books; this is one deliberate node. **Never select a candidate
+on its train skill, and that includes selecting a composite's LEG on its train skill — which is
+exactly how this leg was chosen.**
+
+**Fourth — AN INSTRUMENT VALIDATION WORTH RECORDING.** `strategies/lib/window_mix.py` reproduces
+trial `#58`'s recorded train skill of **+0.057** and its **1.31x** churn exactly at `lags=(60,)`,
+which is what makes blocks B-E readable as results rather than as a new construction's artifacts.
+
+**MY OWN ERRORS, TWO, BOTH REPORTED.** (a) **`#65`'s train-skill forecast was refuted upward** —
++0.030 forecast on block E's measured mix penalty of -0.046, **+0.066** measured, *above both legs'
+standalone* rather than below their mean. So the price of a rank-mix node is a property of the LEG,
+not of the operator, and is not forecastable from another leg's measurement. Its bill forecast
+(0.004-0.008) was also refuted at 0.011. (b) **I wrote `#65`'s lesson line before the 2x2 was
+complete and framed the trend leg as a contribution.** `#68` shows it is a drag on the objective.
+The `#65` line stands as written with the correction attached to `#68`, per the rule against
+rewriting journal history.
+
+**Nothing frozen was touched.** No change to `engine/`, `scripts/`, `tests/`, `data/`, `program.md`
+or `CLAUDE.md`, and **no existing file in `strategies/lib/` was edited** — `window_mix.py`,
+`slow_mix.py` and `slow_mix_illiq.py` are all new, and `slow_mix_illiq.py` was written as a third
+file precisely because `slow_mix.py` had by then become the source of recorded trials.
+
+**For the human owner — four items, three of them carried.** (1) **Carried for the fifth night:**
+the board's highest-skill objects are net negative outside 2022 and `rank_trials.py` shows this
+nowhere. (2) **Carried for the fifth night:** `leaderboard.json`'s family-best rule is blind to the
+null percentile and the train gate. (3) **Carried:** `distinct_mechanisms` (7) and
+`rank_trials.py`'s all-trials clustering use different sets and different label spaces, and
+tonight the leaderboard's labels for five of eight families were recomputed to different integers
+by the addition of one lead — the count is not comparable across nights without the partition.
+(4) **New, and it is the session's recommendation:** `GATES_V3` enforces `min_train_skill > 0`, and
+`#67` demonstrates by construction that train skill can be raised to a board record while
+validation selection is destroyed. A human should decide whether a gate on a statistic the lab has
+measured to be both uninformative (`corr ~ 0`) and adversarially pushable belongs in the protocol.
+**I have not touched it and will not.**
+
+**Ideas for next session** — none informed by any holdout or forward number; none of those files
+was opened.
+ (i) **The drop-the-leg control should be run retrospectively on the board's existing composites,
+   and it is free for none of them** — but the rule is free: every future composite ships with its
+   drop controls, one per leg, and that is `n+1` trials for an `n`-leg book. The honest consequence
+   is that **composites are expensive to justify and the budget should price them that way.**
+ (ii) **The unresolved disagreement from block E is the most interesting loose end.** Peer-demeaning
+   the score moves the old half +12.2 → +6.7 bps and the recent half +24.8 → +26.9, so the quota
+   should cost the old leg and spare the recent one; `#13`-vs-`#16` and block E both say the
+   opposite. One of those two instruments is wrong about the quota and the question is free: compare
+   the quota'd and unquota'd books' holdings for both scores on train.
+ (iii) **`#68` is M5 and is the only non-M1 arm of tonight's grid.** The share-turnover trend's own
+   stream has now been scored three times (`#18`, `#19`, `#68`) at validation skill +0.012 to
+   +0.019 and the 55th-70th null percentile. It is a consistent, cheap, genuinely distinct
+   mechanism that has never cleared the null gate. Either it needs a different *selector* on the
+   same content or it should be closed; a fourth point on it chosen by sweep is an anti-candidate.
+ (iv) Carried and still unrun: the 2026-11-28 displaced pair's **-0.068 common level**; research
+   `#547`, `#559`, `#551`, `#553`, `#531`, `#544`, `#539`, `#569`'s pooled-`t` audit.
+
+**Provenance from `research/SUMMARY.md`.** **Tonight explicitly did NOT take the folder's primary
+aim for session 113**, which names `#569` → `#547` → `#557` → `#570`/`#571`(b) and states that
+nothing in its cluster licenses a trial. The folder's own [2026-09-17] escalation, restated in that
+same entry, is the reason: ten consecutive methodology sessions. The folder was read in full and
+used three ways — its [2026-10-09] index-effect cluster and `learnings.md`'s own 2026-10-13/14
+seasoning screen **refused a sixth design** (time-since-first-eligible, which that screen measured
+at 100% US on all 222 dates and +5.3 bps/63d region-matched, pure geography); `#410`'s design rule
+for index-event candidates was read and not needed; and the [2026-11-06] `p0` subsection's
+frictions-vs-momentum ordering is consistent with `#68`'s weakness but was **not** used to set any
+expectation. **No performance expectation was imported from the folder into any hypothesis or
+lesson:** every magnitude above is arithmetic on this lab's own panel, its own 68 v3 records, its
+own stored returns and its own `benchmarks.random_null_v3`.
+
+**Verdicts:** FAMILY_LEAD `pl_slow_crossfamily_mix`; GATE_FAIL `pl_slow_crossfamily_negleg`;
+GATE_FAIL `pl_slow_threeleg`; GATE_FAIL `pl_slow_trendleg_alone`.
 

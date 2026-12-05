@@ -10654,3 +10654,150 @@ across experiments; prune entries that later evidence contradicts.
   (2008) -> 727 (2009, when eight non-US indices join) -> 1020 (2023), and dispersion depends on
   composition, so cross-year comparisons spanning the 2009 boundary are confounded. The
   validation years are internally comparable and the 2022 reading above rests on those six.
+
+- **[Measured 2026-12-05, nightly — FREE, zero trials; THE BOARD LEAD'S MECHANISM IS A WINDOW AND
+  NOT A PHENOMENON, AND IT IS NOT A BETA BET IN ANY OF ITS FOUR POSITIONS] LONG-HORIZON REVERSAL
+  ON THIS PANEL DOES NOT EXTEND BACKWARDS, THE FOUR DISJOINT 60-MONTH WINDOWS ARE MUTUALLY
+  NEAR-ORTHOGONAL, AND ON THE ONLY MONTHS WHERE ALL FOUR ARE COMPARABLE NONE OF THEM WORKS.** The
+  v3 board's one gate-clearing mechanism is `-mean(monthly return)` over months -120..-61. Four
+  disjoint 60-month windows of the same functional, top-100 slice, forward one month measured from
+  the next real print, peer-grouped eligible names only (188 train month-ends):
+
+      window              n mths  scorable  bps/mo     t    beta_top  beta_all  dbeta  1m exit
+      recent  -60..-1        163     507     +24.8  +1.24     0.986     0.990   -0.004   12.6%
+      old     -120..-61      120     519     +12.2  +1.12     0.959     0.967   -0.008   13.3%
+      older   -180..-121      76     406     -15.5  -1.73     0.972     1.001   -0.029   12.7%
+      oldest  -240..-181      34     296      -5.1  -0.55     0.849     0.884   -0.035    9.3%
+
+  Four readings, and the first three each refused a candidate before it was written.
+  **(i) It does not extend.** The window one step further back is *negatively* signed at t -1.73,
+  and the four score ranks correlate at **-0.026 (old|older), -0.060 (recent|old), -0.166, -0.211**
+  — so these are four near-independent draws and they do not share a sign. A phenomenon would.
+  **(ii) No window is a beta bet.** Every top-100 slice sits within **0.035** of its own scorable
+  set's beta to the equal-weight pool, and the old half's score rank-correlates **-0.047** to the
+  name's own beta to its calendar-peer group measured over the score's own window. So
+  Chan (1988) / Ball-Kothari's risk-compensation critique of De Bondt-Thaler **does not apply
+  here**, and a beta-residual sibling of the lead — `-(mean r_i - beta_i * mean r_peer)`, rank rho
+  **+0.723** to the raw score, top-100 Jaccard **0.684** — reads a *lower* forward excess (+6.8
+  against +7.7 bps/month). Refused free. **(iii) The dispersion functional of every window is
+  null** (+2.2 / -6.4 / +5.2 / -14.4 bps), consistent with the closed de-risking axis.
+  **(iv) The decisive cell is the SAMPLE-MATCHED one.** On the 34 months where all four windows are
+  scorable for >=100 eligible names (2014-01 -> 2017-11) the excesses are **-2.9 / +3.9 / -27.6 /
+  -5.1** bps/month — nothing works. The windows become scorable 1999 / 2004 / 2009 / 2014 because
+  each needs 108-228 months of monthly returns, so **the apparent ordering between them is largely
+  a difference of SAMPLE, not of lag**, and any future comparison across these windows must be run
+  on their intersection or not quoted. *Anti-candidates travelling with this entry: the -180..-121
+  and -240..-181 windows at any functional, the beta-residual or beta-neutralised restatement of
+  any reversal window, and the low-dispersion functional of any of them.*
+
+- **[Method, 2026-12-05 — FREE; A SLICE SCREEN QUOTED IN BPS IS NOT THE STATISTIC THE GATE
+  MEASURES, AND EVERY SLICE SCREEN IN THIS FILE IS QUOTED IN BPS] QUOTE A SLICE AS AN INFORMATION
+  RATIO. THE BPS COLUMN OVERSTATED ONE LEG BY 2x PURELY THROUGH ITS TRACKING VOLATILITY.** Same
+  months, same construction, the slice's own active-return series rather than its mean:
+
+      window              bps/mo   sd bps   ann IR      t     min    5% q   share<0
+      recent  -60..-1       +24.8   254.8   +0.337   +1.24   -547   -341     49.1%
+      old     -120..-61     +12.2   119.1   +0.354   +1.12   -583   -150     45.8%
+
+  **Read as a mean the recent half is twice the signal; read as an IR the two are the same signal
+  to three decimals.** The objective is a Sharpe, so the IR is the statistic and the mean is not.
+  This is the arithmetic behind a contradiction the lab has carried since 2026-10-27: the recent
+  half's bps column has always looked better and its BOOK (trial #13) scored train skill -0.055 at
+  the **32nd** percentile of its own null with a -46.6% validation drawdown, while the old half's
+  book clears the null gate at the 97th-100th. **Rule: no slice screen decides anything until its
+  active-return sd is printed beside its mean.** A rider that is not consolation: on the 120 months
+  both are scorable the two slices' ACTIVE returns correlate **-0.270** and the equal mix reads
+  bps +18.0, sd 132.9, **ann IR +0.470 at t +1.49** — the best slice number of the night, and the
+  entry below is what happened when it was built.
+
+- **[Measured 2026-12-05, nightly — FREE, zero trials; AND THE IR SCREEN DOES NOT CARRY A
+  BOOK-LEVEL SIGN EITHER, WHICH REFUSED THE NIGHT'S BEST-LOOKING CANDIDATE BEFORE IT COST A TRIAL]
+  A LEG WITH AN IDENTICAL SLICE IR AND -0.270 ACTIVE CORRELATION TO THE BOARD LEAD COSTS -0.046 OF
+  TRAIN GROSS SKILL IN A RANK MIX, WHILE THE SAME LEG NEGATED COSTS ONLY -0.014.** Three books,
+  one node apart, through `strategies/lib/window_mix.py` — which **reproduces trial #58's recorded
+  train skill of +0.057 and its 1.31x churn exactly at `lags=(60,)`**, and that reproduction is the
+  instrument validation for the block:
+
+      arm                              train sh  skill   2x    turn    pos   volr   97-08   09-17
+      A  lags(60) +        (= #58)       +0.581  +0.057 +0.052  1.32  164.8  0.975  +0.059  +0.053
+      B  lags(0,60) + +    (the MIX)     +0.535  +0.012 +0.008  1.26  161.9  1.018  -0.020  +0.014
+      C  lags(0,60) - +    (NEG leg)     +0.566  +0.042 +0.036  1.41  169.8  0.987  +0.070  +0.017
+
+  d gross against arm A: **-0.046** for the mix and **-0.014** for its own negation. So the leg the
+  slice IR endorsed as textbook-ideal is, at book level, **worse than its own negation**, and its
+  first train sub-period goes +0.059 -> **-0.020**. **Standing consequence, and it is the sharpest
+  statement this lab has about its own cheapest instrument: a slice screen — in bps or in IR,
+  with beta and turnover and active correlation all clean — does not determine the SIGN of a leg's
+  value inside a quota'd book.** Every cell of the mandated triple passed and the book still went
+  the other way. The quota is the suspect: block B measures peer-demeaning the score at +12.2 ->
+  +6.7 bps for the old half and +24.8 -> +26.9 for the recent half, i.e. it should cost the old leg
+  and not the recent one, which is the *opposite* of what #13-vs-#16 and arm B say. That
+  disagreement is unresolved and is the honest state of the instrument. *Anti-candidates travelling
+  with this entry: the recent-half leg in any mix or at any sign, and any candidate whose written
+  case rests on a slice statistic that has not been reproduced at book level on train.*
+
+- **[Measured 2026-12-05, nightly — trials `#65`/`#66`/`#67`/`#68`, A COMPLETE ONE-NODE GRID; THE
+  HEADLINE IS AN INSTRUMENT CORRECTION AND IT BITES A STANDING HABIT OF THIS LAB] NEGATION
+  INVARIANCE DOES NOT ESTABLISH THAT A LEG EARNS ITS PLACE. A LEG WHOSE SIGN IS WORTH 0.053 OF
+  VALIDATION SKILL IS STILL NEGATIVELY VALUED AGAINST ITS OWN ABSENCE. ADMIT A LEG ON A
+  DROP-THE-LEG CONTROL.** Four arms, each one node from its neighbour, the last four byte-matched
+  through `strategies/lib/slow_mix.py`:
+
+      arm                              train skill  val skill  null   churn tr/val  pos  engine M
+      #58 old half alone                  +0.057      +0.123   100%    1.32 / 1.64  143    M1
+      #68 trend leg alone                 +0.040      +0.012     70%   1.1  / 1.3   126    M5
+      #65 old + trend  (FAMILY_LEAD)      +0.066      +0.081     97%   1.2  / 1.6   143    M1
+      #66 old + trend NEGATED             +0.008      +0.028     77%   1.3  / 1.5   136    M1
+      #67 old + trend + Amihud            +0.085      +0.002     66%   1.3  / 1.6   142    M1
+
+  **The negation control says the leg is real: flipping its sign alone costs 0.058 of train and
+  0.053 of validation skill, and the null percentile falls 97% -> 77%. The drop control says the
+  leg is harmful: against #58 it buys +0.009 of train skill for MINUS 0.042 of validation skill
+  and 3 points of null percentile.** Both are true and they are not in conflict — the signed leg
+  beats the anti-signed leg by a wide margin and still loses to no leg at all. This lab has used
+  the negation invariant as its leg-admission test on the anniversary leg (2026-10-26/27), the
+  quiet-volume score (2026-11-27) and this very turnover trend (2026-10-28/29). **Rule: report
+  both controls, admit on the DROP control, and when they disagree the drop control wins, because
+  it is the comparison the objective actually makes.** **Exactly three pre-registered cells were
+  refuted across the four files — `#65`'s train-skill forecast (+0.030 forecast, +0.066 measured)
+  and its bill forecast (0.004-0.008 forecast, 0.011 measured), and `#67`'s null percentile (>=90th
+  forecast, 66th measured) — and every other cell in all four files landed inside its written
+  range.** So the grid is forecasts met rather than a story fitted afterwards, and the two `#65`
+  misses are themselves entries above.
+
+- **[Measured 2026-12-05, nightly — trial `#65`; THE ONE POSITIVE RESULT, AND IT IS A GATE RESULT
+  RATHER THAN A LEVEL RESULT] A COMPOSITE WHOSE EVERY LEG IS SLOW IS THE FIRST OBJECT OUTSIDE
+  `price-trend` IN THE v3 RECORD TO CLEAR THE NULL GATE AND THE TRAIN-SKILL GATE TOGETHER, AND IT
+  CONFIRMS THAT `portfolio-learning`'s SEVEN FAILURES WERE THEIR BILL.** All seven prior v3
+  composites carried a fast leg: train churn 4.6-5.3x, validation 11.7-13.6x, train skill -0.089 to
+  -0.144, every one GATE_FAIL on the train gate while sitting at the 95th-100th percentile of its
+  own null. 2026-11-27 prices that board-wide at +111 bps of Sharpe per 1x of charged turnover and
+  explains the gates' disagreement (the null inherits the candidate's schedule, so `selection` is
+  pre-cost and the objective is net). Rebuilt with both legs slow enough for six overlapping
+  sleeves, the same family lands at **train churn 1.2x, bill 0.011, train skill +0.066 (both
+  sub-periods positive, +0.05 / +0.12), validation skill +0.081 at the 97th percentile, +0.070 at
+  2x costs**. **Two riders that keep this honest.** (a) It does **not** beat the board lead
+  (+0.081 against +0.123) and the engine clusters it **M1** — the same return stream — so it raises
+  no new mechanism and the entry above shows its second leg is why it falls short. (b) `#65`'s
+  train skill of +0.066 came in **above both legs' standalone** +0.057 and +0.042, refuting a
+  pre-registered forecast of +0.030 built on the same night's measured mix penalty of -0.046
+  (block E). **So the price of a rank-mix node is not a property of the operator; it is a property
+  of the leg, and it is not forecastable from another leg's measurement.**
+
+- **[Measured 2026-12-05, nightly — trial `#67`; A ONE-NODE INTERVENTION THAT MOVED THE TWO GATES
+  IN OPPOSITE DIRECTIONS, WHICH IS STRICTLY STRONGER THAN THE LAB'S OWN `corr(train, val) ~ 0`]
+  TRAIN SKILL IS NOT MERELY UNINFORMATIVE ABOUT VALIDATION SELECTION ON THIS PANEL — IT IS
+  PUSHABLE IN THE WRONG DIRECTION ON PURPOSE.** Adding the 126-day Amihud illiquidity level at
+  one-third weight to `#65` took train skill **+0.066 -> +0.085**, the **highest in the whole v3
+  record** (above `#3`'s +0.084), while the validation null percentile fell **97% -> 66%**,
+  validation skill **+0.081 -> +0.002** and 2x-cost skill to **-0.01**. The leg transplants **both**
+  of `#3`'s properties intact — `#3` is the board's best train score and sat at the **0th**
+  percentile of its own validation null — so the 2026-10-13/14 geography repair (that an
+  unconstrained illiquidity sort fails its null because it is half non-US against a
+  three-quarters-US pool, and that a peer quota removes that axis) **does not work inside a mix**,
+  even at one-third weight behind a (peer x depth x type) quota. The existing
+  `corr(train skill, validation skill)` readings of -0.074 and +0.048 are cross-sectional over
+  heterogeneous books; this is one deliberate node. **Standing consequence: never select a
+  candidate on its train skill, and that includes selecting a composite's LEG on its train skill —
+  which is exactly how this leg was chosen.** *Anti-candidates travelling with this entry: the
+  Amihud level as a leg of any mix at any weight, and any further slow leg chosen on train skill.*
