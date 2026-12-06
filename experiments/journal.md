@@ -36740,3 +36740,5 @@ and a deliberate instrument-**type** tilt (the random-selection null preserves t
 construction, so a type tilt cannot clear the null gate).
 
 **Verdicts:** none — no candidate file was written and no trial was recorded.
+
+## Research session — 2026-12-06 (learning agent): 2 notes added, see research/SUMMARY.md

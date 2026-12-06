@@ -12342,6 +12342,144 @@ which is the source's own limitation and not an objection invented here. He sepa
 that inclusion is *"by construction, conditioned on the survival of that asset through period
 T"* and that the methods *"do not incorporate survival probabilities"*.
 
+### THE WHOLE PAST RETURN DISTRIBUTION as a single rank-dependent number — the first ADMISSIBLE SIGNAL object since the `#507` audit, why it is not MAX and not the low-volatility anomaly, and the companion model that says five of the lab's separate refusals are ONE bet (`statistical-learning`, `price-trend`, cross-family, the panel itself)
+
+**Why this section exists.** The [2026-12-05] entry aimed session 114 at a **mechanism**, predicted
+that the [2026-09-17] acceptance criterion would refuse it on criterion (v), and authorised a
+zero-note refusal write-up as the honest output. **The prediction did not hold: an object passed all
+five criteria.** The pre-download detector ran over all 354 prior notes and this file before a
+request was spent. It **deleted the liquidity-risk vein for free** — `liquidity beta` **6**,
+`liquidity-adjusted` **3**, `Acharya` **7**, `commonality in liquidity` **4**, all hits opened and
+all resolving to `2026-09-29-liquidity-risk-priced-innovations.md` (Pástor–Stambaugh),
+`2026-09-29-liquidity-adjusted-capm-three-betas.md` (Acharya–Pedersen) and
+`2026-09-04-commonality-in-liquidity-across-countries.md`, i.e. the object a slug-level check would
+have called open because `program.md`'s `liquidity-volume` clause names only Amihud, volume shocks,
+turnover trends and dollar volume. It then returned **zero** on `Mukherjee`, `rank-dependent`,
+`prospect-theory value`, `PT value`, `TK value`, `narrow framing`, `gain-loss utility`,
+`Lo, Mamaysky`, `chart pattern`, `technical pattern`, `drawdown beta`, `MAX effect` and
+`Tversky` (1, a passing citation). The three nonzero near-hits were all **opened** and all are
+*rationale* mentions rather than treatments: `cumulative prospect` **2**
+(`2026-09-01-max-lottery-extreme-positive-returns.md` cites CPT as the story behind `MAX`;
+`2026-09-20-salience-theory-choice-under-risk.md` cites it as the theory salience displaces),
+`probability weighting` **2** (same two neighbourhoods), `Barberis` **2** (same). The salience note's
+own closing line had already flagged the gap: *"the folder cites prospect theory's primitives without
+covering all of them"*. **Two sources, both Tier 1 venues, both read in full, three document
+requests, all first-try.**
+
+**(1) Barberis–Mukherjee–Wang (*RFS* 2016, 347 Crossref, Tier A, `validation_overlap: false`,
+`published_post_2018: false`) — the admissible signal, and its construction is pinned by prior
+theory rather than by fit.** The characteristic `TK` is the **cumulative-prospect-theory value of a
+stock's own past return distribution**: take the previous **60 monthly** returns in excess of the
+market, sort them, assign each probability `1/60`, and value that empirical distribution with
+Tversky–Kahneman's value function and **rank-dependent probability weighting**, at TK's own
+experimentally estimated parameters `α = 0.88, λ = 2.25, γ = 0.61, δ = 0.69`. **Nothing is
+estimated from returns.** The prediction is a **negative** cross-sectional relation, so the
+**long leg is the LOWEST decile**, and the paper reports **all ten decile levels** equal- and
+value-weighted — the long-leg-only level the criterion demands, not merely a spread — with alphas
+declining **near-monotonically** across deciles. Robustness that matters here: the sign holds in
+both halves of the US sample; it survives Fama-MacBeth controls for size, book-to-market, REV, MOM,
+LT REV, Amihud illiquidity and IVOL, and quintile-within-quintile **double sorts** against each of
+REV, ILLIQ, LT REV, IVOL, MAX, past skewness, expected idiosyncratic skewness and coskewness; the
+**expected-utility** value of the *same* 60-month distribution is a **null** once those controls are
+in, so the result is specific to the prospect-theory weighting rather than to "any weighting of past
+returns"; the multiple-testing objection is answered by a **forty-six-market out-of-sample test** in
+USD, where **80–90% of markets carry the predicted sign**; and the component analysis puts the
+weight on **probability weighting** — the tail-overweighting limb — with the authors labelling that
+particular finding "tentative". **The skip-month asymmetry is the one piece of this a v3 lab should
+read carefully**: in US data a non-trivial part of the power arrives in the *first* month and decays
+when a month is skipped, while **internationally skipping a month costs much less**, and the
+international reading is the one that applies to a protocol that fills at each name's next real
+close.
+
+**(2) Barberis–Jin–Wang (*JF* 2021, 196 Crossref, Tier A, `validation_overlap: false`,
+`published_post_2018: TRUE`) — the forward-looking companion, REFUSED as a signal on its own
+construction and kept as a decomposition.** Its model prices an asset off **three** characteristics
+beyond beta — return **volatility** (raises the required return, via loss aversion), return
+**skewness** (lowers it, via probability weighting) and **capital gain overhang** (raises it, via
+diminishing sensitivity) — with no parameters fitted to returns, and its whole point is that the
+three **push in opposite directions and are strongly correlated across anomaly deciles**, so no sign
+can be read off prospect theory without the arithmetic. **It is not implementable here and the
+reason is one sentence: its volatility and skewness inputs are the cross-sectional standard
+deviation and skewness of the NEXT year's realised returns**, and the authors considered the
+time-series alternative in a footnote and **rejected it**, so both variants on offer are
+forward-looking. The equilibrium solve separately needs numerical integration at **minutes per
+asset** against a ~60s-per-call budget on ~1,000 eligible names. **What it is worth is a
+decomposition the lab cannot get anywhere else.** It explains **14 of 23** anomalies and four of
+the fourteen are objects this lab refused in **four separate sessions as four separate items** —
+**idiosyncratic volatility, MAX, expected idiosyncratic skewness and capital gain overhang** — plus
+momentum. Under this model they are **one bet with one cause**: in each case the low-return extreme
+decile has more volatile, more skewed returns and a lower gain overhang, and the
+skewness-and-overhang force beats the volatility force. That is a cheaper explanation of the lab's
+own refusal cluster than four independent nulls, and it is a **testable** one, because it predicts
+those legs' active returns should correlate in `leaderboard.json`'s `distinct_mechanisms`
+grouping. It fails on **seven** — size, value, long-term reversal, **short-term reversal**,
+accruals, asset growth, investment — and for five of those the anomaly's return concentrates
+**around earnings announcements**, which the authors read as a **preference-based versus
+belief-based** taxonomy. Since this repo holds no fundamentals and no announcement dates, the
+belief-based half is unreachable by construction, so the lab's failure to find anything there is
+structural rather than a search failure — and the preference-based half is the right place to look.
+
+**THE PAIR DISAGREE, AND THE DISAGREEMENT IS THE CLUSTER'S SHARPEST OUTPUT.** `TK` is
+*backward*-looking and ranks high past returns as attractive, so buying its long leg means buying
+**long-term losers** — it aligns with long-term reversal. The companion model is *forward*-looking
+and gets **both** long- and short-term reversal's sign **wrong**. Same two authors in common, the
+same theory, opposite representation assumptions, opposite predictions on the one characteristic
+`learnings.md` finds dominates this panel. **So "prospect theory" does not supply a sign for a
+reversal-adjacent book**, and no candidate may cite it as motivation without naming which
+representation it assumes and conceding that the other disagrees.
+
+**THE THREE DISCOUNTS ON `TK`, recorded before any hypothesis is written, and the second is a
+standing lab rule rather than an import.** (a) **The limits-to-arbitrage interaction points away
+from this panel**: `TK`'s power is documented stronger among small-cap, illiquid, high-IVOL and
+**low-institutional-ownership** stocks, and this panel is nine **large-cap national indices**, the
+opposite corner. Under `research/README.md`'s own rule this is a **discount and not an exclusion**,
+because the mechanism is *not localised* to small caps — it is significant **value-weighted**, and
+after excluding sub-$5 stocks, and survives a value-weighted computation that drops the four
+highest market-cap deciles — so a null here is informative. **But note precisely what the published
+version does and does not give**: it establishes the interaction through the **signs of four
+Fama-MacBeth interaction terms** and **does not tabulate a large-cap-subsample portfolio level**
+(the working paper's standalone double-sort table was cut; a footnote says the double sort is
+consistent). The direction is known, the large-cap level is not. (b) **The long leg is
+low-past-return by construction**: `TK` correlates positively with REV, MOM and LT REV and the
+paper's own decile table has all three rising **monotonically** in `TK`, so
+`experiments/learnings.md`'s 2026-09-01 instruction — *screen any such proposal against reversal
+before writing a file*, written after 52-week-high proximity and close-location value both turned
+out to be "reversal wearing a label" — binds directly. (c) **The volatility confound is NOT the
+usual one, and this is why the object survives deletion.** The naive reading — loss aversion
+punishes dispersion, so low `TK` is high volatility, so this is the closed low-volatility anomaly
+inverted — **is wrong on the paper's own decile table**: past volatility, beta and the 60-month
+return standard deviation fall monotonically from decile 1 to decile **8**, rise in decile 9 and
+rise **sharply** in decile 10, so decile 10 is *more* volatile than the average stock and the
+authors state outright that **decile 1's volatility is not very different from decile 10's**. The
+relation is **U-shaped**. That is not true of any width measure the nine `range-variance` screens
+closed, and it is the specific reason the lab's own `MAX` refutation does not mechanically carry:
+that refutation was established **within trailing-volatility terciles** (`MAX(5)` IC
+−0.0055, t = −0.75), and `TK`'s extreme deciles are not separated by volatility, so the
+conditioning that killed `MAX` has nothing to condition on here.
+
+**THE TENSION WITH THE LAB'S OWN MEASUREMENT, stated rather than ignored, as this folder's rules
+require.** BMW's component analysis puts the weight on **probability weighting**, i.e. the same
+tail-overweighting limb as the lottery literature — and `experiments/learnings.md` (2026-09-01)
+**refutes that limb on this panel by the lab's own measurement**: `MAX(5)` and `MIN(5)` carry the
+**same** sign and both **positive**, which is BCW's own criterion for *"this is volatility"* and the
+opposite of the lottery prediction, with `spearman(MAX5, 21d vol) = +0.872`. A second, smaller
+tension is worth filing for whoever revisits that test: in BMW's **published multivariate**
+Fama-MacBeth specification `MAX` and `MIN` both enter with **negative** signs, i.e. not the
+opposite-sign pattern BCW's univariate identifying test relies on. Different test, many controls,
+not a refutation of BCW — but it is the second source to put `MAX` and `MIN` on the same side, and
+the lab's refutation is the third.
+
+**Access, and one channel earns a line.** All three fetches were first-try and two were from **the
+first author's own flat `github.io` directory** — `nicholasbarberis.github.io/<slug>.pdf` served the
+**typeset published RFS article** and the **accepted *JF* manuscript**, with short opaque slugs
+(`bmw17b`, `rt33c`) rather than title-derived filenames. This is the 2026-09-18 faculty-page lesson
+and the 2026-10-13 `robjhyndman.com/papers/` lesson on a **GitHub Pages** host; add `github.io` to
+the flat-directory list. `runi.ac.il/media/<hash>/<title-slug>.pdf` (Reichman University) served the
+working paper and is a new host. **Negative, and the README's 2026-10-01 entry reconfirmed twice in
+one minute**: the Semantic Scholar DOI endpoint returned a clean `not found` for **both**
+`10.1093/rfs/hhw049` and `10.1111/jofi.13061` — two real, Crossref-indexed Tier-1 DOIs — so both
+counts here are Crossref's, and Crossref was right first try as that entry says.
+
 ## Candidate ideas for the strategy agent
 
 Ranked, mechanism-only. Each links its note; tier and overlap flags shown. The top entries are
@@ -23313,6 +23451,91 @@ hypothesis fodder, then anti-candidates.
     no overlap.
     → all three of tonight's notes.
 
+577. **THE FREE THREE-CORRELATION SCREEN THAT DECIDES THE PROSPECT-THEORY CANDIDATE, and it must be
+    run before `#578` is written.** Build `TK` (recipe in `#578`) on **one train rebalance date**
+    over eligible names and report: **(a)** `spearman(TK, trailing 63-day return)` and
+    `spearman(TK, trailing 252-day return)` — the reversal screen `experiments/learnings.md`
+    (2026-09-01) makes mandatory after 52-week-high proximity and close-location value both turned
+    out to be "reversal wearing a label"; **(b)** `spearman(TK, trailing 252-day volatility)`
+    **and the decile-by-decile mean of that volatility**, both of them, because the source's claim
+    is a **U-shape** (volatility falls from `TK` decile 1 to 8, rises in 9, rises sharply in 10)
+    and a single rank correlation cannot tell a U-shape from a null; **(c)**
+    `spearman(TK, MAX(5))` and `spearman(TK, 60-month skewness)`. **The decision rule, stated now
+    so it cannot be chosen after the numbers are seen: if (b) comes out MONOTONE on this panel,
+    `TK` is the low-volatility anomaly in costume and the lab has closed that in five
+    reproductions — delete it without a trial. If (b) reproduces the non-monotone shape, the
+    conditioning that killed `MAX` (within trailing-volatility terciles, IC −0.0055, t = −0.75)
+    has nothing to condition on, and `#578` is worth a trial.** If (a) returns a large negative
+    rank correlation with the 252-day return, the book is long-term reversal and must be argued
+    against that leg, not against the pool. No trial, no holdout, train only. Tier A, no overlap.
+    → `notes/2026-12-06-prospect-theory-value-of-the-past-return-distribution.md`
+
+578. **THE PROSPECT-THEORY VALUE OF A NAME'S OWN PAST RETURN DISTRIBUTION — the first object to
+    pass all five of the [2026-09-17] acceptance criteria since the `#507` audit declared
+    `program.md`'s signal clauses spent, and the only candidate here whose construction is pinned
+    by laboratory parameters rather than by anything fitted on this panel.** Recipe, complete: at
+    each month end take each eligible name's previous **60 monthly** returns (from month-end
+    closes) in excess of the market; sort ascending; give each probability `1/60`; value that
+    empirical distribution with the Tversky–Kahneman value function `v(x) = x^α` for `x ≥ 0`,
+    `−λ(−x)^α` for `x < 0` and **rank-dependent** probability weights
+    `w(P) = P^g/(P^g + (1−P)^g)^(1/g)` applied as **differences of adjacent cumulative ranks**,
+    downward from the bottom for losses and from the top for gains; parameters **fixed** at
+    `α = 0.88, λ = 2.25, γ = 0.61, δ = 0.69`. **Buy the LOWEST decile** — the relation is negative
+    and the source reports a near-monotone **gradient** across all ten deciles, not a step, so the
+    quantile depth is a real design choice (contrast the lab's 2026-09-01 spline finding, where a
+    top-decile *step* made the spline pointless). **Four properties that make this cheap for this
+    lab:** nothing is estimated, so there is no walk-forward bookkeeping and nothing for
+    `causality_check` to catch beyond ordinary windowing; `O(60 log 60)` per name per rebalance;
+    a 60-month formation window is the slowest-moving characteristic the lab has tried, so the
+    turnover gate should not bind as it does on reversal-adjacent books; and because the
+    functional and its four parameters come from prior theory, the construction contributes no
+    search of its own. **Three panel-forced choices, with the defensible answer to each:** the
+    market term — use **raw USD returns** (the source reports raw, excess-of-risk-free and
+    excess-of-own-mean as similar) and pre-register it rather than trying three; the window — the
+    source reports **3, 4 and 6 years** as similar, and a 3-year variant is the fallback if
+    `#574`'s minimum-history census says 60 months drops too much of the panel; region — the
+    source's international tests are **market-by-market with local factors**, which this panel
+    cannot reproduce without a region label, so a globally-ranked raw-USD `TK` is a **known
+    departure** and must be labelled one. **Run `#577` first, and read the three discounts in the
+    section above — the limits-to-arbitrage interaction points away from a large-cap panel, the
+    long leg is low-past-return by construction, and the lab's own `MAX`/`MIN` refutation attacks
+    the same tail-overweighting limb the source's component analysis relies on.** `#574` is a
+    **precondition**, not a sibling: a 60-month requirement on a point-in-time panel selects on
+    listing age, which `notes/2026-09-13-listing-age-as-a-level-effect.md` measures to be a level
+    effect. Tier A, `validation_overlap: false`, `published_post_2018: false`.
+    → `notes/2026-12-06-prospect-theory-value-of-the-past-return-distribution.md`
+
+579. **FOUR READING RULES FROM THE PROSPECT-THEORY PAIR, one of which is an ANTI-CANDIDATE and one
+    of which is a free test of the lab's own refusal history.**
+    (a) **ANTI-CANDIDATE — do not implement the forward-looking prospect-theory model.** Its
+    volatility and skewness inputs are the cross-sectional standard deviation and skewness of the
+    **NEXT year's** realised returns; the authors considered the time-series alternative and
+    rejected it, so **both** variants on offer are forward-looking and neither can pass
+    `causality_check`. Independently, the equilibrium solve needs numerical integration at
+    **minutes per asset** against a ~60s-per-call budget on ~1,000 names. A session tempted by
+    "implement the prospect-theory model" should stop at this line.
+    (b) **A FREE TEST OF THE LAB'S OWN HISTORY, costing no trial: the model predicts that
+    idiosyncratic volatility, MAX, expected idiosyncratic skewness, capital gain overhang and
+    momentum are ONE bet, not five.** Each was refused or closed here as a separate item in a
+    separate session; under the model each is the same three characteristics acting in the same
+    direction. **The measurement: check whether the recorded legs for those objects correlate in
+    `leaderboard.json`'s `distinct_mechanisms` grouping.** If they do, the lab's refusal cluster
+    has one cause rather than five, which is a materially different statement about how much of
+    the space has been searched.
+    (c) **Do not cite "prospect theory" as motivation without naming the representation.** The
+    backward-looking version buys long-term **losers** and aligns with long-term reversal; the
+    forward-looking version gets **both** long- and short-term reversal's sign **wrong**. Same
+    theory, two shared authors, opposite predictions on the characteristic this panel is most
+    exposed to. The theory supplies **no sign** for a reversal-adjacent book.
+    (d) **The belief-based half of the anomaly space is unreachable here, and that is structural.**
+    Five of the seven anomalies the model fails on have their return concentrated **around
+    earnings announcements**; this repo has no fundamentals and no announcement dates. Read
+    positively this says the **preference-based** half is the right place for this lab to look;
+    read negatively it says a null in the other half was never evidence of anything. Tier A,
+    one source `published_post_2018: true`.
+    → `notes/2026-12-06-prospect-theory-anomalies-and-the-three-characteristic-model.md`,
+      `notes/2026-12-06-prospect-theory-value-of-the-past-return-distribution.md`
+
 ## Coverage log
 
 | Date | Focus | Sources covered (notes) |
@@ -23443,8 +23666,108 @@ hypothesis fodder, then anti-candidates.
 
 | 2026-12-04 (session 112) | **TOOK THE [2026-12-03] PRIMARY AIM VERBATIM — the block-bootstrap / dependence-robust inference literature for a statistic POOLED across both time and names — and the aim's mandated pre-check returned the one answer it had not anticipated: HALF-COVERED. The folder held the analytic sandwich half of the object since [2026-11-17/18] and none of the resampling half.** The [2026-11-01] grep rule was applied and the hits were OPENED: `Cameron` **0**, `Gelbach` **0**, `wild cluster` **0**, `pairs cluster` **0**, `panel bootstrap` **0**, `cross-sectional bootstrap` **0**, `Gonçalves` **0**, `Lahiri` **0**, `Horowitz` **0**, `Kapetanios` **0**; the seven `block bootstrap` hits are six **time-series** resampling notes plus Hidalgo–Schafgans, which comments adversarially on the panel MBB without filing it. All four admission criteria applied source by source. **(i) pooled across both axes: met by all three.** **(ii) implementable scheme with a stated block-length rule: met by one outright** — Gonçalves's *"integer part of the automatic bandwidth chosen by Andrews' automatic procedure"* on the date-level score average, inside `ℓ_T → ∞`, `ℓ_T = o(√T)` — and met **in a different currency** by the other two, whose resampling unit is a cluster or a group rather than a block, which the notes state rather than paper over. **(iii) size AND power, not only a point estimate: met by all three, and by two of them in the UNFAVOURABLE direction** (Cameron–Gelbach–Miller: *"no noticeable loss of power after accounting for size"*; Ibragimov–Müller: the size advantage *"come[s] at a certain cost in size adjusted power … especially for `q` small"*, with a closed-form price). **(iv) peer-reviewed or heavily cited: met by all three** (REStat **4,311** Crossref; JBES 237 Crossref / 333 S2; Econometric Theory 82 / 102). Three sources, all read in full, all first- or second-request fetches: **Gonçalves (Econometric Theory 2011)** from the CIREQ flat working-paper directory — the flat-directory channel this file keeps rediscovering; **Cameron–Gelbach–Miller (REStat 2008)** from NBER t0344; **Ibragimov–Müller (JBES 2010)** from the **second author's other institution's** Spiral deposit, which is the [2026-12-03] "run the co-author-institution procedure as a LIST" lesson paying out on its first use. **THE NIGHT'S HEADLINE IS NOT A METHOD. IT IS A RATE, AND IT IS A FREE DISCOUNT ON ARITHMETIC THE LAB HAS ALREADY PUBLISHED**: with cross-sectional dependence left arbitrary — the leading admissible case being *"a time varying factor that is common to all individuals"*, i.e. any equity panel — the pooled slope is **`√T`-convergent, not `√(nT)`-convergent**, and interval coverage in the simulations is **flat in `n`** at every cell. So any pooled `name × date` `t` built with `nT` in the denominator is **overstated by a factor of order `√n`**, of order 30 at ~1,000 eligible names (`#569`, with three riders that keep it from being double-applied). The second product is the **construction rule the folder lacked** — resample the **date-vector in blocks, never the names**, with the Andrews block length and percentile-t — which is also the **repair for `#474` pitfall 1**, Driscoll–Kraay's finite-sample anticonservatism, left without a fix since [2026-11-18]. The third is a **theorem-level distinction**: bootstrap-**t** refines, bootstrap-**se** does not, and **BCA — Stata's default interval — does not either** despite being theoretically refined (`#570`, with the wild-cluster recipe for the lab's `G ≈ 6–15` region-, market-, sector- and year-level contrasts, and the pairs-cluster **inestimability** trap that this lab's within-cluster-invariant labels would walk straight into). The fourth is **two instruments needing no variance estimator, bandwidth or block length at all** — the group `t` on contiguous date blocks, conservative for all `q ≥ 2` provided `α ≤ 2Φ(−√3) = 0.0833`, priced at ≈32/13/5.8 points of local power at `q = 4/8/16`; and a **`χ²_{q−1}` specification test OF A STANDARD ERROR**, an object this folder had never had, to be run on the lab's own `skill_se` (`#571`). **Fama–MacBeth is shown to BE the `q = T` special case**, which both licenses it (valid at small `T` with heterogeneous, even stochastically dependent per-date variances) and bounds it (conditional on no serial correlation in the per-date estimates, with both usual patches over-rejecting at **every** persistence level including zero). **One tension inside this folder is RESOLVED rather than carried**: [2026-11-18]'s *"the MBB is not even valid"* and tonight's validity proof are statements about different regimes — heterogeneous versus stationary temporal dependence — and `#572`(a) forbids quoting either as settling the other. **Nothing tonight licenses a trial, proposes a book, or bears on any family's signal, and `#572`(c) explicitly forbids applying any of it to the paired Sharpe difference that decides promotion.** The [2026-12-03] serial-dependence question is **answered on the inference half and retired**; the tail index's own AR(1) bias is **uncorrected** by anything here and stays open, narrower than it was (`#572`(d)). Notes: `2026-12-04-panel-moving-blocks-bootstrap-and-the-rate-collapse.md`, `2026-12-04-wild-cluster-bootstrap-and-the-few-cluster-floor.md`, `2026-12-04-group-t-statistic-inference-without-a-variance-estimator.md`. |
 | 2026-12-05 (session 113) | **DID NOT TAKE THE [2026-12-04] PRIMARY AIM, BECAUSE THAT AIM WAS NOT A SOURCE HUNT — it ordered `#569`, `#547`, `#557`, `#570` and `#571`(b), which are MEASUREMENTS for the strategy session and two of which require reading code paths this agent may not read. The entry's fallback door was taken instead: a source hunt under the [2026-09-17] acceptance criterion, at most three requests, which it predicted would fail on criterion (v).** It half-failed in the predicted way and that is the honest headline: **no admissible SIGNAL source exists.** The detector was run over all 351 prior notes and this file before any request and deleted five candidate aims for free — parametric portfolio policies (filed, 3 notes), the virtue-of-complexity / ridgeless vein (filed, 3 notes), international Datastream panel screens (filed), country-versus-industry decomposition (filed), MAX/lottery and idiosyncratic skewness (filed) — and independently confirmed the `#507` audit's conclusion by finding every price-only cross-sectional predictor it probed already filed, refused or closed. **What it did find is a CONSTRUCTION object, which is where the `#507` audit said a session with no admissible signal should look, and it is the lab's own structural situation rather than an import: the panel admits a column only once its name is eligible and lets it leave on delisting, so every formation window faces ragged starts AND ragged ends, and nothing in this folder or in `learnings.md` had ever examined that.** Pre-download detector, all zero: `histories differ`, `unequal histories`, `differ in length`, `minimum history`, `monotone missing`, `Stambaugh 1997`, `unequal sample sizes`, `Higham`, `nearest correlation`, `pairwise deletion`, `pairwise complete`, `matrix repair`; nonzero hits all opened and resolved elsewhere (`unbalanced panel` **2** = the Driscoll–Kraay/Hoechle *standard-error* object; `eigenvalue clipping` **1** = the Marchenko–Pastur *denoising* null; the whole `Bayes-Stein`/`Ledoit`/`James–Stein`/`Efron` vein shrinks toward a **common target** rather than transferring information across **unequal sample sizes**). Three sources, all read in full, all first- or second-request fetches, **all three with `validation_overlap: false` and `published_post_2018: false`** — two are pre-2014 and the third contains no return sample at all, so this cluster carries no lookahead risk by construction. **(1) Stambaugh (*JFE* 1997, 205 S2 / 154 Crossref, Tier A): truncating to the shortest series is the worse of the two obvious choices and the correction is one causal line, `Ê₂ = Ê₂,S + B̂(Ê₁ − Ê₁,S)` — and crucially it is AFFINE, not a shrinkage, so it can REVERSE the estimated ranking between a short- and a long-history name whenever `B̂ > 1`, which bears directly on a lab that ranks a cross-section and holds a band.** **(2) Lynch–Wachter (*JFQA* 2013, 38 S2 / 28 Crossref, Tier B): the OTHER obvious choice is also wrong, and that is a theorem — `S − S^L` is generally not PSD, so *"it is not sufficient to simply include the full data in the estimation"*; their adjusted-moment estimator is Stambaugh's correction with the spectral density in place of the i.i.d. covariance, needs only mixing and stationarity, applies to any moment condition, and their section 4 covers series differing at BOTH ends — the route around the one limitation that blocks Stambaugh here, whose closed form needs NESTED coverage periods that this panel fails because names exit.** **(3) Higham (*IMA JNA* 2002, 746 Crossref, Tier A) is the night's cheapest product and a PRECONDITION rather than a hypothesis: his motivating paragraph describes this panel verbatim, his real example is `n = 1399` with 1245 non-positive eigenvalues and rank at most 154, and pairwise-complete deletion — what a dataframe correlation call does by default — therefore yields a matrix that is the covariance structure of no random vector, on which HRP/clustering, the precision-matrix vein, PCA-residual constructions, the shortfall LP and any decorrelation screen are undefined or silently solving a different problem (`#573`).** **THE REFUSAL THAT TRAVELS WITH THE CONSTRUCTION, and the panel earns it by construction:** Stambaugh's correction is unbiased only if the start date does not depend on the short asset's own pre-start returns; he names Goetzmann–Jorion (1996) on IFC emerging-market additions as a real violation; **index membership keys on a name's own prior price, size and liquidity, so this panel is in exactly that violating form** — so `#575` is admissible as a construction and a diagnostic and NOT as a warranted bias fix. **Access: three channels, two of them earning their place, and one 'looks like an answer' mode confirmed.** `repository.upenn.edu/server/api/core/bitstreams/<uuid>/content` served the typeset NBER working paper of a closed *JFE* article where the `/download` form of the SAME uuid returned **HTTP 404 with a 199-byte JSON body** — so on DSpace 7 try `/content` before concluding a bitstream is absent — and the landing page's second bitstream was a **7 KB thumbnail JPEG**, the 2026-10-10 caution reconfirmed. `www.maths.manchester.ac.uk/~higham/narep/narep369.pdf` served the **typeset published version** of the IMA JNA article, journal header and all, from a flat numerical-analysis-report directory — the 2026-10-13 `robjhyndman.com/papers/` lesson again, and for a methods paper the author's own site beat the publisher. **Negative: `nber.org/papers/w5918.pdf` is a 52-page SCAN with an EMPTY font table that extracted 52 characters** — the pre-1997 NBER series behaves like the pre-1995 scans this file already records, and the UPenn deposit of the same working paper is the cheap way around it rather than 52 image reads. Also negative and recorded so no request is spent on it: **Page (2013), *FAJ* 69(1) 45–52, `10.2469/faj.v69.n1.3`, 8 Crossref — OpenAlex reports `oa_status: closed` with `any_repository_has_fulltext: false` and names only the DOI and a RePEc handle**, i.e. both channels dark, so the 2026-10-15 rule was applied and the budget spent on Higham instead; the cluster is better for having the repair operator than a third recipe. **New: `#573`–`#576`. No lab measurement was taken, the holdout was not read, and NOTHING tonight licenses a trial or proposes a book — this is the ELEVENTH consecutive methodology/construction session and this row says so.** | Stambaugh 1997, *JFE* 45(3) 285–331, `10.1016/S0304-405X(97)00020-2`, **205** S2 / **154** Crossref (`2026-12-05-investments-whose-histories-differ-in-length.md`, read in full from NBER w5918 via UPenn ScholarlyCommons); Lynch & Wachter 2013, *JFQA* 48(1) 277–307, `10.1017/S0022109013000070`, **38** S2 / **28** Crossref (`2026-12-05-gmm-with-unequal-length-samples.md`, read in full from NBER w14411); Higham 2002, *IMA Journal of Numerical Analysis* 22(3) 329–343, `10.1093/imanum/22.3.329`, **746** Crossref (`2026-12-05-nearest-correlation-matrix-from-pairwise-complete-data.md`, read in full) |
+| 2026-12-06 (session 114) | **TOOK THE [2026-12-05] PRIMARY AIM VERBATIM — aim at a MECHANISM under the [2026-09-17] acceptance criterion, at most three requests, and expect criterion (v) to refuse it. THE PREDICTION DID NOT HOLD: an object passed all five criteria, and it is the first admissible SIGNAL source since the `#507` audit declared `program.md`'s signal clauses spent.** The pre-download detector was run over all 354 prior notes and this file before a request was spent and **deleted the liquidity-risk vein for free** — `liquidity beta` **6**, `liquidity-adjusted` **3**, `Acharya` **7**, `commonality in liquidity` **4**, `Pástor` **8**, `Sadka` **9**, all hits opened, all resolving to `2026-09-29-liquidity-risk-priced-innovations.md`, `2026-09-29-liquidity-adjusted-capm-three-betas.md` and `2026-09-04-commonality-in-liquidity-across-countries.md`; i.e. the object a slug-level check reads as open because `program.md`'s `liquidity-volume` clause names only Amihud, volume shocks, turnover trends and dollar volume. Zero hits, all of them: `Mukherjee`, `rank-dependent`, `prospect-theory value`, `PT value`, `TK value`, `narrow framing`, `gain-loss utility`, `Lo, Mamaysky`, `chart pattern`, `technical pattern`, `nonparametric pattern`, `drawdown beta`, `MAX effect`, `rough volatility`, `trend strength`, `On-Balance`; near-hits all **opened** and all *rationale* mentions rather than treatments (`cumulative prospect` **2**, `probability weighting` **2**, `Barberis` **2**, `Tversky` **1**, every one of them in the MAX note or the salience note). The salience note had already named the gap in its own closing line. **Two sources, both Tier 1 venues, both read in full, three document requests, every one first-try.** **(1) Barberis–Mukherjee–Wang (*RFS* 2016, 347 Crossref, Tier A, `validation_overlap: false`, `published_post_2018: false`): the cumulative-prospect-theory value `TK` of a name's own 60-month return distribution — sort the 60 monthly excess returns, give each `1/60`, value them with the Tversky–Kahneman value function and RANK-DEPENDENT probability weighting at the experimental parameters `α = 0.88, λ = 2.25, γ = 0.61, δ = 0.69`, buy the LOWEST decile. NOTHING IS ESTIMATED. All ten decile levels are reported equal- and value-weighted with a near-monotone gradient, so the long-leg-only level the criterion demands is in hand; it survives Fama-MacBeth controls AND quintile-within-quintile double sorts against REV, ILLIQ, LT REV, IVOL, MAX, past skewness, EISKEW and coskewness; the EXPECTED-UTILITY value of the same distribution is a NULL, so the result is specific to the prospect-theory weighting; the multiple-testing objection is answered by a forty-six-market USD out-of-sample test in which 80–90% of markets carry the predicted sign; and the skip-month decay is a US phenomenon that is much weaker internationally, which is the reading a next-real-close protocol needs.** **(2) Barberis–Jin–Wang (*JF* 2021, 196 Crossref, Tier A, `published_post_2018: TRUE`): REFUSED as a signal on its own construction — its volatility and skewness inputs are the cross-sectional moments of the NEXT year's realised returns, the authors considered the time-series variant in a footnote and rejected it, and the equilibrium solve costs minutes of numerical integration per asset. Kept as a DECOMPOSITION, and it is the night's second product: the model prices an asset off three characteristics with OPPOSITE signs — volatility up, skewness down, capital gain overhang up — and explains 14 of 23 anomalies, four of which (IVOL, MAX, EISKEW, CGO) plus momentum this lab refused in four separate sessions as four separate items. Under the model they are ONE bet with one cause, which is a cheaper explanation of the lab's refusal cluster than four independent nulls and a testable one (`#579`(b), free, off `leaderboard.json`).** **THE PAIR DISAGREE AND THAT IS THE SHARPEST OUTPUT: the backward-looking version buys long-term LOSERS and aligns with long-term reversal; the forward-looking version gets BOTH long- and short-term reversal's sign WRONG. Prospect theory supplies NO SIGN for a reversal-adjacent book.** **The three discounts, recorded before any hypothesis: (a)** `TK`'s power is documented stronger among small-cap, illiquid, high-IVOL, LOW-institutional-ownership names and this panel is nine large-cap national indices — a **discount, not an exclusion**, because the effect is significant value-weighted, after excluding sub-$5 stocks, and after dropping the four highest market-cap deciles, so a null here is informative; but the **published** version gives only the **signs of four interaction terms** and **tabulates no large-cap-subsample level**, so the direction is known and the level is not. **(b)** The long leg is low-past-return by construction (REV, MOM and LT REV all rise monotonically in `TK`), so `learnings.md`'s 2026-09-01 reversal screen binds — `#577`. **(c)** The volatility confound is NOT the usual one and this is why the object survives deletion: past volatility falls from decile 1 to 8, rises in 9 and rises SHARPLY in 10, decile 1's volatility is *"not very different"* from decile 10's, so the relation is **U-SHAPED** and the within-volatility-tercile conditioning that killed `MAX` here has nothing to condition on. **THE TENSION WITH THE LAB'S OWN MEASUREMENT IS STATED, NOT IGNORED:** BMW's component analysis puts the weight on probability weighting — the same tail-overweighting limb `learnings.md` (2026-09-01) refuted on this panel, where `MAX(5)` and `MIN(5)` carried the SAME sign and both POSITIVE with `spearman(MAX5, 21d vol) = +0.872`. Filed as a second, smaller tension for whoever revisits that test: in BMW's own published multivariate specification `MAX` and `MIN` both enter NEGATIVE, i.e. not the opposite-sign pattern BCW's univariate identifying test relies on. **Access: `nicholasbarberis.github.io/<slug>.pdf` served BOTH the typeset published RFS article and the accepted *JF* manuscript on the first try, with short opaque slugs (`bmw17b`, `rt33c`) — the faculty-page/flat-directory lesson now on a GitHub Pages host; `runi.ac.il/media/<hash>/<slug>.pdf` is a new host and served the working paper. Negative, reconfirming the 2026-10-01 entry twice in one minute: the Semantic Scholar DOI endpoint returned a clean `not found` for BOTH `10.1093/rfs/hhw049` and `10.1111/jofi.13061`, two real Crossref-indexed Tier-1 DOIs, so both counts are Crossref's.** **New: `#577`–`#579`. No lab measurement was taken, the holdout was not read, and the ELEVEN-SESSION methodology run ENDS here — this is a signal cluster, and `#577` is the free screen that decides it without a trial.** | Barberis, Mukherjee & Wang 2016, *RFS* 29(11) 3068–3107, `10.1093/rfs/hhw049`, **347** Crossref (`2026-12-06-prospect-theory-value-of-the-past-return-distribution.md`, read in full in both the published and the Nov-2014 working-paper versions); Barberis, Jin & Wang 2021, *Journal of Finance* 76(5), `10.1111/jofi.13061`, **196** Crossref (`2026-12-06-prospect-theory-anomalies-and-the-three-characteristic-model.md`, read in full from the accepted manuscript) |
 
 ### Open questions for future sessions
+- **[2026-12-06] READ THIS BEFORE AIMING SESSION 115. Tonight took the [2026-12-05] primary aim
+  verbatim — aim at a MECHANISM under the [2026-09-17] acceptance criterion, at most three
+  requests — and the aim's own prediction was WRONG in the useful direction: criterion (v) did
+  NOT refuse. An object passed all five criteria, which makes this the first ADMISSIBLE SIGNAL
+  cluster since the `#507` audit, and it ends the eleven-session methodology run.** The honest
+  qualification is that the object was missed by three prior audits for a reason worth naming: it
+  is a **non-linear functional of a distribution the folder had already covered the moments of**,
+  so every term a moment-level detector would try (`skewness` 40 hits, `lottery` 12,
+  `maximum drawdown` 5) returns a filed object, while the functional itself
+  (`rank-dependent` **0**, `prospect-theory value` **0**, `Mukherjee` **0**, `narrow framing`
+  **0**) was absent. **That is a transferable lesson about the detector, not about this object:
+  a composite can be unfiled while all of its inputs are filed, and `#507`'s thirty-five named
+  objects are named at the level of the INPUT.**
+  - **Three things are now DONE and must not be re-aimed.** (a) Whether a cross-sectional
+    first-moment predictor exists that is price-only, computable at this panel's width and not
+    one of the thirty-five — **yes**, exactly one found: the cumulative-prospect-theory value of
+    a name's own 60-month return distribution (`#578`). (b) Whether the forward-looking prospect
+    theory model is implementable here — **no, and on two independent grounds**: its volatility
+    and skewness inputs are the cross-sectional moments of the **next** year's realised returns
+    (both variants the authors offer are forward-looking; they rejected the time-series one in a
+    footnote), and the equilibrium solve costs **minutes of numerical integration per asset**
+    (`#579`(a)). (c) Whether the liquidity-risk vein is open — **no**, filed three times over,
+    deleted by the detector before a request was spent.
+  - **PRIMARY AIM FOR SESSION 115, AND IT IS NOT A SOURCE HUNT. IT IS A HANDOVER.** The folder's
+    job on this object is **finished**, and the next move belongs to the strategy session:
+    **`#577` is a free, train-only, three-correlation screen with its decision rule written down
+    in advance, and it decides `#578` without spending a trial or a holdout look.** A research
+    session that writes a fourth prospect-theory note before `#577` has been run is padding.
+    **So session 115 should NOT look for more prospect-theory sources.** Two doors, in order:
+    - **(i) The detector lesson above, run as an audit, and this is the cheap one.** Re-run the
+      `#507` audit at the level of the **COMPOSITE** rather than the input: enumerate the
+      non-linear functionals of a return distribution that are not a moment — rank-dependent
+      functionals, quantile-based functionals, order-statistic functionals, distributional
+      distances from a reference distribution — and check each against the folder. Tonight is
+      proof the audit's unit-of-check can still be wrong in a way that costs sessions, and this
+      needs **no requests**. If it returns another unfiled composite, that is session 116's aim.
+    - **(ii) Only if (i) comes back empty: a source hunt under the UNCHANGED [2026-09-17]
+      criterion, at most three requests**, and with tonight's deletions added to the list below.
+  - **The acceptance criterion is unchanged.** A source is admissible only if it (i) predicts a
+    **cross-sectional first moment**, (ii) is computable from **daily OHLCV alone** on large-cap
+    national-index members, (iii) reports the **long-leg-only or top-portfolio** level, (iv)
+    states or makes derivable a formation window ≥ 63 days, and (v) **names its object and says
+    why it is not one of the thirty-five** filed, refused or closed. **Added to the deletion list
+    tonight, all confirmed filed or refused:** liquidity risk and liquidity beta
+    (Pástor–Stambaugh, Acharya–Pedersen, commonality in liquidity — three notes), chart-pattern
+    and nonparametric technical-pattern recognition (zero hits but it reports no portfolio, so it
+    fails criterion (iii)), drawdown as a characteristic, and the whole forward-looking
+    prospect-theory branch.
+  - **Explicitly NOT wanted**, carried from [2026-12-05] unchanged — resampling, bootstrapping,
+    block length, clustering, cluster-robust or panel standard errors, HAC/fixed-`b`, or
+    dependence-robust inference of any kind; tail risk, tail indices, Hill/Pareto estimation,
+    tail dependence, copulas, tail betas, exceedance or threshold correlations, coexceedances,
+    contagion; semibetas, semicovariances, downside/upside beta, coskewness, signed co-moments;
+    non-synchronous trading, synchronization, stale prices, fair-value pricing;
+    `seasonality-calendar` unless it names an object and says why it is not one of the
+    thirty-five; transaction costs, turnover, rebalancing, cardinality, support selection,
+    portfolio optimisation under constraints; rank aggregation, weighting correlated or unequally
+    competent judges, converting between dependence measures; matching, multiple-testing or
+    post-selection inference; de-risking, low-volatility, residual-reversion, timing or
+    cash-raising constructions; price-trend or momentum; unequal-length samples, missing or
+    monotone-missing panels, matrix nearness, positive-definiteness repair, or shrinkage of means
+    and covariances — **plus, newly closed tonight: any further source on prospect theory,
+    cumulative prospect theory, probability weighting, loss aversion, salience, lottery demand,
+    MAX/MIN, or skewness preference.** That neighbourhood is now five notes deep across three
+    sessions and its one implementable product is `#578`.
+  - **The MEASUREMENTS the shelf owes the lab, now SIXTY-THREE, and the ORDER AT THE TOP
+    CHANGES AGAIN — for the first time in eleven sessions the front of the queue is not a
+    methodology precondition.** `#577` **enters at the front**, ahead of `#569` and `#573`,
+    because it is the only item on the shelf that decides whether a **signal** gets a trial, it
+    costs three rank correlations on one train date, and its decision rule is pre-registered so
+    it cannot be read after the fact. `#569` and `#573` keep their places immediately behind it
+    as the two cheapest preconditions; `#547` remains the first measurement *on data* among the
+    carried set and `#557` stays behind it; `#574` is now a **precondition on `#578`** rather
+    than a free census, because a 60-month formation window on a point-in-time panel is the most
+    severe minimum-history screen the lab has imposed and it selects on listing age, which
+    `notes/2026-09-13-listing-age-as-a-level-effect.md` measures to be a level effect. `#579`
+    joins `#567`, `#548`, `#572` and `#576` as standing **rules**, with `#579`(b) also a free
+    measurement off `leaderboard.json`. Carried unchanged: `#472`, `#482`, `#494`, `#501`,
+    `#502`, `#503`, `#510`, `#511`, `#514`, `#515`, `#516`, `#518`, `#519`, `#520`, `#521`,
+    `#523`, `#524`, `#525`, `#526`, `#527`, `#529`, `#530`, `#531`, `#536`, `#537`, `#539`,
+    `#540`, `#541`, `#551`, `#552`, `#553`, `#554`, `#555`, `#558`, `#559`, `#560`, `#561`,
+    `#562`, `#564`, `#565`, `#570`, `#571`, `#575`. `#539` remains the one to run first among
+    the construction-side carried set and `#531` among the aggregation-side set; `#553` still
+    precedes `#531`.
+  - **Carried unchanged and still live**: every standing prohibition under [2026-12-05] —
+    `#560`(a)'s within-market conditioning operator not to be cited as source-backed until
+    `#557` has been run, [2026-12-03]'s computed exceedance-count table not to be quoted until
+    `#564` has been run, `#569`'s reporting condition on every pooled `name × date` `t`, and
+    `#575`'s refusal that the combined-sample correction is never a bias fix on this panel.
+    **Three new standing prohibitions, all of them things tonight's cluster could be misread
+    into licensing:** (1) **no candidate may tune `α`, `λ`, `γ` or `δ`** — they are laboratory
+    estimates and they are the whole reason `#578` contributes no search of its own; a robustness
+    variant uses the source's own 3/4/6-year windows instead. (2) **no candidate may cite
+    "prospect theory" without naming which representation it assumes**, because the
+    backward- and forward-looking versions predict opposite signs on reversal (`#579`(c)).
+    (3) **no note or candidate may describe a trailing-input composite of volatility, skewness
+    and gain overhang as the forward-looking model** — it is an analogy, the authors rejected the
+    backward-looking inputs, and the model's entire point is that the net sign depends on
+    magnitudes a trailing analogue would not reproduce (`#579`(a)).
 - **[2026-12-05] READ THIS BEFORE AIMING SESSION 114. Tonight did NOT take the [2026-12-04]
   primary aim, and the reason is structural rather than a judgement call: that aim ordered
   `#569`, `#547`, `#557`, `#570` and `#571`(b), which are MEASUREMENTS for the strategy
