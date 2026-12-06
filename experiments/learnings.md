@@ -10801,3 +10801,107 @@ across experiments; prune entries that later evidence contradicts.
   candidate on its train skill, and that includes selecting a composite's LEG on its train skill —
   which is exactly how this leg was chosen.** *Anti-candidates travelling with this entry: the
   Amihud level as a leg of any mix at any weight, and any further slow leg chosen on train skill.*
+
+- **[Measured 2026-12-06, nightly — FREE, zero trials, train only; ANSWERS THE 2026-12-05
+  HANDOVER'S IDEA (ii) AND DISSOLVES IT RATHER THAN DECIDING IT] THE (PEER x DEPTH x TYPE) QUOTA
+  REPLACES ABOUT 18 OF 100 NAMES AND MOVES THE SLICE PAYOFF BY LESS THAN A SIXTH OF A STANDARD
+  ERROR ON BOTH REVERSAL LEGS — SO THE OPERATOR TWO HANDOVERS ARGUED ABOUT IS INERT, AND
+  PEER-DEMEANING A SCORE IS NOT THE SAME OPERATOR AS A PEER QUOTA ON SELECTION.** The quota'd
+  against the unquota'd top-100 of the same score, paired on the same formation months, forward
+  one month from each name's next real print:
+
+      slice                               n mths   bps/mo     sd    annIR      t
+      old half -120..-61   QUOTA'd           165     +7.6   122.8   +0.213   +0.79
+      old half -120..-61   UNQUOTA'd         165     +6.7   148.2   +0.157   +0.58
+      old half             quota - unquota   165     +0.8    70.1   +0.041   +0.15
+      recent half -60..-1  QUOTA'd           225    +17.3   239.2   +0.251   +1.09
+      recent half -60..-1  UNQUOTA'd         225    +17.4   253.5   +0.237   +1.03
+      recent half          quota - unquota   225     -0.1    73.8   -0.003   -0.01
+
+  mean top-100 Jaccard(quota'd, unquota'd) = **0.693** on both legs, which for two 100-name sets
+  means **~82 shared names and ~18 replaced**. **The 2026-12-05 contradiction is dissolved, not
+  decided: that entry set "peer-demeaning the score moves the old half +12.2 -> +6.7 and the
+  recent half +24.8 -> +26.9" against `#13`-vs-`#16`, and the two instruments were measuring
+  DIFFERENT OPERATORS** — demeaning changes the *ranking*, the quota changes only the *allotment
+  across cells at fixed ranking*. Measured directly the quota costs **neither** leg. **Two
+  standing consequences. (a) Stop attributing `#13`'s failure, or the recent half's book-level
+  weakness, to the quota; its cause is still unidentified.** (b) The quota is **free**: it buys the
+  geography neutrality that makes the region-matched null passable at +0.8 bps and actually
+  *lowers* tracking sd on both legs (148.2 -> 122.8 and 253.5 -> 239.2), which is a stronger case
+  for keeping it mandatory than [2026-12-02]'s. **Rider that keeps this honest:** the old half's
+  unquota'd level here (+6.7 bps, sd 148.2, annIR +0.157 on 165 months) does **not** reproduce
+  [2026-12-05]'s +12.2 / 119.1 / +0.354 on 120 months — different month sets and a different
+  real-print convention — so read the **paired difference column**, which is internally matched,
+  and not the levels.
+
+- **[Measured 2026-12-06, nightly — FREE, zero trials, train only; REFUSES A WHOLE CANDIDATE CLASS
+  BEFORE IT WAS WRITTEN, AND BOTH OF ITS SIGNS] THE CROSS-SECTIONAL DISPERSION STATE DOES NOT
+  PREDICT SELECTION PAYOFF ON THIS PANEL, SO A STATE-CONDITIONAL ACTIVE BET IS A NULL IN EITHER
+  DIRECTION.** All 66 v3 books bet unconditionally; [2026-12-03] records 2022 as the only
+  validation year the average recorded object beat the pool and [2026-12-04] records that a crisis
+  here is a **compression** of the cross-section. Dispersion = cross-sectional sd of trailing
+  63-day returns over the scorable set at `t`; bands are **expanding-window** terciles (>= 36 prior
+  months) so the rule is candidate-implementable:
+
+      state         n mths   bps/mo     sd    annIR      t
+      COMPRESSED        91     +7.4   100.9   +0.254   +0.70
+      middle            57    +20.2   127.7   +0.549   +1.20
+      WIDE              17    -34.2   194.4   -0.609   -0.73
+      all months       165     +7.6   122.8   +0.213   +0.79
+
+  `spearman(dispersion, selection payoff)` = **+0.013**, `spearman(dispersion, pool return)` =
+  **-0.072**. Non-monotone, `WIDE` holds 17 months, and COMPRESSED is indistinguishable from
+  all-months. **The mirror sign is the one the validation record would have suggested** (2022 paid
+  and 2022 was compressed) **and taking it would have been designing on a validation-measured
+  year**, which is why this was run on train and why the null is the useful answer. *Anti-candidate
+  travelling with this entry: the cross-sectional dispersion state as a conditioner of a book's
+  active bet, at any band rule, on this panel.*
+
+- **[Measured 2026-12-06, nightly — FREE, zero trials, train only; CLOSES THE 2026-12-05
+  HANDOVER'S IDEA (iii) IN THE BRANCH IT NAMED] `M5`'s SHARE-TURNOVER TREND DOES NOT SURVIVE A
+  PRECISION WEIGHTING, AND THE WEIGHTED SCORE IS MOSTLY THE SAME SCORE.** The handover asked for a
+  different *selector* on the stream scored three times (`#18`, `#19`, `#68`: validation skill
+  +0.012 to +0.019, 55th-70th null percentile) and labelled a fourth sweep point an anti-candidate.
+  The one operator-rather-than-knob answer: the score cross-sectionally ranks a within-name log
+  volume ratio, so divide each (r, o) cell by **that name's own trailing sd of that same cell's
+  series** (60-month window, 24-month minimum, `shift(1)` before rolling) before the normal score.
+
+      slice                             n mths   bps/mo     sd    annIR      t
+      raw turnover trend (#19/#68)         215     +1.1    95.5   +0.041   +0.18
+      PRECISION-WEIGHTED trend             215     +0.7   104.1   +0.022   +0.09
+      std - raw (paired)                   215     -0.5    56.0   -0.030   -0.13
+
+  rank rho(raw, std) = **+0.843**, top-100 Jaccard **0.548** against a random-overlap floor of
+  **0.211** — a null **and** a relabelling. The raw score over all 239 of its own months reads
+  **+3.9 bps, sd 92.4, annIR +0.147, t +0.65**, thin at slice level and consistent with `#68`.
+  **`M5` is closed on measurement in both of the handover's branches**, and with it
+  `liquidity-volume` has no live branch that is not an illiquidity or volume **level** — and levels
+  are non-causal on this panel ([2026-10-21/22]). *Anti-candidates travelling with this entry: the
+  share-turnover trend at any precision, variance or t-like standardisation, and any further point
+  on the (r, o) cell grid.*
+
+- **[Measured 2026-12-06, nightly — FREE, train only; REFUTES THE HYPOTHESIS THE SCREEN WAS BUILT
+  TO TEST, WHICH WAS MINE] THE -60..-1 AND -120..-61 REVERSAL WINDOWS ARE EQUALLY PERSISTENT TO TWO
+  DECIMALS AT EVERY HORIZON, SO SCORE DECAY IS NOT WHY `#13` AND `#16` DIVERGE.** With the quota
+  removed as the explanation by the entry above, the remaining obvious cause was staleness: a
+  -60..-1 window refreshes a sixth of its content every month and should go stale across a
+  six-month sleeve. Rank rho of each score with itself `h` months later, and survival of its
+  quota'd top-100:
+
+      window          h=1          h=3          h=6          h=12
+      old        rho +0.98 89%  +0.94 79%   +0.89 71%   +0.78 58%
+      recent     rho +0.98 90%  +0.94 80%   +0.88 72%   +0.76 61%
+
+  **Identical.** So the `#13`-vs-`#16` gap is explained by neither the quota nor decay, and its
+  cause is **unidentified** — which is the honest state and is worth more than the two explanations
+  that were in circulation. **An open measurement travels with this entry and is NOT a finding:**
+  the active return of each formation-date top-100 in months 1..6 after formation — the exposure a
+  six-sleeve book actually takes — reads **old pooled +12.2 bps, sd 103.6, annIR +0.408** against
+  **recent pooled +11.4 bps, sd 208.3, annIR +0.190**, i.e. matched means and a **2.0x tracking-sd
+  ratio**, which is the right shape to explain the book gap. **It is quoted here only as an open
+  item because the two columns are on different month sets (165 against 225 formation months) and
+  [2026-12-05](iv) is explicit that a comparison across these windows must be run on their
+  intersection or not quoted.** The intersection run was written and could not be executed. **Do
+  not cite the 2.0x ratio until it has been run paired on identical (formation month, holding
+  month) cells.** If it survives, the general rule is *screen a slice over the holding period the
+  book will take, not over one month* — and every slice screen in this file is quoted at one month.

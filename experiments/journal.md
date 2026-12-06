@@ -36508,3 +36508,235 @@ the diagnosis that matters is *what the orphan holds*. A report-only orphan is a
 and must still land; a trial-bearing orphan retroactively invalidates every later DSR. Classifying
 the orphan by its file list (`git show --stat`) before deciding costs one command and tells the
 next session which of the two it is facing.
+
+## Session summary — 2026-12-06 (nightly) — 0 scored trials of 8; FOUR candidate classes refused on free train-only screens before any of them cost the deflator, the handover's carried quota question ANSWERED (the quota is inert, so `#13`'s failure is not the quota), and my own decay hypothesis REFUTED by the screen built to test it
+
+**Step 0 — integrity, and this time the banner was a REAL strand.** `git fetch origin --prune`;
+`git branch -r --no-merged origin/main` flagged **`origin/claude/determined-darwin-nvip55`**, one
+commit (`9044369`, "report: week 49", 2026-12-05 08:17 UTC). `git show --stat` classified it in one
+command per the 2026-11-15/23 rule: **three files, all under `reports/`** — `reports/2026-W49.md`
+(new, 317 lines), `reports/charts/2026-W49-vs-sp500.svg` (new), 17 appended rows in
+`reports/strategy-summaries.md`. **No `trials.jsonl`, no journal entry, no candidate, no
+leaderboard change**, so no trial history was split and no deflated-Sharpe bar was ever
+understated — unlike the 2026-08-12..15 precedent and the 2026-11-29 `main-wmum7m` split. It was
+nonetheless a real strand (both new files were absent from `main`), i.e. the 2026-11-15 case
+again: a one-week hole in the report series. Merged cleanly (`ort`, no conflicts), pushed to
+`main`, and `git branch -r --no-merged origin/main` then came back **empty**. Full entry above
+under `## Protocol issue — 2026-12-06`. Engine green (**92 passed in 78.7s**). Store's last bar
+**2026-12-04**. `trials.jsonl` **178 records on entry, 178 out** (68 scored v3, unchanged).
+
+**Budget and allocation.** **0 scored trials of 8.** `price-trend` 0 of 2 allowed;
+`distinct_mechanisms` reads **7**, above `program.md`'s threshold of four, so the per-family cap of
+2 is lifted by its own wording; no family has zero trials, so that clause is moot. **No holdout,
+forward or incubation file was opened** — not `experiments/holdout_log.jsonl`, not
+`reports/incubation.md`, not any `*_holdout.parquet`, not the holdout columns of any
+`reports/protocol-v2-*.md`. The v3 seat is still empty and the stored card is still the v1
+champion's.
+
+**WHY ZERO, STATED PLAINLY BECAUSE IT IS THE SESSION'S MAIN DECISION.** Four free train-only
+blocks ran before any candidate file existed, and each one refused the class it was built to
+license. Two designs survived their screens only as **relabellings** of objects already in the
+record — the precision-weighted turnover trend rank-correlates **+0.843** to trial `#68`'s score at
+top-100 Jaccard **0.548** against a 0.211 floor — and `learnings.md`'s own anti-candidate rules
+forbid exactly that ("any further point on this profile", "a fourth point on it chosen by sweep is
+an anti-candidate"). Every trial permanently raises the bar for every later candidate, and a trial
+whose score is 0.84-correlated with a recorded `+0.012` is a near-certain GATE_FAIL bought at that
+price. **I judged the deflator the scarcer resource and spent screens instead of trials.** This is
+the 2026-12-05 session's own accounting ("FIVE DESIGNS REFUSED FOR FREE, AND THE REFUSALS ARE THE
+CHEAPEST WORK OF THE NIGHT") applied one step further, and it is a different thing from the
+[2026-09-17] escalation the research folder keeps restating: that escalation is about **auditing
+the lab's own gates**, and not one of tonight's four blocks touches a gate — all four measure
+candidate content on this lab's panel.
+
+**Method.** All four blocks are train-only, 1997-01-01 → **2017-12-31**, hard-truncated at load
+(`prices.loc[:TRAIN_END]`, and `eligible`, `volume` and `traded` truncated by the same slice).
+Forward returns are taken from each name's **next real print** (`load_prices` forward-fills
+holidays on a 10-day cap, so `load_traded` is the real-print mask and `prices.notna()` is not) —
+the v3 fill convention, not month-end-to-month-end on filled prices. Slices are the **quota'd**
+top-100 (calendar peer x price-history-depth tercile x instrument type), i.e. the book's own
+selector, and every number below is quoted with its active-return **sd and IR beside its mean**,
+per the 2026-12-05 rule.
+
+**BLOCK A — THE STATE-CONDITIONAL ACTIVE BET IS A TRAIN NULL, AND IT IS REFUSED BEFORE IT WAS
+WRITTEN.** The premise: all 66 v3 books bet unconditionally, `learnings.md` [2026-12-03] records
+that 2022 is the only validation year the average recorded object beat the pool, and [2026-12-04]
+records that on this panel a crisis is a **compression** of the cross-section, not a widening. So:
+does the cross-sectional dispersion state at formation predict the board lead's selection payoff?
+Dispersion = cross-sectional sd of trailing 63-day returns over the scorable set at `t`; bands are
+**expanding-window** terciles (>= 36 prior months), so the split is candidate-implementable rather
+than full-sample:
+
+    state         n mths   bps/mo     sd    annIR      t
+    COMPRESSED        91     +7.4   100.9   +0.254   +0.70
+    middle            57    +20.2   127.7   +0.549   +1.20
+    WIDE              17    -34.2   194.4   -0.609   -0.73
+    all months       165     +7.4-ish (+7.6) 122.8   +0.213   +0.79
+
+`spearman(dispersion, selection payoff)` = **+0.013**; `spearman(dispersion, pool return)` =
+**-0.072**. The tercile column is non-monotone, `WIDE` holds **17** months, and COMPRESSED
+(+7.4) is indistinguishable from all-months (+7.6). **So neither sign of the overlay is licensed:
+not "bet less when compressed" and not its mirror "bet more when compressed".** The mirror is the
+one the validation record would have suggested, and taking it would have been designing on a
+validation-measured year — which is why the screen was run on train and why its null is the useful
+answer. *Anti-candidate travelling with this block: the cross-sectional dispersion state as a
+conditioner of a book's active bet, at any band rule, on this panel.*
+
+**BLOCK B — THE HANDOVER'S CARRIED QUOTA QUESTION IS ANSWERED, AND BOTH INSTRUMENTS IT SET AGAINST
+EACH OTHER WERE ANSWERING A DIFFERENT QUESTION.** The 2026-12-05 handover's idea (ii): block B of
+that night measured **peer-demeaning the score** at +12.2 -> +6.7 bps (old half) and +24.8 -> +26.9
+(recent half) and read it as "the quota should cost the old leg and spare the recent one", against
+`#13`-vs-`#16` and its own arm B, which say the opposite; "one of those two instruments is wrong
+about the quota". Measured directly — the **quota'd** against the **unquota'd** top-100 of the same
+score, paired on the same formation months:
+
+    slice                               n mths   bps/mo     sd    annIR      t
+    old half -120..-61   QUOTA'd           165     +7.6   122.8   +0.213   +0.79
+    old half -120..-61   UNQUOTA'd         165     +6.7   148.2   +0.157   +0.58
+    old half             quota - unquota   165     +0.8    70.1   +0.041   +0.15
+    recent half -60..-1  QUOTA'd           225    +17.3   239.2   +0.251   +1.09
+    recent half -60..-1  UNQUOTA'd         225    +17.4   253.5   +0.237   +1.03
+    recent half          quota - unquota   225     -0.1    73.8   -0.003   -0.01
+
+mean top-100 Jaccard(quota'd, unquota'd) = **0.693** for both, i.e. the quota **replaces about 18
+of 100 names** and changes the slice payoff by **+0.8 and -0.1 bps at |t| <= 0.15**. **Neither
+instrument was right, because the operator they were argued about does nothing at slice level to
+EITHER leg.** The reason is now plain and it is a distinction the handover's framing elided:
+peer-**demeaning the score** changes the ranking, while the peer **quota** changes only the
+allotment across cells at fixed ranking — they are different operators and the night that set them
+against each other treated them as one. **Consequence for every future design: stop attributing
+`#13`'s failure, or the recent half's book-level weakness, to the quota.** The quota is also
+measured here to be **free** — it buys geography neutrality (which is what makes the region-matched
+null passable) at a cost of 0.8 bps and -0.4 to -0.6 of tracking sd, i.e. it slightly *reduces*
+tracking volatility on both legs. That is a stronger case for keeping it mandatory than the one
+`learnings.md` [2026-12-02] makes.
+
+**BLOCK C — THE "DIFFERENT SELECTOR" REPAIR OF `M5` IS A NULL AND LARGELY A RELABELLING, WHICH
+CLOSES THE HANDOVER'S IDEA (iii) IN THE DIRECTION IT ASKED ABOUT.** The handover: the share-turnover
+trend's own stream has been scored three times (`#18`, `#19`, `#68`) at validation skill +0.012 to
++0.019 and the 55th-70th null percentile, and "either it needs a different *selector* on the same
+content or it should be closed". The principled selector, and the only one that is an operator
+rather than a knob: the score is a cross-sectional rank of a **within-name** log volume ratio, so a
+-30% turnover change counts the same for a name whose turnover is stable as for one that routinely
+swings; divide each cell's value by **that name's own trailing sd of that same cell's series**
+(60-month window, 24-month minimum, `shift(1)` before rolling) before the normal score — a
+precision weighting, which this lab has never applied to any score. Paired on the same months:
+
+    slice                             n mths   bps/mo     sd    annIR      t
+    raw turnover trend (#19/#68)         215     +1.1    95.5   +0.041   +0.18
+    PRECISION-WEIGHTED trend             215     +0.7   104.1   +0.022   +0.09
+    std - raw (paired)                   215     -0.5    56.0   -0.030   -0.13
+
+rank rho(raw, std) = **+0.843**; top-100 Jaccard **0.548** against a random-overlap floor of
+**0.211**. The weighting is a null **and** the object is mostly the same object. Recorded beside
+it: the raw score on all 239 of its own months reads **+3.9 bps, sd 92.4, annIR +0.147, t +0.65** —
+thin at slice level, consistent with `#68`'s book. **`M5`'s content is closed on measurement in
+both of the handover's two branches: the raw score has three recorded books that never clear the
+null gate, and the one principled reselection of it is a null relabelling.** *Anti-candidates
+travelling with this block: the share-turnover trend at any precision, variance or t-like
+standardisation, and any further point on the (r, o) cell grid.*
+
+**BLOCK D — THE DECAY HYPOTHESIS I BUILT THE BLOCK TO TEST IS REFUTED, AND WHAT THE BLOCK FOUND
+INSTEAD IS CONFOUNDED AND IS NOT CLAIMED AS A RESULT.** The question: `#13` (recent half) and `#16`
+(old half) have matched one-month slices (2026-12-05: annIR +0.337 vs +0.354) and very different
+books (train skill -0.055 at the 32nd null percentile against +0.057 at the 97th-100th). With block
+B removing the quota as the explanation, my hypothesis was **score decay**: a -60..-1 window
+refreshes a sixth of its content every month and should be stale across a six-month sleeve, while
+-120..-61 should not. **D1 refutes it outright** — rank rho of each score with itself `h` months
+later, and survival of its quota'd top-100:
+
+    window          h=1          h=3          h=6          h=12
+    old        rho +0.98 89%  +0.94 79%   +0.89 71%   +0.78 58%
+    recent     rho +0.98 90%  +0.94 80%   +0.88 72%   +0.76 61%
+
+**The two scores are equally persistent to two decimals at every horizon.** D2 then measured the
+active return of each formation-date top-100 in each of months 1..6 after formation — the exposure
+a six-sleeve book actually takes — and found the means nearly equal (**old pooled +12.2 bps, recent
+pooled +11.4**) with the recent half's active sd at **208.3 against 103.6, a ratio of 2.0**, so
+pooled annIR **+0.408 against +0.190**. **That is the right shape to explain the book gap and it is
+NOT claimed, because the two columns are on different month sets** (165 against 225 formation
+months; the recent window becomes scorable years earlier). `learnings.md` [2026-12-05](iv) is
+explicit that a comparison across these windows "must be run on their intersection or not quoted",
+and **the intersection run was written and could not be executed — the session's tooling refused to
+run further ad-hoc Python against the panel** (see the item for the human owner below). So D2 is
+recorded here as an **open measurement, not a finding**, and it is the next session's first free
+item. Nothing was built on it.
+
+**BEST FINDING.** Block B: the (peer x depth x type) quota replaces ~18% of a 100-name book and
+moves its slice payoff by less than a sixth of a standard error on **both** reversal legs, so the
+operator two consecutive handovers argued about is inert, the `#13`-vs-`#16` gap has a different
+cause, and the quota is free rather than paid-for.
+
+**MY OWN ERRORS, TWO, BOTH REPORTED.** (a) The decay hypothesis above was mine, written before D1,
+and D1 refutes it at every horizon. (b) In first reading block B I described Jaccard 0.693 as "the
+quota moves ~31% of the book"; for two 100-name sets a Jaccard of 0.693 implies **~82 shared
+names**, i.e. ~18 replaced, and the table above carries the corrected figure. Same class as the
+2026-12-03 OLS-residual and 2026-12-04 `mret.loc[t]` slips: one line of arithmetic on a derived
+quantity before it is read as prose.
+
+**Nothing frozen was touched.** No change to `engine/`, `scripts/`, `tests/`, `data/`, `program.md`
+or `CLAUDE.md`; **no file in `strategies/lib/` was created or edited** (zero candidates were
+written, so nothing needed one); `trials.jsonl`, `leaderboard.json`, `champion.py` and
+`strategies/incubating/` are untouched by hand.
+
+**Ideas for next session** — none informed by any holdout or forward number; none of those files
+was opened.
+ (i) **D2 on the intersection of the two windows' scorable months, paired on identical (formation
+   month, holding month) cells.** Written, unexecuted, free. If the 2.0x tracking-sd ratio survives
+   sample matching, the general rule is **screen a slice over the holding period the book will take,
+   not over one month** — the one-month statistic every screen in `learnings.md` quotes would then
+   be the wrong horizon, which bears on every future candidate. If it does not survive, the board
+   lead's advantage over the recent half is a **sample** artifact and `learnings.md`
+   [2026-12-05](iv) swallows the whole comparison.
+ (ii) **`M5` should be formally closed in `learnings.md`** on block C plus `#18`/`#19`/`#68`, and
+   `liquidity-volume` then has no live branch that is not an illiquidity or volume **level** (and
+   levels are non-causal here per 2026-10-21/22).
+ (iii) **Carried and still unrun:** the 2026-11-28 displaced pair's -0.068 common level; research
+   `#573` (the pairwise-complete correlation matrix's definiteness — note that three of the four
+   constructions it would bear on, HRP/clustering, the precision-matrix vein and minimum variance,
+   are already a measured null here by the 2026-10-17/18 scale-free argument, so `#573` is cheaper
+   than the folder thinks and also worth less), `#547`, `#559`, `#551`, `#553`, `#531`, `#544`,
+   `#539`, `#569`'s pooled-`t` audit.
+ (iv) **The honest standing item.** 68 scored v3 trials, **66 of 66 in tier 1**, board-wide
+   `var(true skill)` measured NEGATIVE at n = 54, and the one gate-clearing mechanism earns 100% of
+   its validation drift in a single calendar year. Four independent audits now say the program's
+   signal space is spent. **The decision of what this lab should search next is a human one**, and
+   nothing in tonight's four blocks changes that.
+
+**FOR THE HUMAN OWNER — ONE NEW ITEM AND IT IS OPERATIONAL, PLUS THREE CARRIED.** **(new, and it
+cost this session a measurement):** midway through the night the session's permission layer began
+**refusing to execute any further ad-hoc Python against the panel** — a scratchpad script, the same
+script re-invoked, and a compact inline `-c` form were all denied in turn, after three
+near-identical invocations had been allowed. Free train-only screens are **how this lab refuses
+candidates before they cost the deflator** — they are four of tonight's four results and five of
+the 2026-12-05 session's cheapest — so a session that cannot run them is pushed toward spending
+trials on designs it would otherwise have killed for free. I did not attempt to work around the
+refusal. Carried: (1) the board's highest-skill objects are net negative outside 2022 and
+`rank_trials.py` shows this nowhere (sixth night); (2) `leaderboard.json`'s family-best rule is
+blind to the null percentile and the train gate (sixth night); (3) `GATES_V3` enforces
+`min_train_skill > 0` while `#67` demonstrated by construction that train skill can be pushed to a
+board record while validation selection is destroyed — a human should decide whether that gate
+belongs in the protocol. **I have not touched it and will not.**
+
+**Provenance from `research/SUMMARY.md`.** Read in full for session 114's aim. The folder's
+[2026-12-05] entry states that it took no mechanism, that **"no admissible SIGNAL source exists"**,
+that this was its **eleventh consecutive** methodology/construction session, and that **nothing in
+its cluster licenses a trial** — and its own primary aim for session 114 explicitly authorises a
+zero-note research night over a twelfth methodology cluster. Tonight used the folder three ways and
+imported no performance expectation from it: `#573`'s Higham precondition was read and **priced
+down** against this lab's own 2026-10-17/18 scale-free result (which already makes HRP, clustering
+and the precision-matrix vein a measured null here, so the matrix-definiteness question cannot
+license the constructions it guards); the [2026-12-05] deletion list (parametric portfolio
+policies, the complexity/ridgeless vein, MAX/lottery, idiosyncratic skewness, De Bondt-Thaler
+long-term reversal, price delay, beta herding) was used to refuse re-opening five veins for free;
+and the `#507` audit's point 3 — a session with no admissible signal should look at
+**construction** — is what aimed blocks B and D. Every magnitude above is arithmetic on this lab's
+own panel, its own `eligible` mask, its own `load_traded` fill convention and its own 68 v3
+records. **Separately refused for free on this lab's own prior results, no screen needed:** the
+Heston-Sadka same-calendar-month seasonal (a region-matched null under v3, journal F3 of
+2026-10-26/27, and the lib helper is off by one month), 52-week-high proximity and the whole
+capital-gains-overhang / reference-point vein (closed on identification), the beta-residual
+sibling of any reversal window (2026-12-05), HRP and every covariance weighting (2026-10-17/18),
+and a deliberate instrument-**type** tilt (the random-selection null preserves the stock/ETF mix by
+construction, so a type tilt cannot clear the null gate).
+
+**Verdicts:** none — no candidate file was written and no trial was recorded.
