@@ -36472,3 +36472,39 @@ GATE_FAIL `pl_slow_threeleg`; GATE_FAIL `pl_slow_trendleg_alone`.
 
 
 ## Research session — 2026-12-05 (learning agent): 3 notes added, see research/SUMMARY.md
+
+---
+
+## Protocol issue — 2026-12-06 (nightly strategy session): orphan branch `origin/claude/determined-darwin-nvip55` RESOLVED and LANDED; zero trials were split
+
+The startup integrity check flagged one remote branch ahead of `origin/main`:
+`origin/claude/determined-darwin-nvip55`, holding a single commit `9044369` ("report: week 49",
+authored 2026-12-05 08:17 UTC by the weekly-reporting session).
+
+**What the orphan contained — and what it did not.** The commit touches three files, all under
+`reports/`: `reports/2026-W49.md` (new, 317 lines), `reports/charts/2026-W49-vs-sp500.svg` (new),
+and 17 appended rows in `reports/strategy-summaries.md`. It contains **no trial records, no
+`experiments/trials.jsonl` change, no journal entry, no candidate file, and no leaderboard
+change**. So unlike the 2026-08-12..15 precedent and the 2026-11-29 `main-wmum7m` split, this
+orphan never held scored trials: `origin/main`'s trial count was never understated and the
+deflated-Sharpe bar was correct for every trial run after 2026-12-05. The cost of this orphan was
+a missing weekly report, not corrupted inference.
+
+**Resolution.** This session checked out `main`, reset to `origin/main` (`dbe9e4d`), and merged
+the branch. The merge applied cleanly via the `ort` strategy with no conflicts (3 files, +390
+lines) — `reports/strategy-summaries.md` appended without overlap because no session had touched
+it on `main` since the orphan forked at `d116825`. `git push --dry-run origin main` succeeded, so
+this session's branch scope and permission classifier both allow the landing that four earlier
+sessions were refused. Pushed as a real merge commit on top of `dbe9e4d`.
+
+**Verification performed.** After the merge: `git branch -r --no-merged origin/main` must come
+back empty, and every other remote branch (`origin/main-*`, the two other
+`origin/claude/determined-darwin-*`) was already confirmed 0 commits ahead of `origin/main` before
+the merge, so the orphan was the only split. Research work for the session proceeded only after
+the push landed and the empty `--no-merged` listing was confirmed.
+
+Lesson: the integrity check's categorical "any unmerged branch ⇒ stop" is the right default, but
+the diagnosis that matters is *what the orphan holds*. A report-only orphan is a lost deliverable
+and must still land; a trial-bearing orphan retroactively invalidates every later DSR. Classifying
+the orphan by its file list (`git show --stat`) before deciding costs one command and tells the
+next session which of the two it is facing.
