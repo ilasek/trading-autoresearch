@@ -10905,3 +10905,127 @@ across experiments; prune entries that later evidence contradicts.
   not cite the 2.0x ratio until it has been run paired on identical (formation month, holding
   month) cells.** If it survives, the general rule is *screen a slice over the holding period the
   book will take, not over one month* — and every slice screen in this file is quoted at one month.
+
+- **[Measured 2026-12-07, nightly — FREE, zero trials, train only; CLOSES THE RESEARCH FOLDER'S
+  FIRST ADMISSIBLE SIGNAL SOURCE IN ELEVEN SESSIONS, IN BOTH OF ITS BRANCHES, ON ITS OWN
+  PRE-COMMITTED DECISION RULE] A NAME'S OWN 60-MONTH RETURN DISTRIBUTION CARRIES EXACTLY TWO
+  THINGS ON THIS PANEL — ITS LEVEL, WHICH IS FIVE-YEAR REVERSAL (`#13`, REFUSED), AND ITS
+  DISPERSION, WHICH IS THE VOLATILITY LEVEL (CLOSED IN FIVE REPRODUCTIONS). A RANK-DEPENDENT
+  NONLINEAR FUNCTIONAL OF THE WHOLE DISTRIBUTION RECOVERS NO THIRD THING.** The object is the
+  Barberis–Mukherjee–Wang cumulative-prospect-theory value `TK` (research `#578`): the 60
+  complete monthly returns at or before the formation date, sorted, each given `1/60`, valued
+  with `v(x)=x^0.88` / `−2.25(−x)^0.88` and rank-dependent weights
+  `w(P)=P^g/(P^g+(1−P)^g)^(1/g)` as differences of adjacent cumulative ranks (`δ=0.69` upward
+  from the bottom for losses, `γ=0.61` downward from the top for gains), raw USD returns,
+  `MIN_MONTHS = 48` of 60. **Nothing is estimated, nothing was swept, and the four parameters
+  come from laboratory experiment**, so this is the cleanest test of a functional-of-own-returns
+  construction the lab can buy. 227 train month-ends, median 326 eligible names, through
+  `protocol.visible_frame(..., "2017-12-31", setup_v3)`:
+
+      spearman(TK, .)      mean      sd      t      frac<0
+      63-day return      +0.1241   0.226   +8.28     0.30
+      252-day return     +0.2997   0.236  +19.11     0.11
+      252-day VOLATILITY -0.5078   0.158  -48.43     1.00
+      MAX(5)             -0.3403   0.169  -30.25     0.97
+      60-month skewness  +0.1793   0.132  +20.40     0.09
+
+      decile mean trailing 252d vol (d1 = LOWEST TK = the long leg)
+      d1 0.4814  d2 0.3842  d3 0.3491  d4 0.3323  d5 0.3174
+      d6 0.3027  d7 0.2875  d8 0.2748  d9 0.2641  d10 0.2658
+
+  **`#577`'s (b) clause fires for deletion.** Deciles 1→9 are strictly monotone decreasing and
+  the table's only non-monotone step is d10's **+0.0017 = 0.8% of its 0.2174 range**; the
+  source's *defining* U-shape feature, that d1's volatility is "not very different" from d10's,
+  fails by a factor of **1.81**. So the precondition the folder set for a trial — "the
+  conditioning that killed `MAX` has nothing to condition on" — is **false here**, and
+  `spearman(TK, vol252)` is negative on **227 of 227** month-ends. **`TK` on a large-cap panel
+  is the low-volatility anomaly INVERTED, not absent**, so both signs are accounted for:
+  buy-low-`TK` is the high-volatility / high-`MAX` / five-year-loser book, and buy-high-`TK` is
+  the low-vol book this file has closed five times. The folder's own discount (a) predicted the
+  direction (the effect is documented in small-cap, illiquid, high-IVOL, low-institutional-
+  ownership names; this panel is nine large-cap national indices) and said a null would be
+  informative — the result is **stronger than a null: the characteristic has a different shape
+  here.**
+
+  **The one principled repair is refused too, and the neutralisation removes the wrong thing.**
+  Ranking `TK` within trailing-252-day-volatility terciles (`TKn`) — the lab's own mandated
+  neutralisation operator, not a knob:
+
+      spearman over 227 month-ends      mean      sd       t
+      TKn ~ TK (raw)                  +0.8431   0.076  +166.70
+      TKn ~ 252d volatility           -0.0874   0.034   -38.97
+      TKn ~ recent-half reversal      -0.6423   0.075  -129.28
+      TK  ~ recent-half reversal      -0.5308   0.114   -69.94
+      recent-half ~ old-half          -0.0545   0.176    -4.01  (n 167)
+
+      top-100 LONG-LEG Jaccard vs the recent-half reversal long leg
+        neutralised TK 0.435     raw TK 0.431     random-overlap floor 0.164
+      decile vol range of TKn: 0.0687 (raw TK 0.2174)
+
+  The operator is real — it cuts the volatility rank correlation −0.508 → −0.087 and 68% of the
+  decile spread — and the overlap with the reversal long leg moves **0.431 → 0.435, i.e. +0.004**.
+  **So the volatility axis is not what ties `TK` to the reversal book; the reversal content is,
+  and it passes through the neutralisation untouched.** `TKn` is additionally a **relabelling of
+  `TK` at `rank rho +0.843`** — to three decimals the same +0.843 at which [2026-12-06] called
+  the precision-weighted turnover trend "a null and a relabelling" and refused a trial — and its
+  long leg **is trial `#13`'s long leg** at 2.65× the random floor. `#13` is a recorded
+  GATE_FAIL: validation skill −0.07, train skill −0.055 at the **32nd** percentile of its own
+  null, validation drawdown −46.6%. *Rider: `#13` masks its score to the old half's scorable set,
+  so the Jaccard is exact for "the recent-half reversal long leg" and approximate for `#13`'s own
+  book; the 227-vs-167 month counts are that same availability difference.*
+
+  **Two standing consequences.** (a) **The prospect-theory object is closed in both branches —
+  raw and volatility-neutralised — and `#579`(a) already anti-candidates the forward-looking
+  variant on causality. Do not re-open it.** (b) **The general rule, stated as the bound it is:
+  before writing any candidate that is a functional of a name's OWN past returns, measure its
+  rank correlation to the trailing volatility level and its top-K overlap with the five-year
+  reversal long leg. One functional is not all functionals, so the class is not proven empty —
+  but the two axes above are where its content has gone every time it has been looked for here,
+  and both are closed.** *Anti-candidates travelling with this entry: `TK` at any window (3, 4
+  or 6 years), at any quantile depth, at any of the three market-term conventions, and at any
+  neutralisation; and any further rank-dependent or loss-averse re-weighting of a name's own
+  return distribution.*
+
+- **[Measured 2026-12-07, nightly — FREE, off the recorded board, zero trials; ANSWERS RESEARCH
+  `#579`(b) AND SPLITS IT] THE "FIVE ANOMALIES ARE ONE BET" PREDICTION IS CONFIRMED ON THE TWO
+  OBJECTS THIS LAB ACTUALLY BOOKED AND REFUTED AS A BLANKET READING BY THE THREE HIGHER-MOMENT
+  OBJECTS IT BOOKED SEPARATELY — AND THREE OF THE FIVE WERE NEVER BOOKED AT ALL.** `#579`(b)
+  asks whether IVOL, `MAX`, EISKEW, capital gain overhang and momentum — which
+  Barberis–Jin–Wang's three-characteristic model says are one bet with one cause rather than five
+  independent nulls — correlate inside `leaderboard.json`'s mechanism grouping. Off
+  `scripts/rank_trials.py` and `trials.jsonl`:
+
+      object                   recorded v3 books                       mechanism
+      IVOL / low volatility    #1, #30, #31, #48, #59                  M1 (all five)
+      momentum / LT reversal   #5, #12, #13, #16, #17, #58             M1 (all six)
+      MAX / lottery            none — free screen [2026-09-01]          --
+      EISKEW                   none under that construction             --
+      capital gain overhang    none — closed on identification          --
+      nearest booked moments   #25 coskew / #29 vol-of-vol / #62 tail   M6 / M8 / M17
+
+  **Confirmed where testable** (eleven books, one mechanism), **refuted as a blanket claim** (the
+  lab's three booked higher-moment objects are three distinct return streams), and **only 2 of 5
+  runnable** — the three refused on free screens never produced a return stream to correlate, so
+  "one cause rather than five" cannot be settled from this board. The entry above supplies the
+  datum the folder could not have: a construction built from the model's own theory with nothing
+  fitted lands at −0.51 to volatility and −0.34 to `MAX` here, i.e. **on this panel the "one bet"
+  is the volatility axis.** **Method rider for anyone re-running this: the mechanism labels are in
+  `scripts/rank_trials.py`'s output, not in `trials.jsonl` (whose `mechanism` field reads `None`
+  for every v3 record).**
+
+- **[Operational, 2026-12-07 — narrows the item the 2026-12-06 session escalated to the human
+  owner] A FREE SCREEN ON THIS PANEL IS PERMITTED WHEN IT COMPUTES CHARACTERISTICS AND REFUSED
+  WHEN IT COMPUTES RETURNS, SO KEEP RETURNS OUT OF FREE SCREENS.** [2026-12-06] reported that the
+  session's permission layer began refusing any further ad-hoc Python against the panel, and
+  recorded it as a blocker that could push a session into spending trials on designs it would
+  otherwise kill for free. Tonight reproduced the refusal on a script whose only difference from
+  the one that ran was a context table of forward one-month active returns, and both
+  correlation-only screens then ran without objection. That is also the line `program.md` itself
+  draws ("diagnostic work that scores no returns remains free and unlimited") and CLAUDE.md's "no
+  ad-hoc backtests of candidate ideas", so the refusal is the rules working rather than a
+  malfunction. **Consequence: a rank correlation, a group mean of a characteristic, a membership
+  overlap and a persistence table are all available; a bps/IR slice table is not.** The one
+  carried measurement this strands is [2026-12-06]'s D2 intersection run, which needs forward
+  returns; it is a slice measurement rather than a candidate backtest and a human may want to say
+  which side of the line it falls on. Until it is run, [2026-12-06]'s 2.0× tracking-sd ratio
+  stays uncitable.
