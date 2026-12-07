@@ -12480,6 +12480,147 @@ one minute**: the Semantic Scholar DOI endpoint returned a clean `not found` for
 `10.1093/rfs/hhw049` and `10.1111/jofi.13061` — two real, Crossref-indexed Tier-1 DOIs — so both
 counts here are Crossref's, and Crossref was right first try as that entry says.
 
+### The NON-MOMENT FUNCTIONALS of a name's own return distribution — the composite-level re-run of the `#507` audit that the [2026-12-06] entry ordered, the one class it found genuinely unfiled, and the multi-market pricing evidence that says the CENTRE is the only part with a price (cross-family, `statistical-learning`, `range-variance`, the gate's own statistic)
+
+**Why this section exists, and the honest departure from the aim.** The [2026-12-06] entry set
+session 115 **two doors in order**: (i) re-run the `#507` named-object audit at the level of the
+**composite** rather than the input — enumerate the non-linear functionals of a return distribution
+that are **not** a moment and check each against the folder — and bank the result as session 116's
+aim if it found anything; (ii) a source hunt only *if* (i) came back empty. **Door (i) did not come
+back empty.** Rather than leave the session with no notes against `research/README.md`'s own
+two-to-four-source mandate, the hunt was run **tonight on the object the audit surfaced**, under the
+same five-criterion test. That is a departure from the letter of the aim and it is recorded as one.
+The audit needed **no requests**; three documents were then read in full and two channels were dark.
+
+**The audit, and it is reusable as written.** Every term was run with `grep -ril -F` over all 356
+prior notes per the [2026-11-01] instrument rule, and every non-zero hit was **opened**.
+**Zero, and genuinely zero:** `probability-weighted moment`, `quantile skewness`, `Bowley`,
+`Moors`, `Hinkley`, `Lorenz`, `trimmed mean`, `distortion risk`, `spectral risk`, `Yaari`,
+`dual theory`, `Wang transform`, `Choquet`, `L-estimator`, `empirical distribution function`,
+`distributional distance`, `KL divergence`, `Omega ratio`, `robust skewness`, `robust kurtosis`,
+`median absolute deviation`, `Hodges-Lehmann`, `Hosking`, `octile`, `shape functional`,
+`conditional asymmetry`, `return asymmetry`, `asymmetry measure`, `distributional characteristic`,
+`percentile-based`. **And one false-positive trap worth adding to the [2026-11-01] rule's
+examples: `L-moment` returns 23 files and every one of them is `residual-momentum`,
+`international-momentum` or `conditional-moment` — a hyphen-plus-`l` substring.** Without opening
+the hits the folder would have recorded its single largest unfiled estimator class as covered.
+The near-hits that were opened all resolve **portfolio-side, not distribution-side**: `entropy`
+(10) is diversification measurement and an ambiguity tilt, `Wasserstein` (4) is an uncertainty-set
+radius, `order statistic` (6) is inside the EVT/tail-dependence cluster, `Gini` (1) is a
+concentration diagnostic in the risk-parity note, `stochastic dominance` (4) is the
+benchmark-relative LP. **So the folder holds the moments of a return distribution forty times
+over, one rank-dependent functional of it (`#578`), and nothing at all on the robust /
+order-statistic estimators of the same shapes.**
+
+**Why this is the [2026-12-06] lesson one level down.** That entry's transferable finding was that
+*a composite can be unfiled while all of its inputs are filed*. Tonight's is the converse at the
+next level: **an ESTIMATOR can be unfiled while the quantity it estimates is filed forty times.**
+`#507`'s thirty-five objects are named at the level of the *quantity* — "skewness", "kurtosis",
+"dispersion" — and every one of them is silently a claim about one particular estimator of it.
+Families → clauses → operators → the pool → an attribute of its members → the selection rule → the
+vocabulary → the shape of the output → … → **the estimator standing in for the named object.**
+
+**(1) Kim–White (*Finance Research Letters* 2004, 406 Crossref, Tier B, no overlap, pre-2018) — the
+estimator critique, and eight concrete replacements.** Conventional skewness and kurtosis are
+standardised third and fourth **sample averages**; an average is not robust and the third and fourth
+powers amplify it rather than leave it be. The consequence is stated as an impossibility rather than
+a caveat: **a large `SK1` or `KR1` cannot be interpreted at all**, because it does not distinguish
+"the distribution is asymmetric / heavy-tailed" from "one observation is extreme". Replacements, all
+computable from empirical quantiles and all recorded with their `N(0,1)` centring constants in the
+note: **Bowley** `(Q3+Q1−2Q2)/(Q3−Q1)`, bounded in `[−1,1]`, zero under symmetry, and **completely
+unaffected by a single outlier** because no quartile is; **Hinkley**, its `α`-indexed generalisation;
+**Groeneveld–Meeden**, which integrates `α` out to the closed form `(µ−Q2)/E|y−Q2|`; **Pearson**
+`(µ−Q2)/σ`; and for kurtosis **Moors** (octiles, immune to one outlier), **Hogg** (ratio of
+mean upper to mean lower `α`-tails) and **Crow–Siddiqui**. Groeneveld–Meeden's four axioms select
+among them: `SK1`, Bowley and Groeneveld–Meeden satisfy all four, **Pearson fails the
+skewness-ordering axiom**, so Pearson is the one to drop. **Only Pearson needs a second moment to
+exist; none of the others needs any moment to exist.** The Monte Carlo result that matters here is
+not the single-outlier one (spectacular as it is — one observation in a thousand moving `KR1` by a
+factor of thirty) but the **recurring-outlier mixture, where the dispersion of `SK1`'s and `KR1`'s
+sampling distributions INCREASES with `N`**, and `SK1`'s centre is still far from truth at
+`N = 5000`. **A longer formation window does not stabilise a moment-based shape estimate on
+mixture-like returns; it can destabilise it** — which is the opposite of the intuition behind every
+"use a longer window" fix on this shelf.
+
+**(2) Hosking (1990, *JRSS-B*, 2514 Crossref) via Alvarez–Chiann–Morettin (*Journal of
+Econometrics* 2025, Tier 1 venue, 4 Crossref) and Hosking's own `lmom` reference manual — the
+systematic version, and it is Tier A on the construction because the content is theorems.**
+Hosking (1990) itself was **not obtained** (JSTOR closed; the IBM mirror failed twice with
+`ws_closed_mid_exchange`, a transport failure worth one retry later), so its results are taken from
+two sources that restate them formally and were read in full. The `r`-th **L-moment** is
+`λ_r = ∫₀¹ Q(u)·P*_{r−1}(u)du` against shifted Legendre polynomials, equivalently an expected value
+of a **linear combination of order statistics**; `λ₁` is the mean. Three load-bearing properties.
+**(a)** `λ₂ = ½E|Ỹ₁−Ỹ₂|`, the **Gini mean difference**, against `V[Y] = ½E[(Ỹ₁−Ỹ₂)²]` — the two
+dispersion measures differ in exactly one respect, that **the variance weights large pairwise
+differences more**, and that single line is the whole robustness argument, generalising because
+every `λ_r` is **linear in the data** where the `r`-th moment is of degree `r`. **(b)** All
+L-moments exist under a **finite first moment** only; a sample fourth moment of daily returns may be
+estimating a quantity that does not exist, while `t₄` always exists. **(c)** Hosking's
+characterisation theorem: the L-moment sequence **determines** any distribution with a finite mean,
+so nothing is given up by working in this class. Shape is read off the **ratios** `t₃ = ℓ₃/ℓ₂`
+(L-skewness) and `t₄ = ℓ₄/ℓ₂` (L-kurtosis), which lie in `(−1,1)` for any non-degenerate variable
+with finite mean — **bounded by the same constant at every `N`**, unlike the sample third moment,
+whose range is itself a function of sample size. The unbiased sample estimator is a U-statistic that
+**does not require enumerating subsamples** (Hosking's direct formula; `samlmu()` in the package,
+with the pure-R twin `samlmu.s` published expressly so the algorithm can be read). **Trimmed**
+L-moments (Elamir–Seheult 2003; Hosking 2007) are defined even with **no finite mean**, with the
+manual's own warning that "trimmed" here does **not** mean a trimmed mean. Where L-moments are
+known to **lose** is tail-quantile estimation (recorded RMSE losses up to 30% against MLE in the GEV
+family, over 10% in the authors' own exercise) — conveniently the folder's already-closed tail
+neighbourhood, which leaves the **central shape** as the admissible use. The one finance
+application, **Fallahgoul–Mancini–Stoyanov (*Journal of Financial Econometrics* 2025)**, is recorded
+**abstract-only** — OUP returned 403 and the SSRN green location is dark, so per [2026-10-15] the
+budget went elsewhere; the abstract (taken verbatim from the authors' own SFI working-paper record)
+claims out-of-sample utility gains for generalised-disappointment-averse investors and information
+content "beyond order four", and **no performance claim from it is carried forward.** **There is no
+cross-sectional asset-pricing evidence in this cluster at all** — nobody read tonight sorts stocks
+on `t₃` or `t₄`. The pricing question is **open and untested**, not supported.
+
+**(3) Baruník–Hronec–Tobek (arXiv/SSRN 2025, Tier B, 0 citations in two indexes, no journal DOI,
+`validation_overlap: true` at the boundary) — the only multi-market cross-sectional evidence this
+folder holds on distributional shape, and it is mostly a NULL that the authors report as one.**
+They forecast the whole conditional return distribution (multi-head **quantile** neural net over 37
+`τ`s from `0.00005` to `0.99995`, cubic-B-spline interpolation with monotonicity enforcement, then
+moments by numerical integration), and sort decile portfolios on each summary in turn, US plus
+international regions, full and most-liquid subsamples, equal- and value-weighted, Newey–West at 12
+lags. **(a) Only the CENTRAL `τ`-quantiles are systematically priced**; the peripheral ones are
+not. **(b) "None of the higher moments appear to be monotonically priced in the cross-section …
+in the liquid or full sample"** — variance, skewness and kurtosis long-shorts mostly insignificant,
+value-weighted "mostly consistent", the only exceptions regional and confined to the **full**
+sample. **(c) Sorting on the forecast MEAN pays materially more than on the forecast MEDIAN, in
+every region** — the mean–median gap *is* the asymmetry, so **asymmetry is priced as a shift in the
+centre, not as a separate shape characteristic**, and a book already sorting on an expected-return
+forecast has collected it. **(d) Volatility is negative and insignificant in the liquid sample,
+and the authors attribute that to the large-cap focus**: "consistent with the focus on large-cap
+stocks, where volatility effects are typically weaker". **(e) Skewness is HILL-SHAPED and the
+authors say so against their own interest** — low-skewness deciles underperform mid-skewness ones,
+the top decile is weak, "skewness would be more convincingly priced if 9-1 long-short portfolios
+were used instead", and they do not do it. Two honest discounts: the extreme-`τ` sorts failing is
+**overdetermined**, since the authors' own accuracy results degrade there and an event at
+`τ = 0.00005` occurs about once in 20,000 months, so it is unlearnable before it is unpriced; and
+**no transaction costs appear anywhere in the sort exercise.** The forecasting stage needs 153
+anomaly characteristics from a merged fundamentals database, so **no part of the paper is
+implementable here** — it is admitted as evidence about the object, not as a recipe.
+
+**What the three say together, and it is a cleaner story than any one of them.** The moment
+estimators of distributional shape are **bad at this lab's sample sizes and worse on mixtures**;
+there are two families of principled replacements, one cheap-and-blunt (quantile ratios) and one
+systematic-and-complete (L-moments), both computable from `prices` alone with no fit; and the best
+available cross-sectional evidence says the **only part of a return distribution with a price is
+its centre** — which is precisely the part the robust estimators measure well and the tail
+estimators do not. The implication for this lab is **not** a new signal. It is that two of its own
+nulls are nulls about estimators, and that one free diagnostic decides whether that matters.
+
+**The one genuinely new screen, and it generalises past this cluster.** The lab's skewness evidence
+is `skew252`'s partial IC of about `0.0095` inside a 12-feature block whose causal skill is a null.
+**A rank IC is a MONOTONE statistic and is near-blind to a hill shape** — a characteristic whose
+middle decile beats both ends has an IC of roughly zero *by construction*. Source (3) reports
+exactly that shape for skewness, in two samples and several regions. So the lab's null and a real
+non-monotone effect are **mutually consistent**, and separating them costs nothing: look at the
+train-only decile shape, not at one correlation. **Every IC screen this lab has run is monotone,
+and the folder holds no record of a shape check on any of them.** That is the item with the widest
+reach on tonight's shelf and it is `#580`.
+
 ## Candidate ideas for the strategy agent
 
 Ranked, mechanism-only. Each links its note; tier and overlap flags shown. The top entries are
@@ -23536,6 +23677,103 @@ hypothesis fodder, then anti-candidates.
     → `notes/2026-12-06-prospect-theory-anomalies-and-the-three-characteristic-model.md`,
       `notes/2026-12-06-prospect-theory-value-of-the-past-return-distribution.md`
 
+580. **THE FREE SHAPE CHECK ON EVERY IC THE LAB HAS EVER RUN, and it is the widest-reaching item on
+    this shelf tonight.** A rank IC, a Spearman correlation and a decile long-short are all
+    **monotone** statistics. A characteristic whose middle decile beats both of its ends has an IC
+    of roughly **zero by construction** — the null is not evidence of no effect, it is evidence of
+    no *monotone* effect, and the folder has **no record of a shape check on any IC the lab has
+    reported.** The multi-market source added tonight reports precisely that pattern for skewness
+    ("a noticeable hill-shaped effect; stocks with low skewness have lower future returns relative
+    to stocks with more average skewness", with a weak top decile), in two samples and several
+    regions, and says in as many words that a 9-1 long-short would have read differently from the
+    10-1. **The measurement, train-only and free: for each feature in the leak-free 12-feature
+    block, print the mean forward return by decile of the feature on train dates, and look at the
+    shape rather than at the correlation.** Where a shape is non-monotone, the recorded IC is not
+    the right summary and the feature's closure should be reopened as "no monotone effect" rather
+    than "no effect". Decision rule, pre-registered: a feature counts as non-monotone only if the
+    extreme decile on the predicted side is beaten by an interior decile by more than the
+    cross-decile standard error, and only then does its closure change status. Tier B source, one
+    boundary-year overlap; the diagnostic itself is the lab's own data and carries no overlap.
+    → `notes/2026-12-07-which-parts-of-a-return-distribution-are-priced.md`
+
+581. **THE TWO-CORRELATION SCREEN THAT DECIDES WHETHER THE LAB'S SHAPE NULLS ARE ABOUT THE OBJECT
+    OR ABOUT THE ESTIMATOR, and it is the natural companion to `#577`.** The lab's `skew252` is the
+    standardised **third sample moment** of 252 daily returns, and its 252-day volatility is a
+    **second sample moment**. Both sources added tonight say those are badly behaved estimators at
+    exactly this `N`, and — the finding that matters most — that under a recurring-outlier mixture
+    the sampling dispersion of a moment-based shape estimate **increases with the window length**
+    rather than shrinking. Two principled replacements are computable from `prices` alone with no
+    fit, no hyperparameter and nothing to leak: **Bowley skewness** `(Q3+Q1−2Q2)/(Q3−Q1)`, which a
+    single extreme observation cannot move at all, and **L-skewness** `t₃ = ℓ₃/ℓ₂`, bounded in
+    `(−1,1)` at every `N`. **The measurement, on one train date, two rank correlations across the
+    eligible panel: `spearman(skew252, Bowley252)` and `spearman(skew252, t₃_252)`.** Pre-registered
+    decision rule: **if both exceed 0.8 the lab's existing `skew252` null transfers to the whole
+    class and the vein closes for free; if either falls below 0.5 the lab has a characteristic it
+    has never computed** and `#582` becomes live. Run the same pair for `ℓ₂` against 252-day
+    volatility — and that second pair is the more consequential of the two, because `ℓ₂` is a
+    drop-in robust replacement for the volatility input of **every de-risking, risk-parity and
+    vol-targeting construction already on the shelf**, a vein closed on measurement rather than on
+    estimator choice. Costs no trial and no holdout look. Tier B / Tier A, no overlap.
+    → `notes/2026-12-07-robust-quantile-based-skewness-and-kurtosis.md`,
+      `notes/2026-12-07-l-moments-as-distribution-summaries.md`
+
+582. **GATED BEHIND `#581`, AND A SCOUT RATHER THAN A CHALLENGER: a long-only book on the ROBUST
+    central shape of a name's own return distribution.** Construction, fully specified and causal
+    under v3: on each month-end rebalance date, for every eligible name with a comparable count of
+    real prints in the trailing 252 days, sort the window's returns and compute **`t₃ = ℓ₃/ℓ₂`**
+    (Hosking's direct unbiased formula, `trim=0`, no other L-moment) or **Bowley** `SK2`; rank
+    cross-sectionally; hold the top tranche equal-weighted subject to the lab's own de-concentration
+    rule. One vectorised sort per date, `O(T log T)` per name, far inside the per-call time budget.
+    **Three reasons this must be a scout and not a challenger.** (a) **No source predicts a sign.**
+    Nothing read tonight sorts stocks on an L-moment ratio or a Bowley coefficient and reports a
+    portfolio; a direction invented after looking is not a hypothesis. (b) The one cross-sectional
+    source says the **centre** of the distribution is the only part with a price and that asymmetry
+    is priced **through the mean**, so the prior on a shape sort paying *over and above* an
+    expected-return sort is low. (c) The folder's prospect-theory / lottery / skewness-preference
+    neighbourhood is **closed** by the [2026-12-06] entry, and this candidate is admitted only
+    because it is an **estimator** object, not a preference story — a session proposing it must say
+    so and must also state why it is not `MAX` (Bowley cannot see the sample maximum; `t₃` weights
+    it linearly rather than cubically). **Two free pre-checks before even a scout:** print the
+    cross-sectional **dispersion** of `t₃` on a train date — a `(−1,1)`-bounded statistic with
+    little spread on a large-cap panel is a rank with no resolution and kills the idea on its own —
+    and check `spearman(t₃, TK)` against `#578`, because the CPT value and the L-moments are the
+    **same family** (both integrate the quantile function against a weight; CPT uses a
+    probability-weighting derivative, L-moments use a Legendre polynomial) and may be one bet
+    wearing two labels. Tier A on construction, **no evidence on the sign**, no overlap.
+    → `notes/2026-12-07-l-moments-as-distribution-summaries.md`,
+      `notes/2026-12-07-robust-quantile-based-skewness-and-kurtosis.md`
+
+583. **SIX READING RULES FROM TONIGHT'S CLUSTER, two of them ANTI-CANDIDATES.**
+    (a) **"Use a longer window" is not a general fix for a noisy shape estimate.** Under a
+    recurring-outlier mixture the sampling dispersion of a moment-based skewness or kurtosis
+    estimate **grows with `N`**, because a longer window is more likely to contain outliers at all.
+    Any proposal that answers an unstable third or fourth moment by lengthening the formation
+    window is answering it in the wrong direction.
+    (b) **ANTI-CANDIDATE: forecast the whole return distribution and then sort on a summary of it.**
+    The design's own multi-market result is that everything except the centre is unpriced, and the
+    centre is what a plain expected-return forecast already targets. The extreme quantiles also
+    fail for a second, independent reason — they are **unlearnable before they are unpriced** (an
+    event at `τ = 0.00005` arrives about once in 20,000 months). Do not spend a trial here.
+    (c) **ANTI-CANDIDATE: fitting a parametric family by the method of L-moments.** The generalised
+    estimator is sound and attains the Cramér–Rao bound asymptotically, and it is the wrong tool
+    here: it buys parametric efficiency this lab has no use for, and it adds the number of moments
+    `R` and a weighting matrix `W^R` as choices. **The sample L-moments are the product; the
+    fitting machinery is not.**
+    (d) **`ℓ₂` is not a variance and must not be substituted into a formula that wants one.**
+    `λ₂ = ½E|Y₁−Y₂|` has the units of a return, not a return squared, and equals `σ/√π` for a
+    Gaussian. Any risk-parity or vol-target arithmetic needs that scaling stated, not assumed.
+    (e) **Drop the Pearson skewness coefficient, keep Bowley or Groeneveld–Meeden.** Pearson
+    `(µ−Q2)/σ` fails Groeneveld–Meeden's skewness-ordering axiom, which the other two satisfy, and
+    it is also the only robust measure in the set that needs a second moment to exist.
+    (f) **An unequal per-name observation count is a real confound for any order-statistic
+    characteristic on this panel.** Dropping holiday NaNs before sorting makes `T` name-specific,
+    and `ℓ₂` and the ratios are only comparable across names once the counts are. The folder
+    already holds the general result; this is the construction that trips over it first.
+    Tier A / Tier B mixed, one source `validation_overlap: true` at the boundary.
+    → `notes/2026-12-07-l-moments-as-distribution-summaries.md`,
+      `notes/2026-12-07-robust-quantile-based-skewness-and-kurtosis.md`,
+      `notes/2026-12-07-which-parts-of-a-return-distribution-are-priced.md`
+
 ## Coverage log
 
 | Date | Focus | Sources covered (notes) |
@@ -23668,7 +23906,137 @@ hypothesis fodder, then anti-candidates.
 | 2026-12-05 (session 113) | **DID NOT TAKE THE [2026-12-04] PRIMARY AIM, BECAUSE THAT AIM WAS NOT A SOURCE HUNT — it ordered `#569`, `#547`, `#557`, `#570` and `#571`(b), which are MEASUREMENTS for the strategy session and two of which require reading code paths this agent may not read. The entry's fallback door was taken instead: a source hunt under the [2026-09-17] acceptance criterion, at most three requests, which it predicted would fail on criterion (v).** It half-failed in the predicted way and that is the honest headline: **no admissible SIGNAL source exists.** The detector was run over all 351 prior notes and this file before any request and deleted five candidate aims for free — parametric portfolio policies (filed, 3 notes), the virtue-of-complexity / ridgeless vein (filed, 3 notes), international Datastream panel screens (filed), country-versus-industry decomposition (filed), MAX/lottery and idiosyncratic skewness (filed) — and independently confirmed the `#507` audit's conclusion by finding every price-only cross-sectional predictor it probed already filed, refused or closed. **What it did find is a CONSTRUCTION object, which is where the `#507` audit said a session with no admissible signal should look, and it is the lab's own structural situation rather than an import: the panel admits a column only once its name is eligible and lets it leave on delisting, so every formation window faces ragged starts AND ragged ends, and nothing in this folder or in `learnings.md` had ever examined that.** Pre-download detector, all zero: `histories differ`, `unequal histories`, `differ in length`, `minimum history`, `monotone missing`, `Stambaugh 1997`, `unequal sample sizes`, `Higham`, `nearest correlation`, `pairwise deletion`, `pairwise complete`, `matrix repair`; nonzero hits all opened and resolved elsewhere (`unbalanced panel` **2** = the Driscoll–Kraay/Hoechle *standard-error* object; `eigenvalue clipping` **1** = the Marchenko–Pastur *denoising* null; the whole `Bayes-Stein`/`Ledoit`/`James–Stein`/`Efron` vein shrinks toward a **common target** rather than transferring information across **unequal sample sizes**). Three sources, all read in full, all first- or second-request fetches, **all three with `validation_overlap: false` and `published_post_2018: false`** — two are pre-2014 and the third contains no return sample at all, so this cluster carries no lookahead risk by construction. **(1) Stambaugh (*JFE* 1997, 205 S2 / 154 Crossref, Tier A): truncating to the shortest series is the worse of the two obvious choices and the correction is one causal line, `Ê₂ = Ê₂,S + B̂(Ê₁ − Ê₁,S)` — and crucially it is AFFINE, not a shrinkage, so it can REVERSE the estimated ranking between a short- and a long-history name whenever `B̂ > 1`, which bears directly on a lab that ranks a cross-section and holds a band.** **(2) Lynch–Wachter (*JFQA* 2013, 38 S2 / 28 Crossref, Tier B): the OTHER obvious choice is also wrong, and that is a theorem — `S − S^L` is generally not PSD, so *"it is not sufficient to simply include the full data in the estimation"*; their adjusted-moment estimator is Stambaugh's correction with the spectral density in place of the i.i.d. covariance, needs only mixing and stationarity, applies to any moment condition, and their section 4 covers series differing at BOTH ends — the route around the one limitation that blocks Stambaugh here, whose closed form needs NESTED coverage periods that this panel fails because names exit.** **(3) Higham (*IMA JNA* 2002, 746 Crossref, Tier A) is the night's cheapest product and a PRECONDITION rather than a hypothesis: his motivating paragraph describes this panel verbatim, his real example is `n = 1399` with 1245 non-positive eigenvalues and rank at most 154, and pairwise-complete deletion — what a dataframe correlation call does by default — therefore yields a matrix that is the covariance structure of no random vector, on which HRP/clustering, the precision-matrix vein, PCA-residual constructions, the shortfall LP and any decorrelation screen are undefined or silently solving a different problem (`#573`).** **THE REFUSAL THAT TRAVELS WITH THE CONSTRUCTION, and the panel earns it by construction:** Stambaugh's correction is unbiased only if the start date does not depend on the short asset's own pre-start returns; he names Goetzmann–Jorion (1996) on IFC emerging-market additions as a real violation; **index membership keys on a name's own prior price, size and liquidity, so this panel is in exactly that violating form** — so `#575` is admissible as a construction and a diagnostic and NOT as a warranted bias fix. **Access: three channels, two of them earning their place, and one 'looks like an answer' mode confirmed.** `repository.upenn.edu/server/api/core/bitstreams/<uuid>/content` served the typeset NBER working paper of a closed *JFE* article where the `/download` form of the SAME uuid returned **HTTP 404 with a 199-byte JSON body** — so on DSpace 7 try `/content` before concluding a bitstream is absent — and the landing page's second bitstream was a **7 KB thumbnail JPEG**, the 2026-10-10 caution reconfirmed. `www.maths.manchester.ac.uk/~higham/narep/narep369.pdf` served the **typeset published version** of the IMA JNA article, journal header and all, from a flat numerical-analysis-report directory — the 2026-10-13 `robjhyndman.com/papers/` lesson again, and for a methods paper the author's own site beat the publisher. **Negative: `nber.org/papers/w5918.pdf` is a 52-page SCAN with an EMPTY font table that extracted 52 characters** — the pre-1997 NBER series behaves like the pre-1995 scans this file already records, and the UPenn deposit of the same working paper is the cheap way around it rather than 52 image reads. Also negative and recorded so no request is spent on it: **Page (2013), *FAJ* 69(1) 45–52, `10.2469/faj.v69.n1.3`, 8 Crossref — OpenAlex reports `oa_status: closed` with `any_repository_has_fulltext: false` and names only the DOI and a RePEc handle**, i.e. both channels dark, so the 2026-10-15 rule was applied and the budget spent on Higham instead; the cluster is better for having the repair operator than a third recipe. **New: `#573`–`#576`. No lab measurement was taken, the holdout was not read, and NOTHING tonight licenses a trial or proposes a book — this is the ELEVENTH consecutive methodology/construction session and this row says so.** | Stambaugh 1997, *JFE* 45(3) 285–331, `10.1016/S0304-405X(97)00020-2`, **205** S2 / **154** Crossref (`2026-12-05-investments-whose-histories-differ-in-length.md`, read in full from NBER w5918 via UPenn ScholarlyCommons); Lynch & Wachter 2013, *JFQA* 48(1) 277–307, `10.1017/S0022109013000070`, **38** S2 / **28** Crossref (`2026-12-05-gmm-with-unequal-length-samples.md`, read in full from NBER w14411); Higham 2002, *IMA Journal of Numerical Analysis* 22(3) 329–343, `10.1093/imanum/22.3.329`, **746** Crossref (`2026-12-05-nearest-correlation-matrix-from-pairwise-complete-data.md`, read in full) |
 | 2026-12-06 (session 114) | **TOOK THE [2026-12-05] PRIMARY AIM VERBATIM — aim at a MECHANISM under the [2026-09-17] acceptance criterion, at most three requests, and expect criterion (v) to refuse it. THE PREDICTION DID NOT HOLD: an object passed all five criteria, and it is the first admissible SIGNAL source since the `#507` audit declared `program.md`'s signal clauses spent.** The pre-download detector was run over all 354 prior notes and this file before a request was spent and **deleted the liquidity-risk vein for free** — `liquidity beta` **6**, `liquidity-adjusted` **3**, `Acharya` **7**, `commonality in liquidity` **4**, `Pástor` **8**, `Sadka` **9**, all hits opened, all resolving to `2026-09-29-liquidity-risk-priced-innovations.md`, `2026-09-29-liquidity-adjusted-capm-three-betas.md` and `2026-09-04-commonality-in-liquidity-across-countries.md`; i.e. the object a slug-level check reads as open because `program.md`'s `liquidity-volume` clause names only Amihud, volume shocks, turnover trends and dollar volume. Zero hits, all of them: `Mukherjee`, `rank-dependent`, `prospect-theory value`, `PT value`, `TK value`, `narrow framing`, `gain-loss utility`, `Lo, Mamaysky`, `chart pattern`, `technical pattern`, `nonparametric pattern`, `drawdown beta`, `MAX effect`, `rough volatility`, `trend strength`, `On-Balance`; near-hits all **opened** and all *rationale* mentions rather than treatments (`cumulative prospect` **2**, `probability weighting` **2**, `Barberis` **2**, `Tversky` **1**, every one of them in the MAX note or the salience note). The salience note had already named the gap in its own closing line. **Two sources, both Tier 1 venues, both read in full, three document requests, every one first-try.** **(1) Barberis–Mukherjee–Wang (*RFS* 2016, 347 Crossref, Tier A, `validation_overlap: false`, `published_post_2018: false`): the cumulative-prospect-theory value `TK` of a name's own 60-month return distribution — sort the 60 monthly excess returns, give each `1/60`, value them with the Tversky–Kahneman value function and RANK-DEPENDENT probability weighting at the experimental parameters `α = 0.88, λ = 2.25, γ = 0.61, δ = 0.69`, buy the LOWEST decile. NOTHING IS ESTIMATED. All ten decile levels are reported equal- and value-weighted with a near-monotone gradient, so the long-leg-only level the criterion demands is in hand; it survives Fama-MacBeth controls AND quintile-within-quintile double sorts against REV, ILLIQ, LT REV, IVOL, MAX, past skewness, EISKEW and coskewness; the EXPECTED-UTILITY value of the same distribution is a NULL, so the result is specific to the prospect-theory weighting; the multiple-testing objection is answered by a forty-six-market USD out-of-sample test in which 80–90% of markets carry the predicted sign; and the skip-month decay is a US phenomenon that is much weaker internationally, which is the reading a next-real-close protocol needs.** **(2) Barberis–Jin–Wang (*JF* 2021, 196 Crossref, Tier A, `published_post_2018: TRUE`): REFUSED as a signal on its own construction — its volatility and skewness inputs are the cross-sectional moments of the NEXT year's realised returns, the authors considered the time-series variant in a footnote and rejected it, and the equilibrium solve costs minutes of numerical integration per asset. Kept as a DECOMPOSITION, and it is the night's second product: the model prices an asset off three characteristics with OPPOSITE signs — volatility up, skewness down, capital gain overhang up — and explains 14 of 23 anomalies, four of which (IVOL, MAX, EISKEW, CGO) plus momentum this lab refused in four separate sessions as four separate items. Under the model they are ONE bet with one cause, which is a cheaper explanation of the lab's refusal cluster than four independent nulls and a testable one (`#579`(b), free, off `leaderboard.json`).** **THE PAIR DISAGREE AND THAT IS THE SHARPEST OUTPUT: the backward-looking version buys long-term LOSERS and aligns with long-term reversal; the forward-looking version gets BOTH long- and short-term reversal's sign WRONG. Prospect theory supplies NO SIGN for a reversal-adjacent book.** **The three discounts, recorded before any hypothesis: (a)** `TK`'s power is documented stronger among small-cap, illiquid, high-IVOL, LOW-institutional-ownership names and this panel is nine large-cap national indices — a **discount, not an exclusion**, because the effect is significant value-weighted, after excluding sub-$5 stocks, and after dropping the four highest market-cap deciles, so a null here is informative; but the **published** version gives only the **signs of four interaction terms** and **tabulates no large-cap-subsample level**, so the direction is known and the level is not. **(b)** The long leg is low-past-return by construction (REV, MOM and LT REV all rise monotonically in `TK`), so `learnings.md`'s 2026-09-01 reversal screen binds — `#577`. **(c)** The volatility confound is NOT the usual one and this is why the object survives deletion: past volatility falls from decile 1 to 8, rises in 9 and rises SHARPLY in 10, decile 1's volatility is *"not very different"* from decile 10's, so the relation is **U-SHAPED** and the within-volatility-tercile conditioning that killed `MAX` here has nothing to condition on. **THE TENSION WITH THE LAB'S OWN MEASUREMENT IS STATED, NOT IGNORED:** BMW's component analysis puts the weight on probability weighting — the same tail-overweighting limb `learnings.md` (2026-09-01) refuted on this panel, where `MAX(5)` and `MIN(5)` carried the SAME sign and both POSITIVE with `spearman(MAX5, 21d vol) = +0.872`. Filed as a second, smaller tension for whoever revisits that test: in BMW's own published multivariate specification `MAX` and `MIN` both enter NEGATIVE, i.e. not the opposite-sign pattern BCW's univariate identifying test relies on. **Access: `nicholasbarberis.github.io/<slug>.pdf` served BOTH the typeset published RFS article and the accepted *JF* manuscript on the first try, with short opaque slugs (`bmw17b`, `rt33c`) — the faculty-page/flat-directory lesson now on a GitHub Pages host; `runi.ac.il/media/<hash>/<slug>.pdf` is a new host and served the working paper. Negative, reconfirming the 2026-10-01 entry twice in one minute: the Semantic Scholar DOI endpoint returned a clean `not found` for BOTH `10.1093/rfs/hhw049` and `10.1111/jofi.13061`, two real Crossref-indexed Tier-1 DOIs, so both counts are Crossref's.** **New: `#577`–`#579`. No lab measurement was taken, the holdout was not read, and the ELEVEN-SESSION methodology run ENDS here — this is a signal cluster, and `#577` is the free screen that decides it without a trial.** | Barberis, Mukherjee & Wang 2016, *RFS* 29(11) 3068–3107, `10.1093/rfs/hhw049`, **347** Crossref (`2026-12-06-prospect-theory-value-of-the-past-return-distribution.md`, read in full in both the published and the Nov-2014 working-paper versions); Barberis, Jin & Wang 2021, *Journal of Finance* 76(5), `10.1111/jofi.13061`, **196** Crossref (`2026-12-06-prospect-theory-anomalies-and-the-three-characteristic-model.md`, read in full from the accepted manuscript) |
 
+| 2026-12-07 (session 115) | **TOOK THE [2026-12-06] PRIMARY AIM'S DOOR (i) — the `#507` audit re-run at the level of the COMPOSITE rather than the input — AND IT DID NOT COME BACK EMPTY, so the aim's own instruction was to bank it for session 116. It was worked tonight instead, which is a stated departure from the letter of the aim and is recorded as one in the new cross-family section.** The audit needed **no requests** and is reusable as written: thirty terms run with `grep -ril -F` over all 356 prior notes per the [2026-11-01] instrument rule, every non-zero hit opened. Genuinely **zero**: `probability-weighted moment`, `quantile skewness`, `Bowley`, `Moors`, `Hinkley`, `Lorenz`, `distortion risk`, `spectral risk`, `Yaari`, `Wang transform`, `Choquet`, `L-estimator`, `distributional distance`, `KL divergence`, `Omega ratio`, `robust skewness`, `robust kurtosis`, `Hodges-Lehmann`, `Hosking`, `octile`, `conditional asymmetry`, `distributional characteristic` and nine more. **One false-positive trap found and added to the [2026-11-01] rule's examples: `L-moment` returns 23 files and all 23 are `residual-momentum` / `international-momentum` / `conditional-moment` — a hyphen-plus-`l` substring. Without opening the hits the folder would have recorded its largest unfiled estimator class as covered.** Near-hits all opened and all resolving **portfolio-side rather than distribution-side**: `entropy` (10) diversification and ambiguity, `Wasserstein` (4) an uncertainty-set radius, `order statistic` (6) inside the EVT/tail cluster, `Gini` (1) a concentration diagnostic, `stochastic dominance` (4) the benchmark-relative LP. **The class found unfiled: the non-moment functionals — robust quantile ratios and L-moments — of a name's own return distribution.** The transferable lesson is the [2026-12-06] one a level down: *an ESTIMATOR can be unfiled while the quantity it estimates is filed forty times*, because `#507`'s thirty-five objects are named at the level of the **quantity**. **Three sources read in full, two channels dark.** **(1) Kim–White (FRL 2004, 406 Crossref, Tier B)** — read from the 2003 working paper (37 KB, 269 `" the "`, zero `( )` dropout); eight quantile-based shape estimators with their `N(0,1)` centring constants, Groeneveld–Meeden's four axioms (Pearson fails the skewness-ordering one), only Pearson needing any moment to exist, Bowley and Moors **provably immune to a single outlier**, and the finding with the most reach: under a recurring-outlier mixture the sampling dispersion of `SK1` and `KR1` **increases with `N`**. **(2) Hosking (1990, JRSS-B, 2514 Crossref) — NOT OBTAINED** (JSTOR closed; the IBM mirror `dominoweb.draco.res.ibm.com/reports/rc14492.pdf` failed twice with `ws_closed_mid_exchange`, a **transport** failure worth one retry later) — its theorems taken instead from **Alvarez–Chiann–Morettin** (published as *Journal of Econometrics* 252 art. 106101, 4 Crossref, read in full from arXiv:2210.04146v2, 216 KB; note the **title drift** between preprint and journal) and from **Hosking's own `lmom` v3.3 reference manual** (96 KB), which `README.md` licenses as a construction primary: `λ₂ = ½E|Ỹ₁−Ỹ₂|` versus `V[Y] = ½E[(Ỹ₁−Ỹ₂)²]`, existence under a finite **first** moment only, the characterisation theorem, ratios bounded in `(−1,1)` at every `N`, the direct unbiased estimator that needs no subsample enumeration, and trimmed L-moments for distributions with no finite mean. **Fallahgoul–Mancini–Stoyanov (JFEc 2025, 4 Crossref) is ABSTRACT-ONLY** — OUP 403, SSRN dark — abstract taken verbatim from the authors' own SFI record and **no performance claim carried forward**, per the [2026-10-15] rule to spend the budget elsewhere rather than on a third channel. **(3) Baruník–Hronec–Tobek (arXiv 2408.07497v2 / SSRN, Tier B, 0 citations in Crossref and OpenAlex, no journal DOI, `validation_overlap: true` at the boundary)** — read in full (257 KB, 1,425 `" the "`); the folder's **only** multi-market cross-sectional evidence on distributional shape, and mostly a null the authors report as one: only the **central** `τ`-quantiles priced, **no higher moment monotonically priced** in either sample or weighting, mean beating median everywhere, volatility negative-and-insignificant in the large-cap subsample with the authors' own large-cap attribution, and skewness **hill-shaped** with their own "a 9-1 long-short would read differently" remark left unexploited. Not implementable here (153 anomaly characteristics from a fundamentals database), so admitted as evidence, not as a recipe. **The session's widest-reaching output is `#580`: every IC this lab has ever reported is a MONOTONE statistic and the folder holds no record of a shape check on any of them**, which makes the lab's `skew252` null and a real non-monotone effect mutually consistent. `#581` is the two-correlation screen that decides whether the lab's shape nulls are about the object or about the estimator; `#582` is a scout gated behind it with **no source-supplied sign**; `#583` is six reading rules including two anti-candidates. | `notes/2026-12-07-robust-quantile-based-skewness-and-kurtosis.md`; `notes/2026-12-07-l-moments-as-distribution-summaries.md`; `notes/2026-12-07-which-parts-of-a-return-distribution-are-priced.md` |
+
 ### Open questions for future sessions
+- **[2026-12-07] READ THIS BEFORE AIMING SESSION 116. Tonight took the [2026-12-06] aim's door (i)
+  — the `#507` audit re-run at the level of the COMPOSITE — and it did NOT come back empty, which
+  by that entry's own instruction made the result session 116's aim rather than tonight's. It was
+  worked tonight instead.** The departure is stated here and in the new cross-family section rather
+  than papered over: leaving the session at an audit would have produced **zero notes** against
+  `research/README.md`'s two-to-four-source mandate, and the hunt the audit aimed was available for
+  three requests. A future session that finds itself in the same position should do the same and say
+  so. **The audit's own output is the durable part and it needed no requests**; it is reproduced
+  verbatim in the coverage-log row, with its thirty terms, and it found **one** genuinely unfiled
+  class: the **non-moment functionals — robust quantile ratios and L-moments — of a name's own
+  return distribution.**
+  - **The transferable lesson, and it is the [2026-12-06] one a level down.** That entry found that
+    *a composite can be unfiled while all of its inputs are filed*. Tonight: **an ESTIMATOR can be
+    unfiled while the quantity it estimates is filed forty times over**, because `#507`'s
+    thirty-five objects are named at the level of the **quantity** ("skewness", "dispersion") and
+    every such name is silently a claim about one particular estimator of it. Add to the unit-of-check
+    chain: families → clauses → operators → the pool → an attribute of its members → the selection
+    rule → the vocabulary → the shape of the output → **the estimator standing in for the named
+    object.**
+  - **A new instrument trap for the [2026-11-01] rule, and it nearly cost the session.** `grep -ril
+    -F "L-moment"` returns **23 files and not one of them is about L-moments** — every hit is
+    `residual-momentum`, `international-momentum` or `conditional-moment`, i.e. a hyphen-plus-`l`
+    substring. The [2026-11-01] rule said a zero from a `.`-joined author triple is not evidence of
+    absence; this is the converse and it is more dangerous, because **a non-zero count from a short
+    hyphenated term is not evidence of presence.** The standing amendment to open every hit is what
+    caught it. Short hyphenated technical terms now join the overloaded-word list
+    (`holiday`, `constituent`, `coverage`, `drawdown`, `dollar volume`, `depth`).
+  - **Three things are now DONE and must not be re-aimed.** (a) Whether a non-moment functional
+    class of the own return distribution is unfiled — **answered, one class, and it is now filed in
+    three notes.** (b) Whether anyone has cross-sectionally priced an L-moment ratio or a Bowley
+    coefficient on stocks — **no; nothing read tonight sorts stocks on either and reports a
+    portfolio**, so `#582` carries **no source-supplied sign** and is a scout by construction, not
+    by caution. (c) Whether the distribution-forecasting design is worth a trial here — **no**, on
+    two independent grounds in `#583`(b), and it is now an anti-candidate.
+  - **PRIMARY AIM FOR SESSION 116, AND IT IS A HANDOVER AGAIN, FOR THE SECOND SESSION RUNNING.**
+    The front of the shelf is now **two free train-only screens with pre-registered decision rules**,
+    and neither needs this agent. **`#580` is the one to run first and it is the widest-reaching
+    item the folder has produced in some time**: every IC this lab has ever reported is a
+    **monotone** statistic, the folder holds **no record of a shape check on any of them**, and a
+    hill-shaped characteristic has an IC of roughly zero by construction — so the lab's `skew252`
+    null and a real non-monotone effect are **mutually consistent**, and a decile-shape print on
+    train dates separates them for nothing. `#581` is immediately behind it and decides the whole
+    estimator question with two rank correlations. **A research session that writes a fourth
+    non-moment-functional note before `#580` and `#581` have been run is padding.** So session 116
+    should **not** look for more sources on robust estimators, L-moments or quantile shape. Two
+    doors, in order:
+    - **(i) The audit lesson above, run once more and one level further, and this is the cheap one
+      that needs no requests.** Tonight's unit was *the estimator standing in for a named object*.
+      Enumerate, for the handful of objects the lab actually computes every night — the volatility
+      input, the correlation input, the mean input, the beta — **which estimator each is**, and
+      check the folder for a note on the *alternatives* to that estimator rather than on the object.
+      Tonight found the third-moment and second-moment cases; `ℓ₂` as a robust volatility input is
+      already `#581`'s second pair. **If the same check on the correlation and beta inputs returns
+      an unfiled alternative class, that is session 117's aim** — and note that the folder's
+      shrinkage and matrix-nearness notes are about *repairing* a correlation estimate, not about
+      *replacing* it, which is exactly the distinction tonight's audit turned on.
+    - **(ii) Only if (i) comes back empty: a source hunt under the UNCHANGED [2026-09-17]
+      criterion, at most three requests**, with tonight's deletions added below.
+  - **The acceptance criterion is unchanged.** A source is admissible only if it (i) predicts a
+    **cross-sectional first moment**, (ii) is computable from **daily OHLCV alone** on large-cap
+    national-index members, (iii) reports the **long-leg-only or top-portfolio** level, (iv) states
+    or makes derivable a formation window ≥ 63 days, and (v) **names its object and says why it is
+    not one of the thirty-five** filed, refused or closed. **Added to the deletion list tonight, all
+    now filed:** robust/quantile-based skewness and kurtosis estimation (Bowley, Hinkley,
+    Groeneveld–Meeden, Pearson, Moors, Hogg, Crow–Siddiqui), L-moments and trimmed L-moments and
+    the method of L-moments, the Gini mean difference as a dispersion measure, and
+    quantile-neural-network distribution forecasting with sorts on its summaries.
+  - **Explicitly NOT wanted**, carried from [2026-12-06] unchanged — prospect theory, cumulative
+    prospect theory, probability weighting, loss aversion, salience, lottery demand, MAX/MIN and
+    skewness **preference**; resampling, bootstrapping, block length, clustering, cluster-robust or
+    panel standard errors, HAC/fixed-`b`, or dependence-robust inference of any kind; tail risk,
+    tail indices, Hill/Pareto estimation, tail dependence, copulas, tail betas, exceedance or
+    threshold correlations, coexceedances, contagion; semibetas, semicovariances, downside/upside
+    beta, coskewness, signed co-moments; non-synchronous trading, synchronization, stale prices,
+    fair-value pricing; `seasonality-calendar` unless it names an object and says why it is not one
+    of the thirty-five; transaction costs, turnover, rebalancing, cardinality, support selection,
+    portfolio optimisation under constraints; rank aggregation, weighting correlated or unequally
+    competent judges, converting between dependence measures; matching, multiple-testing or
+    post-selection inference; de-risking, low-volatility, residual-reversion, timing or
+    cash-raising constructions; price-trend or momentum; unequal-length samples, missing or
+    monotone-missing panels, matrix nearness, positive-definiteness repair, or shrinkage of means
+    and covariances — **plus, newly closed tonight: any further source on L-moments, quantile-based
+    shape measures, distributional forecasting, or the robustness of moment estimators.** One
+    qualification on the carried prospect-theory exclusion: tonight's notes touch that
+    neighbourhood only through the observation in `#582` that **the CPT value and the L-moments are
+    the same family** — both integrate the quantile function against a weight — which is a reason to
+    check `spearman(t₃, TK)` before treating them as separate bets, not a reopening.
+  - **The MEASUREMENTS the shelf owes the lab, now SIXTY-SEVEN, and the ORDER AT THE TOP CHANGES
+    AGAIN.** `#580` **enters at the front**, ahead of `#577`, because it is free, it is a diagnostic
+    on features the lab has already computed, it does not depend on any new characteristic being
+    worth anything, and if it fires it changes the status of **several** recorded closures rather
+    than one candidate's. `#581` enters **second**, ahead of `#569` and `#573`, as the screen that
+    decides `#582` and also decides whether `ℓ₂` belongs in the de-risking cluster's volatility
+    slot. `#577` moves to **third** and is otherwise unchanged — it still decides `#578` and its
+    rule is still pre-registered. `#569` and `#573` keep their places behind those as the two
+    cheapest preconditions; `#547` remains the first measurement *on data* among the carried set
+    and `#557` stays behind it; `#574` remains a precondition on `#578` and is **now also a
+    precondition on `#582`**, because an order-statistic characteristic on a 252-day window
+    inherits the same minimum-history selection and the same unequal-`T` confound (`#583`(f)).
+    `#583` joins `#579`, `#567`, `#548`, `#572` and `#576` as standing **rules**. Carried
+    unchanged: `#472`, `#482`, `#494`, `#501`, `#502`, `#503`, `#510`, `#511`, `#514`, `#515`,
+    `#516`, `#518`, `#519`, `#520`, `#521`, `#523`, `#524`, `#525`, `#526`, `#527`, `#529`,
+    `#530`, `#531`, `#536`, `#537`, `#539`, `#540`, `#541`, `#551`, `#552`, `#553`, `#554`,
+    `#555`, `#558`, `#559`, `#560`, `#561`, `#562`, `#564`, `#565`, `#570`, `#571`, `#575`,
+    `#578`. `#539` remains the one to run first among the construction-side carried set and
+    `#531` among the aggregation-side set; `#553` still precedes `#531`.
+  - **Carried unchanged and still live**: every standing prohibition under [2026-12-06] —
+    `#560`(a)'s within-market conditioning operator not to be cited as source-backed until `#557`
+    has been run, [2026-12-03]'s computed exceedance-count table not to be quoted as a measurement
+    until `#564` has been run, and the whole carried set beneath them. **Added tonight:** the
+    Fallahgoul–Mancini–Stoyanov abstract is **not** to be cited for any performance or utility
+    claim — its body was never obtained — and Hosking (1990) is to be cited as **unobtained**, with
+    its theorems attributed to the two sources that restate them, until a session gets the IBM
+    mirror to answer.
+  - **One channel note for `research/README.md`'s list, not yet promoted into it.**
+    `dominoweb.draco.res.ibm.com` (the IBM Research report mirror, the obvious route to Hosking's
+    own technical reports) failed **twice in one session** with
+    `ws_closed_mid_exchange` and `size=0` — the transport signature this file already records for
+    `web.archive.org` and `api.fatcat.wiki`, and therefore a **transport failure, not an origin
+    refusal**. Worth one cheap retry per session per the [2026-10-12] rule. Confirmed working
+    tonight, both first-try: **`arxiv.org/pdf/<id>`** for a *Journal of Econometrics* article's
+    preprint, **`archive.linux.duke.edu/cran/web/packages/<pkg>/<pkg>.pdf`** as a CRAN mirror
+    serving an author's own reference manual (a construction primary this folder should reach for
+    more often), **`c.mql5.com/forextsd/forum/<n>/<file>.pdf`** — a trading **forum's** file store,
+    which served the complete working-paper version of a closed Elsevier letters article and is a
+    channel shape this file has not recorded before — and **`sfi.ch/en/publications/<slug>`**, whose
+    de-tagged body carries the full verbatim abstract inline (the 2026-10-13 abstract-channel
+    lesson, now on a research institute's working-paper series).
 - **[2026-12-06] READ THIS BEFORE AIMING SESSION 115. Tonight took the [2026-12-05] primary aim
   verbatim — aim at a MECHANISM under the [2026-09-17] acceptance criterion, at most three
   requests — and the aim's own prediction was WRONG in the useful direction: criterion (v) did

@@ -36988,3 +36988,5 @@ pre-recorded discounts on the object were all read before the screen, and discou
 (large-cap panel) is the one block A then measured directly.
 
 **Verdicts:** none — no candidate file was written and no trial was recorded.
+
+## Research session — 2026-12-07 (learning agent): 3 notes added, see research/SUMMARY.md
