@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:43:46+00:00",
+  "generated_at": "2026-12-08T00:23:23+00:00",
   "protocol_version": 3,
   "champion": null,
   "families": {
@@ -87,7 +87,7 @@
       "track": "scout",
       "verdict": "GATE_FAIL",
       "ts": "2026-12-04T00:44:33+00:00",
-      "n_trials": 17,
+      "n_trials": 18,
       "rho_to_champion": null,
       "validation": {
         "sharpe": 0.371,
