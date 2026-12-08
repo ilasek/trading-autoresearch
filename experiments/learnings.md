@@ -11029,3 +11029,134 @@ across experiments; prune entries that later evidence contradicts.
   returns; it is a slice measurement rather than a candidate backtest and a human may want to say
   which side of the line it falls on. Until it is run, [2026-12-06]'s 2.0× tracking-sd ratio
   stays uncitable.
+
+- **[Measured 2026-12-08, nightly — FREE, zero trials, train only; RESEARCH `#581` RUN AS WRITTEN AND
+  ITS PRE-REGISTERED RULE SPLITS, WHICH NEITHER OF ITS TWO BRANCHES ANTICIPATED] THE TWO "PRINCIPLED
+  REPLACEMENTS" FOR A MOMENT-BASED SHAPE ESTIMATE ARE NOT ONE OBJECT: L-SKEWNESS IS A RELABELLING OF
+  THE SAMPLE THIRD MOMENT, THE L-SCALE IS A RELABELLING OF THE SAMPLE SD, AND BOWLEY'S QUARTILE
+  COEFFICIENT IS A THIRD THING ORTHOGONAL TO BOTH.** Mean Spearman over **264** train month-ends
+  (hard-truncated at 2017-12-31 through `protocol.visible_frame(..., setup_v3)`, median 316 scorable
+  names, 252-day window, 200 real prints required), with the `t` of that mean across months:
+
+      pair                                   mean       sd        t
+      skew252 ~ L-skewness t3              +0.8259   0.0445   +301.8
+      l2 (L-scale) ~ 252d volatility       +0.9885   0.0043  +3700.4
+      skew252 ~ Bowley SK2                 -0.0226   0.0835      -4.4
+      Bowley  ~ L-skewness t3              +0.0408   0.1088      +6.1
+      Bowley  ~ 252d volatility            -0.0808   0.1095     -12.0
+      Bowley  ~ five-year reversal score   -0.0572   0.0705     -12.2
+      Bowley  ~ trailing 252-day RETURN    +0.3618   0.1546     +38.0
+      t3      ~ TK (CPT value, `#578`)     -0.1734   0.0940     -27.1
+
+  `#581` pre-committed "both above 0.8 closes the vein for free; either below 0.5 and the lab has a
+  characteristic it has never computed." **Both fired, on different estimators.** `t3` at +0.826 is
+  above the +0.843 at which [2026-12-06] called the precision-weighted turnover trend "a null **and**
+  a relabelling", so the existing `skew252` null transfers to it and **the L-skewness branch closes
+  for zero trials**. `l2` at **+0.989** closes the branch `#581` itself called the more consequential
+  of the two: `l2` was offered as a drop-in robust replacement for the volatility input of **every**
+  de-risking, risk-parity and vol-targeting construction on the shelf, and at +0.989 **those closures
+  are about the OBJECT and not about the estimator** — the whole "re-measure the risk axis with a
+  better estimator" repair is dead without a trial. Bowley at **-0.023** is the one live object, and
+  it is live precisely because Kim–White's argument is correct: it is a function of three order
+  statistics, so it cannot be moved by an extreme observation and it is **not `MAX` and cannot become
+  `MAX`** (it cannot see the sample maximum; the record has `MAX5 ~ 21d vol` at +0.872 against
+  Bowley's -0.081). **The transferable rule: `#581`'s own framing — "is the lab's null about the
+  object or about the estimator?" — is the right question and has a THIRD answer, which is that two
+  estimators of one named quantity can be two different characteristics. Screen each replacement
+  separately; do not screen "the robust class".** `#583`(f)'s unequal-print-count confound was
+  measured and is **inert** for all three: rho to the window's real-print count +0.005 (Bowley),
+  +0.002 (`t3`), -0.001 (`skew252`); print-count tercile means span **0.205** of Bowley's
+  cross-sectional sd and demeaning by count group leaves the ranking at rho **+0.994**.
+  *Anti-candidates travelling with this entry: L-skewness `t3` and the L-scale `l2` at any window or
+  trim, in any book or as any leg, and any further "robust replacement for the volatility input" of a
+  de-risking construction.*
+
+- **[Measured 2026-12-08, nightly — FREE, zero trials, train only; THE MECHANISM BEHIND EVERY SHAPE
+  NULL IN THIS FILE, AND IT IS A PROPERTY OF THE PANEL RATHER THAN OF ANY ESTIMATOR] THE SHAPE OF A
+  NAME'S OWN RETURN DISTRIBUTION IS A WINDOW-SPECIFIC DRAW AND NOT A PERSISTENT NAME ATTRIBUTE; ITS
+  DISPERSION IS. THREE ESTIMATORS AGREE AND THE DISPERSION BEATS THEM BY A FACTOR OF ~10.** Mean
+  Spearman of each characteristic with itself `h` months later, same 264 train month-ends. `h = 12`
+  is the decisive column because at `h >= 12` the two 252-day windows are **disjoint**:
+
+      characteristic     h=1      h=3      h=6     h=12     h=24
+      Bowley SK2       +0.828   +0.613   +0.367   +0.021   +0.011
+      skew252          +0.889   +0.691   +0.446   +0.050   +0.047
+      L-skewness t3    +0.907   +0.738   +0.513   +0.121   +0.095
+      252d VOLATILITY  +0.989   +0.959   +0.903   +0.786   +0.689
+
+  **Every shape estimator decays to the noise floor the moment the windows stop overlapping, while
+  the volatility level survives at +0.786.** So the lab's five reproductions of the low-volatility
+  closure and its repeated skewness nulls are not two coincidences: the dispersion of a name's own
+  returns is a *thing about the name* that can be priced, and its asymmetry, measured three ways, is
+  a *thing about the window*. **Standing consequence, and it sharpens [2026-12-07]'s bound into a
+  cheaper test: before any functional-of-own-returns candidate, print the characteristic's
+  DISJOINT-window autocorrelation. Below ~0.2 it is a window draw, and the candidate must argue for
+  a priced quantity that is re-drawn every year.** Honest limit on how far this reaches: a
+  non-persistent score can still be priced — short-horizon reversal is non-persistent by construction
+  — so this bounds attribute-hood and turnover, not forward predictiveness, and it is a reason to
+  demand an argument rather than a reason to refuse outright. Tonight's two trials are what happened
+  when the argument was demanded and the trial run anyway.
+
+- **[Measured 2026-12-08, nightly — trials `#69`/`#70`; QUALIFIES THIS FILE'S NEWEST BOUND ON ITS
+  FIRST CLEAN TEST, WHICH IS THE BOUND I WROTE THE CANDIDATE TO SATISFY] CLEARING THE [2026-12-07]
+  TWO-PART PRECONDITION IS NECESSARY AND NOWHERE NEAR SUFFICIENT: THE FIRST OBJECT EVER TO CLEAR BOTH
+  HALVES OF IT SCORES ZERO SKILL AT THE 60th PERCENTILE OF ITS OWN NULL.** [2026-12-07] set the
+  bound: measure a new functional's rank correlation to the trailing volatility level and its top-K
+  overlap with the five-year reversal long leg, because that is where the class's content had gone
+  every time. Bowley clears both — **-0.081** to the volatility level (against `TK`'s -0.508) and a
+  top-100 long leg at **0.132 / 0.154 against a 0.140 random-overlap floor** (against `TK`'s 0.435 on
+  a 0.164 floor, 2.65x) — and the book it builds is a null:
+
+      trial                              train sk  val sk   CI90             2x    null  turn tr/val  pos
+      #69 bowley, mom-neutral, 6 sleeves   -0.006   -0.031  [-0.126,+0.050] -0.059  60%   2.5 / 3.1   203/258
+      #70 the same with the sign FLIPPED   -0.071   -0.129  [-0.220,-0.039] -0.159   2%   2.5 / 3.1   202/250
+
+  **Nine of nine quantitative cells pre-registered across the two files landed inside their written
+  ranges** — breadth (~206 forecast, 203.4/202.2 measured), train turnover (2.0-3.4x, 2.5x),
+  validation turnover (2.4-4.0x, 3.1x), the bill (0.022-0.038 forecast from [2026-11-27]'s +111 bps
+  per 1x, **0.028** measured as the base-to-2x gap), the null percentile ("below the 90th", 60th),
+  and the mechanism ("NEW or the screens are wrong" — the engine says **M18**/**M19**). **Only the two
+  directional claims failed, and one of them failed informatively** (see the entry below). **Two
+  readings worth carrying.** (a) **The failure is in SELECTION, not in the bill**, which is a
+  different failure from every fast `portfolio-learning` book: those sat at the 95th-100th percentile
+  of their nulls and died on ~0.13 of charged turnover, whereas `#69` is cheap at 0.028 and simply
+  cannot be told apart from random books holding the same count on the same schedule. (b) **Breadth
+  is the mechanism and it is a consequence of the score rather than a knob.** Bowley's six-month
+  top-100 survival is **0.404** against the old half's 0.71, so six overlapping sleeves hold **206**
+  distinct names instead of 143 — 62% of the train panel's median 328 scorable names, which is what
+  train skill of -0.006 means. **Standing consequence: the six-sleeve operator's breadth is set by
+  the score's own survival, so pre-compute `union of HOLD consecutive top-K picks` before adopting
+  it; a score with low survival turns the lab's cheapest construction into a near-pool book.**
+
+- **[Measured 2026-12-08, nightly — trials `#69`/`#70`, FREE from both arms' stored returns; A
+  STRUCTURAL FACT ABOUT LONG-ONLY BOOKS THAT BEARS ON TWO OF THIS LAB'S OWN INSTRUMENTS] A SCORE AND
+  ITS NEGATION ARE NOT ONE BET ON A LONG-ONLY PANEL. RAW CORRELATION +0.972, **ACTIVE** CORRELATION
+  **-0.277**, AND THE ENGINE CLUSTERS THEM AS TWO DISTINCT MECHANISMS.** One node apart through the
+  same two library files, breadth- and churn-matched to two significant figures:
+
+      active-return rho over the 1,562 validation days
+      #69 bowley ~ #70 bowley NEGATED   -0.277      (raw-return rho of the same pair: +0.972)
+      #69 ~ #58 board lead              +0.243
+      #69 ~ #65 slow mix                +0.206
+      #69 ~ #63 ltd quota               -0.006
+      #69 ~ #48 lowvol typequota        -0.009
+
+  Both books must hold ~200 names **long**, so flipping the sign does not mirror a position — it
+  swaps the roster, and the two active streams end up *negatively* correlated. **Consequence one, for
+  the breadth mandate:** `leaderboard.json` counts "family leads whose active returns correlate at
+  >= 0.5 are one mechanism, whatever their slugs", and by that rule a score and its own negation are
+  **two** mechanisms. Tonight added M18 and M19 to a board where **47 of 70** books are M1, so the
+  mandate's own statistic can be moved by a sign flip, which is not what it is for. **Consequence
+  two, for the leg-admission instrument:** [2026-12-05] found empirically that negation invariance
+  does not establish that a leg earns its place and ruled that admission goes on the drop-the-leg
+  control; this supplies the mechanical reason — on a long-only panel the negated arm is not the same
+  bet with the opposite sign, so it was never the right counterfactual. **And the sign asymmetry is
+  what closes the Bowley object without a third trial:** the correct sign is a null (-0.031, 60th
+  percentile) while the wrong sign is a reliable loser whose 90% interval **[-0.220, -0.039] is the
+  first in this lab's v3 record to exclude zero**. Signed content visible only as a penalty for
+  holding the bad names is content in the **bottom** of the sort, and the only long-only construction
+  that reaches a bottom is the exclusion book — refused as an anti-candidate **at any `f`** on the
+  leverage term `(f/(1-f))*|b|/|t|` by [2026-11-04/05], with "weighting inside the selected slice"
+  refused in the same entry. *Anti-candidates travelling with this entry: Bowley's quartile asymmetry
+  at any window, sign, neutralisation or sleeve count, and the exclusion / pool-minus-worst
+  restatement of it (already closed generally).*

@@ -37012,3 +37012,205 @@ pre-recorded discounts on the object were all read before the screen, and discou
 - Scout track: family best before this trial none recorded; the champion was not compared and the holdout was not read
 - Lesson: **My own pre-registered forecast is REFUTED, and the refutation is the night's result.** I wrote "the two arms within 0.06 of each other"; the measured separation is **0.098 of validation skill** (-0.031 against **-0.129**) and **58 percentile points of the random-selection null** (60th against **2nd**). The pair is clean in the two dimensions that could have faked it, exactly as pre-registered: breadth **202.2 against 203.4** positions and turnover **2.5x / 3.1x against 2.5x / 3.1x**, identical to two significant figures, so neither a breadth nor a cost difference is available as an explanation. **The negated arm's 90% skill interval is [-0.22, -0.039] — entirely below zero, and the first v3 object in this lab's record whose interval excludes it.** On a board where 66 of 66 trials sat in tier 1 and `rank_trials.py` could separate nothing from anything, a one-node sign flip produced an interval that excludes zero. **So the characteristic carries an identified direction, and the direction is the one a reading of `#580`'s source pre-signed** (high Bowley = the median below the midhinge = the mean-above-median end). **But the asymmetry is the whole story and it closes the object.** The correct sign is a *null* (-0.031 at the 60th percentile of its own null); the wrong sign is a *reliable loser*. Signed content that shows up only as a penalty for holding the bad names is content in the **bottom** of the sort, and long-only can only decline to hold it — which is precisely the construction [2026-11-04/05] re-priced on this panel and refused as an anti-candidate **at any `f`**, on the leverage term `(f/(1-f))*|b|/|t|` alone. With "weighting inside the selected slice" also an anti-candidate ([2026-11-04/05]), there is no open construction route left, so the object is finished rather than merely unpromising, and no third trial was spent on it. **The transferable finding, free, from the stored returns of both arms: A SCORE AND ITS NEGATION ARE NOT ONE BET ON A LONG-ONLY PANEL.** Raw return correlation of the two arms **+0.972**; **ACTIVE** return correlation **-0.277**; the engine clusters them as **M18** and **M19**, two distinct mechanisms, on a board where **47 of 70** books are M1. Both books must hold ~200 names long, so the sign flip does not mirror a position, it swaps the roster — the active streams end up negatively correlated. This bears directly on two of the lab's own instruments: the breadth mandate counts "one return stream" as one bet and would count these as two, and [2026-12-05]'s warning that negation invariance is not a leg-admission test now has a mechanical reason as well as an empirical one. Arm 1's remaining open cell also lands: I pre-registered "mechanism NEW, or the screens are wrong", and the engine agrees (M18/M19, active rho to the board lead +0.243 and to `#63` -0.006), so **characteristic-space orthogonality DID transfer to return space here** — the opposite of what [2026-10-19/20] and [2026-11-06/07] would have predicted. Two genuinely new, decorrelated bets were added to the board tonight; neither has skill.
 
+
+## Session summary — 2026-12-08 (nightly) — 2 scored trials of 8; research `#581` run as written and its PRE-REGISTERED RULE SPLIT, closing two of the three non-moment estimators for free, and the one live object measured, SIGNED and closed in a matched pair whose two arms the engine calls two different mechanisms
+
+**Step 0 — integrity.** `git fetch origin --prune`; `git branch -r --no-merged origin/main` came back
+**empty** — no orphan strand. HEAD was `5bab1b0`, byte-identical to `origin/main`, but the working
+branch was the harness-created local `main-g2cji1` rather than `main`; corrected with
+`git checkout main && git reset --hard origin/main` before any work, per step 0's standing
+instruction never to run trials from a per-run branch (the same correction the 2026-12-07 session
+made). Engine green (**92 passed in 36.4s**). Store's last bar **2026-12-04** (today 2026-12-08; two
+trading days behind, inside the 5-day tolerance), `RATE_US3M` seeded to the same date.
+`trials.jsonl` **178 records on entry, 180 out** (70 scored v3, 6 v2, 104 v1).
+
+**Budget and allocation.** **2 scored trials of 8.** `price-trend` **0 of 2** allowed.
+`distinct_mechanisms` read **7** on entry, above `program.md`'s threshold of four, so the per-family
+cap of 2 is lifted by its own wording — but both trials went to `range-variance`, so the session is
+inside that cap even under the stricter reading. No family has zero recorded trials, so that clause
+is moot. **No holdout, forward or incubation file was opened** — not `experiments/holdout_log.jsonl`,
+not `reports/incubation.md`, not any `*_holdout.parquet`, not the holdout columns of any
+`reports/protocol-v2-*.md`. The v3 seat is still empty; the stored card is still the v1 champion's
+and holds no v3 seat. **Why two and not more: the night's three remaining construction routes are
+all anti-candidates in this lab's own record** (the exclusion book at any `f` and weighting inside
+the selected slice, both [2026-11-04/05]; the `l2` risk-axis repair, closed free tonight), and
+forcing a trial in a family with no live hypothesis to tick a breadth box is the behaviour
+`program.md` warns against in the same breath as parameter-sweep spam.
+
+**BLOCK A — `#581` RUN AS WRITTEN, FREE, AND ITS PRE-REGISTERED RULE SPLIT.** Research `#581` asked
+one question — are the lab's shape nulls about the OBJECT or about the ESTIMATOR? — and committed in
+advance: "if both exceed 0.8 the existing `skew252` null transfers to the whole class and the vein
+closes for free; if either falls below 0.5 the lab has a characteristic it has never computed."
+264 train month-ends, truncated at 2017-12-31 through `protocol.visible_frame(..., setup_v3(...))`,
+median 316 scorable names, 252-day window, 200 real prints required, characteristics and rank
+correlations only — **no forward return, portfolio return or bps/IR table anywhere**, per the
+2026-12-07 operational boundary.
+
+    pair                                   mean       sd        t
+    skew252 ~ L-skewness t3              +0.8259   0.0445   +301.8
+    l2 (L-scale) ~ 252d volatility       +0.9885   0.0043  +3700.4
+    skew252 ~ Bowley SK2                 -0.0226   0.0835      -4.4
+    Bowley  ~ L-skewness t3              +0.0408   0.1088      +6.1
+    Bowley  ~ 252d volatility            -0.0808   0.1095     -12.0
+    Bowley  ~ five-year reversal score   -0.0572   0.0705     -12.2
+    Bowley  ~ trailing 252-day RETURN    +0.3618   0.1546     +38.0
+    t3      ~ TK (CPT value, `#578`)     -0.1734   0.0940     -27.1
+
+**Both branches of the rule fired, on different estimators, which is a third answer neither branch
+anticipated.** `t3` at **+0.826** is above the +0.843 at which [2026-12-06] called an object "a null
+**and** a relabelling", so the `skew252` null transfers and **the L-skewness branch closes for zero
+trials**. `l2` at **+0.989** closes the branch `#581` itself called the more consequential: it was
+offered as a drop-in robust replacement for the volatility input of *every* de-risking, risk-parity
+and vol-targeting construction on the shelf, and at +0.989 **those closures are about the object, not
+the estimator** — the entire "re-measure the risk axis with a better estimator" repair is dead
+without a trial. **Bowley at -0.023 is the one live object**, and `#582`'s two free pre-checks both
+pass: `rho(t3, TK) = -0.173`, so the L-moments and the CPT value are not one bet wearing two labels,
+and the cross-sectional spread is real (mean sd 0.086, IQR 0.114, p5-p95 -0.11 to +0.15).
+`#583`(f)'s unequal-print-count confound is **inert**: rho to the print count +0.005, tercile means
+spanning 0.205 of the cross-sectional sd, and demeaning by count group leaving the ranking at
+**+0.994**.
+
+**BLOCK B — THE PERSISTENCE TABLE, AND IT IS THE MECHANISM BEHIND EVERY SHAPE NULL IN
+`learnings.md`.** Written before either candidate, and recorded in both files as the strongest free
+argument *against* the trial:
+
+    characteristic     h=1      h=3      h=6     h=12     h=24
+    Bowley SK2       +0.828   +0.613   +0.367   +0.021   +0.011
+    skew252          +0.889   +0.691   +0.446   +0.050   +0.047
+    L-skewness t3    +0.907   +0.738   +0.513   +0.121   +0.095
+    252d VOLATILITY  +0.989   +0.959   +0.903   +0.786   +0.689
+
+`h >= 12` is the decisive column because the two 252-day windows are then **disjoint**. **Every
+shape estimator decays to the noise floor the moment the windows stop overlapping; the volatility
+level survives at +0.786.** So the lab's five low-volatility reproductions and its repeated skewness
+nulls are one fact: the *dispersion* of a name's own returns is a thing about the **name**, and its
+*asymmetry*, measured three ways, is a thing about the **window**. The honest limit is stated in the
+`learnings.md` entry: a non-persistent score can still be priced (short-horizon reversal is
+non-persistent by construction), so this bounds attribute-hood and turnover rather than forward
+predictiveness, and it is a reason to demand an argument, not to refuse outright. The argument was
+demanded, and the trials below are what happened when it was run anyway.
+
+**BLOCK C — THE MATCHED SIGN PAIR, AND NINE OF NINE QUANTITATIVE PRE-REGISTRATIONS LANDED.** The one
+live object, built into the board lead's own machinery with exactly one node changed — the score —
+through a new `strategies/lib/robust_shape.py` (no existing library file was edited) and the existing
+`strategies/lib/slow_mix.py`. Bowley is ranked **within trailing-252-day-return terciles** because
+the free screen identified momentum as the one axis it carries (+0.362), and the neutralisation takes
+that to **+0.051** and both legs' overlap with the momentum long leg to the random floor, at rho
++0.908 to raw Bowley — unlike [2026-12-07]'s `TKn`, the axis removed is the axis that was identified.
+
+    trial                              train sk  val sk   CI90             2x    null  turn tr/val  pos      mech
+    #69 bowley, mom-neutral, 6 sleeves   -0.006   -0.031  [-0.126,+0.050] -0.059  60%   2.5 / 3.1   203/258   M18
+    #70 the same with the sign FLIPPED   -0.071   -0.129  [-0.220,-0.039] -0.159   2%   2.5 / 3.1   202/250   M19
+
+**Both GATE_FAIL**, on the train-skill gate and the random-selection null. **Nine of nine
+quantitative cells pre-registered across the two files landed inside their written ranges**: breadth
+(~206 forecast from the union of six consecutive formation picks, **203.4 / 202.2** measured), train
+turnover (2.0-3.4x, **2.5x**), validation turnover (2.4-4.0x, **3.1x**), the bill (0.022-0.038
+forecast from [2026-11-27]'s +111 bps per 1x, **0.028** measured as the base-to-2x gap), the null
+percentile ("below the 90th", **60th**), arm-to-arm breadth and churn matching ("within 0.2x",
+identical to two significant figures), and the mechanism ("NEW, or the screens are wrong" —
+**M18/M19**). **Only the two directional claims failed, and the second failed informatively.**
+
+**BEST FINDING — AND IT IS THE REFUTATION OF MY OWN FORECAST.** I pre-registered the two arms
+"within 0.06 of each other", on the reasoning that a characteristic orthogonal to everything priced
+here and with +0.021 disjoint-window persistence should carry no direction. **The measured separation
+is 0.098 of validation skill and 58 percentile points of the null (60th against 2nd), on arms matched
+to two significant figures in both breadth and turnover, so neither a breadth nor a cost difference
+is available as an explanation. The negated arm's 90% skill interval, [-0.220, -0.039], is the first
+in this lab's v3 record to exclude zero** — on a board where 66 of 66 trials sat in tier 1 and
+`rank_trials.py` could separate nothing from anything, a one-node sign flip produced an interval that
+excludes it. So **the characteristic carries an identified direction**, and it is the direction a
+reading of `#580`'s source pre-signed (high Bowley = median below the midhinge = the mean-above-median
+end). **But the asymmetry is the whole story and it closes the object: the correct sign is a null
+(-0.031 at the 60th percentile) and the wrong sign is a reliable loser.** Signed content visible only
+as a penalty for holding the bad names is content in the **bottom** of the sort, and the only
+long-only construction that reaches a bottom is the exclusion book — refused as an anti-candidate **at
+any `f`** on the leverage term by [2026-11-04/05], in the same entry that refuses weighting inside the
+selected slice. There is no open construction route left, so the object is **finished rather than
+merely unpromising**, and no third trial was spent on it.
+
+**THE STRUCTURAL FINDING, FREE, FROM BOTH ARMS' STORED RETURNS: A SCORE AND ITS NEGATION ARE NOT ONE
+BET ON A LONG-ONLY PANEL.** Raw return correlation of the two arms **+0.972**; **active** return
+correlation **-0.277**; the engine clusters them **M18** and **M19**. Both books must hold ~200 names
+long, so the sign flip does not mirror a position — it swaps the roster. Two consequences for the
+lab's own instruments, both in `learnings.md`: the breadth mandate counts "active returns correlating
+at >= 0.5" as one bet and by that rule a score and its own negation are **two**, so the mandate's
+statistic can be moved by a sign flip (tonight added M18 and M19 to a board where **47 of 70** books
+are M1); and [2026-12-05]'s empirical ruling that negation invariance is not a leg-admission test now
+has a mechanical reason as well. Arm 1's active rho to the board lead is **+0.243** and to `#63`
+**-0.006**, so **characteristic-space orthogonality did transfer to return space here** — the
+opposite of what [2026-10-19/20] and [2026-11-06/07] would have predicted, and arm 1's fourth
+pre-registered cell.
+
+**MY OWN ERRORS, TWO, REPORTED.** (1) The forecast above, refuted at 0.098 against a written 0.06 —
+recorded as the night's best finding rather than buried. (2) I initially read the two arms' **raw**
+return correlation of +0.972 as evidence they were one bet; they are nearly identical in raw terms
+because every long-only book here is mostly the market, and the engine clusters on **active**
+returns, where they are at -0.277. The lesson is already in this file as [2026-11-25]'s "check the
+active-return rho of the construction, not of the score"; I checked the wrong series first and the
+correction is above.
+
+**Nothing frozen was touched.** No change to `engine/`, `scripts/`, `tests/`, `data/`, `program.md`
+or `CLAUDE.md`; **no existing file in `strategies/lib/` was edited** (one new file added, which the
+permissions table allows); `trials.jsonl`, `leaderboard.json`, `champion.py` and
+`strategies/incubating/` are written only by `run_experiment.py`. The three free screen scripts live
+in the session scratchpad and are deliberately not committed — their numbers are above.
+
+**Ideas for next session** — none informed by any holdout or forward number; none of those files was
+opened.
+ (i) **Provenance note for the research folder, which a strategy session cannot write to.** `#581`
+   is **discharged** and its answer is a split: `t3` and `l2` are relabellings (closed free), Bowley
+   was the live object and is now closed on measurement in both signs. **`#582` is therefore spent**
+   — it was gated behind `#581` and its object is the one measured tonight. `#583`(f) was run and is
+   inert on this panel. **`#580` remains unrun and is now the folder's top live item**, but it needs
+   forward returns by decile, which is on the wrong side of the 2026-12-07 free-screen boundary; it
+   is the second carried item in that position, after [2026-12-06]'s D2 intersection run.
+ (ii) **The cheap new pre-trial test, and it generalises past this cluster:** print a candidate
+   characteristic's **disjoint-window** autocorrelation before writing the file. Below ~0.2 it is a
+   window draw rather than a name attribute. It costs one pass and it would have correctly flagged
+   `skew252`, `t3`, `TK` and Bowley.
+ (iii) **A real open question tonight created and did not answer:** `#69`'s active returns are
+   decorrelated from everything on the board (+0.243 to the lead, -0.006 to `#63`) and the book is a
+   null. The board now holds two decorrelated nulls it did not have yesterday. `program.md`'s route
+   from scouted leads to the seat is a blend of **decorrelated leads**, and the lab has never
+   measured what a blend of two decorrelated **nulls** does; [2026-11-26] closed the allocation axis
+   and [2026-10-14/15] found combining legs adds churn rather than cancelling it, so the prior is
+   poor and this should be screened free before it is written.
+ (iv) **Carried and still unrun:** [2026-12-06]'s D2 intersection run; the 2026-11-28 displaced
+   pair's -0.068 common level; research `#573`, `#547`, `#559`, `#551`, `#553`, `#531`, `#544`,
+   `#539`, `#569`'s pooled-`t` audit.
+ (v) **The honest standing item, eighth night.** 70 scored v3 trials, the seat still empty, 47 of 70
+   books in one mechanism, and tonight's two new mechanisms are both nulls. Tonight differs from the
+   seven preceding nights in one respect worth recording: it produced a **measurement that separated
+   two books with error bars**, which this board had not managed in 68 trials. That is a fact about
+   the sign of a null, not a lead. **The decision of what this lab should search next remains a human
+   one.**
+
+**FOR THE HUMAN OWNER — ONE NEW ITEM, THREE CARRIED.** **New:** `program.md`'s budget rule treats
+`distinct_mechanisms` as the breadth statistic, and tonight demonstrates by construction that a
+**sign flip of one score** adds a mechanism (M18 and M19, active rho -0.277). The statistic is
+therefore gameable by a session that wants to look broad, and it counted two nulls as two bets
+tonight. I have not touched the rule and will not; a human may want to decide whether mechanism
+counting should require a non-null result. Carried unchanged from 2026-12-07: (1) the board's
+highest-skill objects are net negative outside 2022 and `rank_trials.py` shows this nowhere (eighth
+night); (2) `leaderboard.json`'s family-best rule is blind to the null percentile and the train gate
+(eighth night); (3) `GATES_V3` enforces `min_train_skill > 0` while `#67` showed train skill can be
+pushed to a board record while validation selection is destroyed. **The 2026-12-07 free-screen
+boundary held exactly as that session described it** — three characteristic-only screens ran without
+objection tonight and nothing that scores a return was attempted outside `run_experiment.py`.
+
+**Provenance from `research/SUMMARY.md`.** Read in full. Tonight is **entirely** the folder's own
+agenda, and specifically session 115's: `#581` is its screen, run as written with its decision rule
+applied as written and not reinterpreted after the numbers; `#582` is the candidate that rule made
+live, admitted as the **estimator** object the folder says it must be and not as a preference story,
+with both of its mandated free pre-checks run first; `#583`(a)-(f) were read before the design — (c)
+and (b)'s anti-candidates were honoured and neither was attempted, (d)'s warning that `l2` is not a
+variance is why the `l2` screen was quoted as a rank correlation only, (e)'s instruction to drop
+Pearson was followed, and (f) was measured. The **sign** is this agent's reading of `#580`'s source
+and is labelled as such in both candidate files, with that source's Tier B / 0-citation /
+`validation_overlap: true` discounts stated. **No performance expectation was imported from the
+folder into any hypothesis or any lesson** — every magnitude above is arithmetic on this lab's own
+panel, its own `eligible` mask and its own 70 v3 records.
+
+**Verdicts:** `rv_bowley_momneutral_overlap6` **GATE_FAIL** (trial `#69`),
+`rv_bowley_momneutral_negated` **GATE_FAIL** (trial `#70`).
